@@ -70,6 +70,21 @@
   - 親Agentの判断: 広いsandbox依存検証は結果を成功扱いしない。CI起動は承認済みOIDC GitHub App tokenの通常pushによる`pull_request:synchronize`を利用し、`workflow_dispatch`は使わない。
 - Progress: 78% (7/9)
 
+## 2026-12-02 05:25 (JST)
+
+- Summary: PR #229の最新headへpushし、初回必須CIのfailureを差分起因として特定・修正。
+- Changes: commit `3904d58eaa224e9034310c840faad44f173558db`を対象branchへ通常fast-forward push。Web CI run [46735593720](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46735593720)は`tests/contracts/security-dependency-fallback-workflow.test.ts`のOIDC件数契約failureで停止し、2つの許可されたOIDC workflowだけを列挙する形へ契約を更新。新たな変更ファイルは同testだけ。
+- 判断 / 理由: 失敗ログは全repoの`id-token: write`を1件に固定していた既存assertが、今回承認・実装したExpo maintenance publish jobを数えて期待1/実際2となったもの。security fallback workflow自体のjob-scoped permissionsは変えておらず、contractはsecurity workflow内1件と、OIDCを使うworkflowの完全なallowlist (`expo-dependency-maintenance.yml`, `security-dependency-fallback.yml`) を検証する。
+- Validation: 初回Web contract jobは48 test files中47 pass/1 fail、910 tests中903 pass/1 fail/6 skip。失敗箇所はVitest (contracts) job `142958457003`、`security-dependency-fallback-workflow.test.ts:543`。修正後、対象2 contract filesを再実行して2/2 files・41/41 tests PASS、Prettier PASS、対象diff check PASS。初回Mobile App CI run `46735593669`はwaiter応答時にin_progressであり、そのheadは最新headではなくなったため受入根拠にはしない。修正後のcommit/CIが未完了。
+- ブロッカー / 残作業: 追加契約テスト修正と本Run追記をsanitizer/security/format検査後に追加commit・非force pushする。修正後のhead SHAについてwaiterを1回実行し、Web/Mobile両方の全必須ジョブとAndroid Runtime/Maestro flowを確認。PR本文は最新CI結果後に更新する。
+- Repair iteration:
+  - Finding: `must_fix` — 変更によって既存Web required jobが失敗。
+  - Allowed files: `tests/contracts/security-dependency-fallback-workflow.test.ts`、`runs/20261202-005732-JST/REPORT.md`。
+  - 修復: security fallback workflow内のOIDC許可jobを維持し、repo全体のOIDC利用先allowlistを明示。
+  - 残差: CI上の同SHA Mobile run結果は最新headの受入条件を満たさず、次のhead CI待ち。
+  - Decision: `continue`（1回の限定修復を実行。修正後の必須CI結果に従い停止または完了判定）。
+- Progress: 78% (7/9)
+
 ## 2026-12-02 05:07 (JST)
 
 - Summary: sanitizer後の文書・security品質ゲートとpush前のPR/Git状態確認を完了。
