@@ -14,10 +14,10 @@ const config = JSON.parse(readFileSync(".github/opencode/security-fallback.json"
   lsp?: boolean;
   permission?: Record<string, unknown>;
 };
-const allWorkflowSource = readdirSync(".github/workflows")
+const workflowFiles = readdirSync(".github/workflows")
   .filter((file) => file.endsWith(".yml") || file.endsWith(".yaml"))
-  .map((file) => readFileSync(`.github/workflows/${file}`, "utf8"))
-  .join("\n");
+  .map((file) => ({ file, source: readFileSync(`.github/workflows/${file}`, "utf8") }));
+const allWorkflowSource = workflowFiles.map(({ source }) => source).join("\n");
 
 function jobBlock(jobName: string, nextJobName?: string) {
   const start = workflow.indexOf(`  ${jobName}:`);
@@ -540,7 +540,13 @@ describe("Security dependency fallback workflow", () => {
     expect(publish).toContain("pull-requests: read");
     expect(publish).toContain("vulnerability-alerts: read");
     expect(publish).toContain("id-token: write");
-    expect((allWorkflowSource.match(/id-token:\s*write/g) ?? []).length).toBe(1);
+    expect((workflow.match(/id-token:\s*write/g) ?? []).length).toBe(1);
+    expect(
+      workflowFiles
+        .filter(({ source }) => /id-token:\s*write/.test(source))
+        .map(({ file }) => file)
+        .sort(),
+    ).toEqual(["expo-dependency-maintenance.yml", "security-dependency-fallback.yml"]);
     expect(allWorkflowSource).not.toMatch(/permissions:\s*write-all/);
   });
 
