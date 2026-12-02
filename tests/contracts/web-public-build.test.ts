@@ -44,14 +44,14 @@ function fixture(): string {
   );
   fs.writeFileSync(
     path.join(root, "node_modules/expo-router/package.json"),
-    JSON.stringify({ name: "expo-router", version: "57.0.31", license: "MIT" }),
+    JSON.stringify({ name: "expo-router", version: "57.0.32", license: "MIT" }),
   );
   return root;
 }
 
 function imageUri(name: string): string {
   return (
-    "/assets/node_modules/.pnpm/expo-router@57.0.31_abcd/node_modules/expo-router/assets/" +
+    "/assets/node_modules/.pnpm/expo-router@57.0.32_abcd/node_modules/expo-router/assets/" +
     name +
     "." +
     metroHash +
@@ -68,6 +68,21 @@ afterEach(() => {
 });
 
 describe("public Web export dependencies", () => {
+  it("accepts the installed Expo Router only when it matches the audited version", () => {
+    const root = fixture();
+    const installedRoot = fs.realpathSync(path.join(process.cwd(), "node_modules/expo-router"));
+    const installedMetadata = fs.readFileSync(path.join(installedRoot, "package.json"), "utf8");
+    const declared = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf8"));
+    expect(JSON.parse(installedMetadata).version).toBe(declared.dependencies["expo-router"]);
+    fs.writeFileSync(path.join(root, "node_modules/expo-router/package.json"), installedMetadata);
+    fs.copyFileSync(
+      path.join(installedRoot, "assets/error.png"),
+      path.join(root, "node_modules/expo-router/assets/error.png"),
+    );
+    bundle(root, 'uri:"' + imageUri("error") + '"');
+    expect(repairExpoRouterWebAssets(root)).toBe(1);
+  });
+
   it("copies only the marked third-party notice section for every Web bundle", () => {
     const root = fixture();
     bundle(root, "const value = 1;");
@@ -147,7 +162,7 @@ describe("public Web export dependencies", () => {
     const notice = fs.readFileSync(path.join(root, "dist/assets/expo-router/LICENSE"), "utf8");
     expect(notice).toBe(
       [
-        "Expo Router 57.0.31 source: https://github.com/expo/expo/tree/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/packages/expo-router",
+        "Expo Router 57.0.32 source: https://github.com/expo/expo/tree/14616b4ffe6167019952be745310f563d15bf68a/packages/expo-router",
         "React Navigation Elements 2.9.10 source: https://github.com/react-navigation/react-navigation/tree/69573410534dc9a467ace6e749e82d32058b3092/packages/elements",
         "MIT License",
         "",
@@ -201,17 +216,17 @@ describe("public Web export dependencies", () => {
     fs.writeFileSync(path.join(root, "node_modules/expo-router/assets/error.png"), png);
     fs.writeFileSync(
       path.join(root, "node_modules/expo-router/package.json"),
-      JSON.stringify({ name: "expo-router", version: "57.0.31", license: "unknown" }),
+      JSON.stringify({ name: "expo-router", version: "57.0.32", license: "unknown" }),
     );
     expect(() => repairExpoRouterWebAssets(root)).toThrow(/pinned version and MIT license/);
     fs.writeFileSync(
       path.join(root, "node_modules/expo-router/package.json"),
-      JSON.stringify({ name: "expo-router", version: "57.0.30", license: "MIT" }),
+      JSON.stringify({ name: "expo-router", version: "57.0.31", license: "MIT" }),
     );
     expect(() => repairExpoRouterWebAssets(root)).toThrow(/pinned version/);
     fs.writeFileSync(
       path.join(root, "node_modules/expo-router/package.json"),
-      JSON.stringify({ name: "expo-router", version: "57.0.31", license: "MIT" }),
+      JSON.stringify({ name: "expo-router", version: "57.0.32", license: "MIT" }),
     );
     bundle(root, 'uri:"/assets/node_modules/.pnpm/unknown@1.0/node_modules/unknown/file.png"');
     expect(() => repairExpoRouterWebAssets(root)).toThrow(/Unresolved internal/);

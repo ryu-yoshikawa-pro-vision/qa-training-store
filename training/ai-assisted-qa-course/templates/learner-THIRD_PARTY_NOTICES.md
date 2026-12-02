@@ -31,16 +31,16 @@ Web Buildの `course/shop/_expo/static/css/files/` に含まれる以下のフ�
 
 ## Expo RouterとReact Navigationの配布画像
 
-`course/shop/assets/expo-router/**` に含まれるPNG12件は、Expo Routerおよび同製品が含むReact Navigation Elementsの配布画像です。生成時は内容hash付きの名前に変わります。Expo Routerは`expo-router@57.0.31`で、root `pnpm-lock.yaml`のtarball integrityは`sha512-a1JskzAVbIFi9POmayde7U7TkvQHiK5NR2vqTeu4PbU+6oNg9dnsBRmP1kNimDjJJCj6VrGlKPhXASICeFOyYA==`です。固定ソース[Expo commit `76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6`](https://github.com/expo/expo/tree/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/packages/expo-router)のpackage metadataはversion `57.0.31`・MITで、同じcommitのExpo root [LICENSE](https://github.com/expo/expo/blob/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/LICENSE)が該当します。
+`course/shop/assets/expo-router/**` に含まれるPNG12件は、Expo Routerおよび同製品が含むReact Navigation Elementsの配布画像です。生成時は内容hash付きの名前に変わります。Expo Routerは`expo-router@57.0.32`で、root `pnpm-lock.yaml`のtarball integrityは`sha512-QA389CJXkan2/q+UHInmu0y0eIlop5iv86ami9h/IQrSAmOrxozZm460QVmQvxoHQzEMFo+89KeB742U9ptpvA==`です。固定ソース[Expo commit `14616b4ffe6167019952be745310f563d15bf68a`](https://github.com/expo/expo/tree/14616b4ffe6167019952be745310f563d15bf68a/packages/expo-router)のpackage metadataはversion `57.0.32`・MITで、同じcommitのExpo root [LICENSE](https://github.com/expo/expo/blob/14616b4ffe6167019952be745310f563d15bf68a/LICENSE)が該当します。
 
 | 配布元 | 対象画像 | 固定した元ソース | 著作権表示 | ライセンス |
 | --- | --- | --- | --- | --- |
-| Expo Router 57.0.31 | `assets/expo-router/`直下のPNG7種 | [Expo commit `76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6`](https://github.com/expo/expo/tree/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/packages/expo-router) | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) | [MIT](https://github.com/expo/expo/blob/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/LICENSE) |
+| Expo Router 57.0.32 | `assets/expo-router/`直下のPNG7種 | [Expo commit `14616b4ffe6167019952be745310f563d15bf68a`](https://github.com/expo/expo/tree/14616b4ffe6167019952be745310f563d15bf68a/packages/expo-router) | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) | [MIT](https://github.com/expo/expo/blob/14616b4ffe6167019952be745310f563d15bf68a/LICENSE) |
 | React Navigation Elements 2.9.10（Expo Routerへ同梱） | 下表のPNG5件 | [React Navigation commit `69573410534dc9a467ace6e749e82d32058b3092`](https://github.com/react-navigation/react-navigation/tree/69573410534dc9a467ace6e749e82d32058b3092/packages/elements) | Copyright (c) 2017 React Navigation Contributors | [MIT](https://github.com/react-navigation/react-navigation/blob/69573410534dc9a467ace6e749e82d32058b3092/packages/elements/LICENSE) |
 
-React Navigationの5画像は、固定されたExpo Routerソースが参照するPNGと、固定版`@react-navigation/elements@2.9.10`のPNGをGit blob SHA-1で照合し、全件一致しました。Expo Routerがこれらを同梱しているため、このプロジェクトの依存lockfileに`@react-navigation/elements`の独立した直接依存はありません。
+React Navigationの5画像は、旧版Expo Router 57.0.31の固定ソースと、固定版`@react-navigation/elements@2.9.10`のPNGをGit blob SHA-1で照合し、全件一致しました。旧版から57.0.32までの上流commit差分には同梱画像の変更がなく、Expo root LICENSEのGit blob SHAも同一です。Expo Routerがこれらを同梱しているため、このプロジェクトの依存lockfileに`@react-navigation/elements`の独立した直接依存はありません。
 
-| 画像 | React Navigation 2.9.10とExpo Router 57.0.31で一致したGit blob SHA-1 |
+| 画像 | React Navigation 2.9.10とExpo Router 57.0.32で一致したGit blob SHA-1 |
 | --- | --- |
 | `back-icon-mask.png` | `7c1fd8493d91711b33e87bd36d6e9ae4363ed656` |
 | `back-icon.png` | `17e52e8550e5668f7117bcb755beb70c3a21c9e9` |
@@ -48,14 +48,14 @@ React Navigationの5画像は、固定されたExpo Routerソースが参照す�
 | `close-icon.png` | `34396d478f85572dd50c67a708cd3a752d785005` |
 | `search-icon.png` | `87a30caff95ccb0bc812f8ee77abbe8a7a8f0ac6` |
 
-生成Web Buildの`assets/expo-router/LICENSE`も、同じ固定ソースと著作権表示を含むMIT全文を出力します。生成処理はlockfileで固定した`expo-router@57.0.31`以外を検出した場合に停止します。MIT全文は学習者用`LICENSE`にも含まれます。
+生成Web Buildの`assets/expo-router/LICENSE`も、同じ固定ソースと著作権表示を含むMIT全文を出力します。生成処理はlockfileで固定した`expo-router@57.0.32`以外を検出した場合に停止します。MIT全文は学習者用`LICENSE`にも含まれます。
 
 この照合は対象PNG5件の出典・ライセンスを特定するものです。生成Web JavaScript依存物全体の権利確認や、教材内の仕様画面素材の利用権限を証明しません。
 
 <!-- BEGIN PUBLIC WEB THIRD-PARTY NOTICES -->
 # Web Build third-party notices
 
-This notice covers third-party code present in the generated Web JavaScript bundle and the bundled Web fonts. Exact package versions and registry tarball integrity values are pinned in the repository root `pnpm-lock.yaml`; JavaScript package rows below were selected from the bundle's source map. Available package LICENSE/NOTICE files were read from the corresponding frozen installed packages. Packages without those files are called out with their source or package metadata evidence. Copyright holder names and years are retained; standalone email contact fields present in upstream copyright metadata are omitted from this learner-facing summary. The own-project `learner-LICENSE` does not replace these notices.
+This notice covers third-party code present in the generated Web JavaScript bundle and the bundled Web fonts. Exact package versions and registry tarball integrity values are pinned in the repository root `pnpm-lock.yaml`; JavaScript package rows below are based on the previously audited bundle's source map. The five changed Expo package versions are aligned with the current lockfile and pinned upstream metadata and MIT license; membership in the new bundle must be reverified before acceptance. Available package LICENSE/NOTICE files were read from the previously audited frozen installed packages. Packages without those files are called out with their source or package metadata evidence. Copyright holder names and years are retained; standalone email contact fields present in upstream copyright metadata are omitted from this learner-facing summary. The own-project `learner-LICENSE` does not replace these notices.
 
 ## Web fonts
 
@@ -71,8 +71,8 @@ The Web build includes the following 12 font files from `@fontsource/inter@5.3.0
 | Package and version | SPDX license | Copyright holder and year recorded by the package |
 | --- | --- | --- |
 | `@babel/runtime@7.29.7` | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors |
-| `@expo/cli@57.0.34` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
-| `@expo/metro-runtime@57.0.18` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
+| `@expo/cli@57.0.35` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
+| `@expo/metro-runtime@57.0.19` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
 | `@hookform/resolvers@5.5.7` | MIT | Copyright (c) 2019-present Beier(Bill) Luo |
 | `@internationalized/date@3.12.2` | Apache-2.0 | Copyright 2020 Adobe. All rights reserved. |
 | `@internationalized/number@3.6.7` | Apache-2.0 | Copyright 2020 Adobe. All rights reserved. |
@@ -92,12 +92,12 @@ The Web build includes the following 12 font files from `@fontsource/inter@5.3.0
 | `decode-uri-component@0.2.2` | MIT | Copyright (c) 2017, Sam Verschueren (github.com/SamVerschueren) |
 | `dexie@4.4.4` | Apache-2.0 | Copyright (c) 2014-2017 David Fahlander |
 | `escape-string-regexp@4.0.0` | MIT | Copyright (c) Sindre Sorhus ([sindresorhus.com](https://sindresorhus.com)) |
-| `expo@57.0.33` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
-| `expo-constants@57.0.24` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
+| `expo@57.0.34` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
+| `expo-constants@57.0.25` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
 | `expo-glass-effect@57.0.5` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
 | `expo-linking@57.0.14` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
 | `expo-modules-core@57.0.26` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
-| `expo-router@57.0.31` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
+| `expo-router@57.0.32` | MIT | Copyright (c) 2015-present 650 Industries, Inc. (aka Expo) |
 | `fast-deep-equal@3.1.3` | MIT | Copyright (c) 2017 Evgeny Poberezkin |
 | `fbjs@3.0.5` | MIT | Copyright (c) 2013-present, Facebook, Inc. |
 | `filter-obj@1.1.0` | MIT | Copyright (c) Sindre Sorhus (sindresorhus.com) |
@@ -132,9 +132,9 @@ The Web build includes the following 12 font files from `@fontsource/inter@5.3.0
 | `warn-once@0.1.1` | MIT | Copyright (c) 2022 Satyajit Sahoo |
 | `zod@4.6.6` | MIT | Copyright (c) 2025 Colin McDonnell |
 
-`client-only@0.0.1` appears in the source map only as a zero-byte `index.js`; `error.js` and package source bytes are absent from the browser bundle. Its package metadata has no author, repository, or copyright notice.
+In the previously audited bundle, `client-only@0.0.1` appeared in the source map only as a zero-byte `index.js`; `error.js` and package source bytes were absent from that browser bundle. Its package metadata has no author, repository, or copyright notice.
 
-Copyright notices above were obtained from bundled package source files or a package's own LICENSE/NOTICE files. For `@react-native/js-polyfills@0.86.3`, the source/license evidence is pinned to [React Native commit `4829a675c80e64f7c170b0f30d24b3808b7663d3`](https://github.com/react/react-native/tree/4829a675c80e64f7c170b0f30d24b3808b7663d3/packages/polyfills). For `@react-native/normalize-colors@0.74.89`, it is pinned to [React Native commit `a2066d730d933126bbf7055f4e47c575936e62f3`](https://github.com/react/react-native/tree/a2066d730d933126bbf7055f4e47c575936e62f3/packages/normalize-color). For `expo-router@57.0.31`, it is pinned to [Expo commit `76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6`](https://github.com/expo/expo/tree/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/packages/expo-router). A package's registry metadata declaring an SPDX identifier does not identify its copyright holder.
+Copyright notices above were obtained from bundled package source files or a package's own LICENSE/NOTICE files. For `@react-native/js-polyfills@0.86.3`, the source/license evidence is pinned to [React Native commit `4829a675c80e64f7c170b0f30d24b3808b7663d3`](https://github.com/react/react-native/tree/4829a675c80e64f7c170b0f30d24b3808b7663d3/packages/polyfills). For `@react-native/normalize-colors@0.74.89`, it is pinned to [React Native commit `a2066d730d933126bbf7055f4e47c575936e62f3`](https://github.com/react/react-native/tree/a2066d730d933126bbf7055f4e47c575936e62f3/packages/normalize-color). For `expo-router@57.0.32`, it is pinned to [Expo commit `14616b4ffe6167019952be745310f563d15bf68a`](https://github.com/expo/expo/tree/14616b4ffe6167019952be745310f563d15bf68a/packages/expo-router). For the updated `@expo/cli@57.0.35`, `@expo/metro-runtime@57.0.19`, `expo@57.0.34` and `expo-constants@57.0.25`, the same Expo [source commit `14616b4ffe6167019952be745310f563d15bf68a`](https://github.com/expo/expo/tree/14616b4ffe6167019952be745310f563d15bf68a) contains the respective version and MIT package metadata and the [root MIT LICENSE](https://github.com/expo/expo/blob/14616b4ffe6167019952be745310f563d15bf68a/LICENSE) with the unchanged copyright line. A package's registry metadata declaring an SPDX identifier does not identify its copyright holder.
 
 `standard-navigation@0.0.5` is pinned to [upstream source commit `0016fae7800b9f27bab91326697b740a6d2266dc`](https://github.com/react-navigation/standard-navigation/tree/0016fae7800b9f27bab91326697b740a6d2266dc); the locked package metadata declares MIT, and its bundled `lib/src/index.js` is 186 bytes. The package and that historical source tree did not contain a LICENSE file. Upstream later added the MIT text and `Copyright (c) 2026 React Navigation Contributors` in [commit `33f3d3c976a24bad9fe32583939318bc143fa41b`](https://github.com/react-navigation/standard-navigation/commit/33f3d3c976a24bad9fe32583939318bc143fa41b). In [Issue #7](https://github.com/react-navigation/standard-navigation/issues/7#issuecomment-6474665803), the upstream maintainer confirmed that license applies to all previous `standard-navigation` versions. This explicit confirmation, rather than package author metadata, supports the notice shown above; the MIT license text below supplies the license terms. [Issue #8](https://github.com/react-navigation/standard-navigation/issues/8) remains open without a reply. It separately asks upstream to include license files in the repository and future npm packages; Issue #7 answers the downstream question about which notice applies to version `0.0.5`.
 

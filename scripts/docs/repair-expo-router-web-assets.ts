@@ -6,14 +6,14 @@ import path from "node:path";
 const ASSET_URI = /\/assets\/node_modules\/\.pnpm\/expo-router@[^/"'\s]+\/node_modules\/expo-router\/assets\/((?:[a-z0-9_-]+\/)*[a-z0-9_-]+)\.[a-f0-9]{32}\.png/g;
 const PNG_HEADER = Buffer.from("89504e470d0a1a0a", "hex");
 const EXPORTED_ROUTER_PNG = /^\.pnpm\/expo-router@[^/]+\/node_modules\/expo-router\/assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.[a-f0-9]{32}(?:@[0-9.]+x)?\.png$/;
-const EXPO_ROUTER_VERSION = "57.0.31";
+const EXPO_ROUTER_VERSION = "57.0.32";
 const THIRD_PARTY_NOTICE_MARKERS = {
   start: "<!-- BEGIN PUBLIC WEB THIRD-PARTY NOTICES -->",
   end: "<!-- END PUBLIC WEB THIRD-PARTY NOTICES -->",
 };
 const WEB_FONT_LICENSE = "SIL OPEN FONT LICENSE Version 1.1";
 const NOTICE = [
-  "Expo Router 57.0.31 source: https://github.com/expo/expo/tree/76abe9f526cfd8f035d26f9b46ef2c6586b0c1f6/packages/expo-router",
+  "Expo Router 57.0.32 source: https://github.com/expo/expo/tree/14616b4ffe6167019952be745310f563d15bf68a/packages/expo-router",
   "React Navigation Elements 2.9.10 source: https://github.com/react-navigation/react-navigation/tree/69573410534dc9a467ace6e749e82d32058b3092/packages/elements",
   "MIT License",
   "",
@@ -169,7 +169,11 @@ export function repairExpoRouterWebAssets(rootDir: string, distDir = path.join(r
     metadata.version !== EXPO_ROUTER_VERSION ||
     metadata.license !== "MIT"
   ) {
-    throw new Error("Expo Router's pinned version and MIT license could not be verified");
+    throw new Error(
+      "Expo Router's pinned version and MIT license could not be verified: " +
+        `expected expo-router@${EXPO_ROUTER_VERSION} (MIT), ` +
+        `found ${metadata.name ?? "unknown"}@${metadata.version ?? "unknown"} (${metadata.license ?? "unknown"})`,
+    );
   }
   const assetsRoot = fs.realpathSync(path.join(packageRoot, "assets"));
   const published = new Set<string>();
