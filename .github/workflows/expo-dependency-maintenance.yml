@@ -6,9 +6,7 @@ on:
       timezone: "Asia/Tokyo"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: expo-dependency-maintenance
@@ -20,9 +18,24 @@ env:
   HUSKY: "0"
 
 jobs:
-  maintain:
-    name: Expo Dependency Maintenance
-    runs-on: ubuntu-latest
+  prepare:
+    name: Check compatible Expo dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      target_kind: ${{ steps.target.outputs.target_kind }}
+      target_sha: ${{ steps.target.outputs.target_sha }}
+      target_pr_number: ${{ steps.target.outputs.target_pr_number }}
+      target_branch: ${{ steps.target.outputs.target_branch }}
+      target_main_sha: ${{ steps.target.outputs.target_main_sha }}
+      recommendations: ${{ steps.expo_check.outputs.recommendations }}
+      changed: ${{ steps.diff.outputs.changed }}
+      changed_files: ${{ steps.diff.outputs.changed_files }}
+      package_sha256: ${{ steps.candidate_hash.outputs.package_sha256 }}
+      lockfile_sha256: ${{ steps.candidate_hash.outputs.lockfile_sha256 }}
     steps:
       - name: Reject non-main manual execution
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
@@ -30,11 +43,20 @@ jobs:
           echo "workflow_dispatch must target refs/heads/main"
           exit 1
 
-      - name: Checkout main
+      - name: Checkout immutable workflow source
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Preserve trusted maintenance helper
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/expo-dependency-maintenance"
+          cp scripts/expo-dependency-maintenance/maintenance.mjs \
+            "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs"
+          chmod a-w "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs"
 
       - name: Set up pnpm
         uses: pnpm/action-setup@a15d269cd4658e1107c09f1fabf4cbd7bd1f308a # v4.4.0
@@ -45,247 +67,594 @@ jobs:
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
+          package-manager-cache: false
 
-      - name: Check for an open maintenance PR
-        id: duplicate_pr
+      - name: Discover one canonical open maintenance PR
+        id: target
         env:
           GH_TOKEN: ${{ github.token }}
+          MAINTENANCE_REPOSITORY: ${{ github.repository }}
+          MAIN_SHA: ${{ github.sha }}
+        shell: bash
         run: |
-          existing_branch="$({
-            gh pr list \
-              --base main \
-              --state open \
-              --limit 1000 \
-              --json headRefName,isCrossRepository \
-              --jq '.[] | select(.isCrossRepository == false and (.headRefName | startswith("automation/expo-compatible-dependencies-"))) | .headRefName'
-          } | head -n 1)"
-          if [[ -n "$existing_branch" ]]; then
-            echo "is_duplicate=true" >> "$GITHUB_OUTPUT"
-            echo "Open maintenance PR already exists: $existing_branch"
-          else
-            echo "is_duplicate=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --state open \
+            --limit 1000 \
+            --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+            | node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" discover
+
+      - name: Checkout the exact dependency target
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ steps.target.outputs.target_sha }}
+          path: target
+          token: ${{ github.token }}
+          persist-credentials: false
+
+      - name: Verify exact dependency target HEAD
+        env:
+          EXPECTED_TARGET_SHA: ${{ steps.target.outputs.target_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual_sha="$(git -C target rev-parse HEAD)"
+          if [[ "$actual_sha" != "$EXPECTED_TARGET_SHA" ]]; then
+            echo "The checked out dependency target does not match the selected SHA." >&2
+            exit 1
           fi
+          cp target/package.json "$RUNNER_TEMP/expo-dependency-maintenance/baseline-package.json"
 
-      - name: Install dependencies
-        if: steps.duplicate_pr.outputs.is_duplicate != 'true'
-        run: pnpm install --frozen-lockfile
+      - name: Install target dependencies without lifecycle scripts
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          mkdir -p "$install_home"
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            CI=true \
+            HUSKY=0 \
+            npm_config_ignore_scripts=true \
+            pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Capture Expo and React Native major.minor
+      - name: Capture target Expo and React Native major.minor
         id: dependency_versions
-        if: steps.duplicate_pr.outputs.is_duplicate != 'true'
+        env:
+          PACKAGE_JSON_PATH: target/package.json
         shell: bash
         run: |
-          node <<'NODE' >> "$GITHUB_OUTPUT"
-          const fs = require("node:fs");
+          set -euo pipefail
+          node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" capture-versions >> "$GITHUB_OUTPUT"
 
-          const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
-          const dependencies = packageJson.dependencies ?? {};
-
-          function majorMinor(packageName) {
-            const version = dependencies[packageName];
-            if (typeof version !== "string" || version.trim() === "") {
-              throw new Error(`${packageName} is missing from dependencies`);
-            }
-
-            const matches = [...version.matchAll(/(?:^|[^\d])(\d+)\.(\d+)/g)].map(
-              ([, major, minor]) => `${major}.${minor}`,
-            );
-            const unique = [...new Set(matches)];
-            if (unique.length !== 1) {
-              throw new Error(`${packageName} major.minor is not unique: ${version}`);
-            }
-            return unique[0];
-          }
-
-          console.log(`expo_major_minor=${majorMinor("expo")}`);
-          console.log(`react_native_major_minor=${majorMinor("react-native")}`);
-          NODE
-
-      - name: Check Expo-compatible dependencies
+      - name: Check remote Expo-compatible dependency recommendations
         id: expo_check
-        if: steps.duplicate_pr.outputs.is_duplicate != 'true'
+        working-directory: target
         shell: bash
         run: |
-          if pnpm exec expo install --check; then
-            echo "needs_fix=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "needs_fix=true" >> "$GITHUB_OUTPUT"
-          fi
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          stdout_path="$RUNNER_TEMP/expo-dependency-maintenance/expo-check.stdout"
+          stderr_path="$RUNNER_TEMP/expo-dependency-maintenance/expo-check.stderr"
+          set +e
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            CI=true \
+            HUSKY=0 \
+            EXPO_NO_CACHE=1 \
+            npm_config_ignore_scripts=true \
+            pnpm exec expo install --check --json > "$stdout_path" 2> "$stderr_path"
+          check_exit_code=$?
+          set -e
+          EXPO_CHECK_EXIT_CODE="$check_exit_code" \
+            EXPO_CHECK_STDOUT_PATH="$stdout_path" \
+            EXPO_CHECK_STDERR_PATH="$stderr_path" \
+            node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" parse-check
 
-      - name: Finish without changes when dependencies are compatible
-        if: steps.expo_check.outputs.needs_fix == 'false'
-        run: echo "Expo-compatible dependencies are already aligned; no-op."
+      - name: Decide whether a dependency update is needed
+        id: decision
+        env:
+          TARGET_KIND: ${{ steps.target.outputs.target_kind }}
+          CHECK_STATE: ${{ steps.expo_check.outputs.check_state }}
+        run: node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" decide >> "$GITHUB_OUTPUT"
 
-      - name: Fix Expo-compatible dependencies
-        if: steps.expo_check.outputs.needs_fix == 'true'
-        run: pnpm exec expo install --fix
-
-      - name: Sync expo-constants override
-        if: steps.expo_check.outputs.needs_fix == 'true'
+      - name: Fix compatible Expo dependencies
+        if: steps.decision.outputs.action != 'noop'
+        working-directory: target
         shell: bash
         run: |
-          node <<'NODE'
-          const fs = require("node:fs");
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            CI=true \
+            HUSKY=0 \
+            npm_config_ignore_scripts=true \
+            pnpm exec expo install --fix
 
-          const packageJsonPath = "package.json";
-          const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
-          const overrides = packageJson.pnpm?.overrides;
-          const hasExpoConstantsOverride =
-            overrides !== null &&
-            typeof overrides === "object" &&
-            Object.prototype.hasOwnProperty.call(overrides, "expo-constants");
+      - name: Synchronize repository Expo overrides
+        if: steps.decision.outputs.action != 'noop'
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            PACKAGE_JSON_PATH=package.json \
+            LOCKFILE_PATH=pnpm-lock.yaml \
+            node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" sync-overrides
 
-          if (!hasExpoConstantsOverride) {
-            console.log("pnpm.overrides.expo-constants is not configured; nothing to synchronize.");
-            process.exit(0);
-          }
-
-          const dependencies = packageJson.dependencies ?? {};
-          const directVersion = dependencies["expo-constants"];
-          if (typeof directVersion !== "string" || directVersion.trim() === "") {
-            throw new Error(
-              "dependencies.expo-constants must be a non-empty string when pnpm.overrides.expo-constants exists",
-            );
-          }
-
-          overrides["expo-constants"] = directVersion;
-          fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
-          NODE
-
-      - name: Regenerate lockfile after override sync
-        if: steps.expo_check.outputs.needs_fix == 'true'
-        run: pnpm install --lockfile-only --no-frozen-lockfile
+      - name: Regenerate lockfile after override synchronization
+        if: steps.decision.outputs.action != 'noop'
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            CI=true \
+            HUSKY=0 \
+            npm_config_ignore_scripts=true \
+            pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
 
       - name: Verify Expo and React Native major.minor guard
-        if: steps.expo_check.outputs.needs_fix == 'true'
+        if: steps.decision.outputs.action != 'noop'
         env:
+          PACKAGE_JSON_PATH: target/package.json
           EXPECTED_EXPO_MAJOR_MINOR: ${{ steps.dependency_versions.outputs.expo_major_minor }}
           EXPECTED_REACT_NATIVE_MAJOR_MINOR: ${{ steps.dependency_versions.outputs.react_native_major_minor }}
         shell: bash
         run: |
-          EXPECTED_EXPO_MAJOR_MINOR="$EXPECTED_EXPO_MAJOR_MINOR" \
-          EXPECTED_REACT_NATIVE_MAJOR_MINOR="$EXPECTED_REACT_NATIVE_MAJOR_MINOR" \
-          node <<'NODE'
-          const fs = require("node:fs");
+          set -euo pipefail
+          node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" guard-versions
 
-          const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
-          const dependencies = packageJson.dependencies ?? {};
-
-          function majorMinor(packageName) {
-            const version = dependencies[packageName];
-            if (typeof version !== "string" || version.trim() === "") {
-              throw new Error(`${packageName} is missing from dependencies`);
-            }
-
-            const matches = [...version.matchAll(/(?:^|[^\d])(\d+)\.(\d+)/g)].map(
-              ([, major, minor]) => `${major}.${minor}`,
-            );
-            const unique = [...new Set(matches)];
-            if (unique.length !== 1) {
-              throw new Error(`${packageName} major.minor is not unique: ${version}`);
-            }
-            return unique[0];
-          }
-
-          const actualExpo = majorMinor("expo");
-          const actualReactNative = majorMinor("react-native");
-          if (actualExpo !== process.env.EXPECTED_EXPO_MAJOR_MINOR) {
-            throw new Error(
-              `Expo major.minor changed from ${process.env.EXPECTED_EXPO_MAJOR_MINOR} to ${actualExpo}`,
-            );
-          }
-          if (actualReactNative !== process.env.EXPECTED_REACT_NATIVE_MAJOR_MINOR) {
-            throw new Error(
-              `React Native major.minor changed from ${process.env.EXPECTED_REACT_NATIVE_MAJOR_MINOR} to ${actualReactNative}`,
-            );
-          }
-          NODE
-
-      - name: Reinstall fixed dependencies
-        if: steps.expo_check.outputs.needs_fix == 'true'
-        run: pnpm install --frozen-lockfile
-
-      - name: Recheck Expo-compatible dependencies
-        if: steps.expo_check.outputs.needs_fix == 'true'
-        run: pnpm exec expo install --check
-
-      - name: Check fixed dependency diff
-        if: steps.expo_check.outputs.needs_fix == 'true'
-        run: git diff --check HEAD
-
-      - name: Verify final changed-file allowlist
-        if: steps.expo_check.outputs.needs_fix == 'true'
+      - name: Reinstall fixed dependencies from the lockfile
+        if: steps.decision.outputs.action != 'noop'
+        working-directory: target
         shell: bash
         run: |
-          changed_files="$({
-            git diff --name-only HEAD
-            git ls-files --others --exclude-standard
-          } | sed '/^$/d' | sort -u)"
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            CI=true \
+            HUSKY=0 \
+            npm_config_ignore_scripts=true \
+            pnpm install --frozen-lockfile --ignore-scripts
 
-          if [[ -z "$changed_files" ]]; then
-            echo "No changed files were produced by the compatible dependency fix."
+      - name: Recheck remote Expo-compatible dependency recommendations
+        if: steps.decision.outputs.action != 'noop'
+        id: post_check
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          stdout_path="$RUNNER_TEMP/expo-dependency-maintenance/post-check.stdout"
+          stderr_path="$RUNNER_TEMP/expo-dependency-maintenance/post-check.stderr"
+          set +e
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            CI=true \
+            HUSKY=0 \
+            EXPO_NO_CACHE=1 \
+            npm_config_ignore_scripts=true \
+            pnpm exec expo install --check --json > "$stdout_path" 2> "$stderr_path"
+          check_exit_code=$?
+          set -e
+          EXPO_CHECK_EXIT_CODE="$check_exit_code" \
+            EXPO_CHECK_STDOUT_PATH="$stdout_path" \
+            EXPO_CHECK_STDERR_PATH="$stderr_path" \
+            EXPECTED_CHECK_STATE=compatible \
+            node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" parse-check
+
+      - name: Verify prepared package and lockfile state
+        if: steps.decision.outputs.action != 'noop'
+        working-directory: target
+        env:
+          RECOMMENDATIONS_JSON: ${{ steps.expo_check.outputs.recommendations }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/expo-dependency-maintenance/home"
+          env -i \
+            PATH="$PATH" \
+            HOME="$install_home" \
+            BASELINE_PACKAGE_JSON_PATH="$RUNNER_TEMP/expo-dependency-maintenance/baseline-package.json" \
+            PACKAGE_JSON_PATH=package.json \
+            LOCKFILE_PATH=pnpm-lock.yaml \
+            RECOMMENDATIONS_JSON="$RECOMMENDATIONS_JSON" \
+            node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" validate-prepared
+
+      - name: Check dependency diff and allowlist new changes
+        if: steps.decision.outputs.action != 'noop'
+        id: diff
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check HEAD
+          {
+            git diff --name-only -z HEAD
+            git ls-files --others --exclude-standard -z
+          } | node "$RUNNER_TEMP/expo-dependency-maintenance/maintenance.mjs" validate-diff >> "$GITHUB_OUTPUT"
+
+      - name: Prepare validated dependency artifact
+        if: steps.diff.outputs.changed == 'true'
+        id: candidate_hash
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/expo-dependency-candidate"
+          mkdir -p "$candidate"
+          cp package.json "$candidate/package.json"
+          cp pnpm-lock.yaml "$candidate/pnpm-lock.yaml"
+          actual_files="$(find "$candidate" -maxdepth 1 -type f -printf '%f\n' | sort)"
+          if [[ "$actual_files" != $'package.json\npnpm-lock.yaml' ]]; then
+            echo "Dependency candidate artifact does not contain exactly the allowed files." >&2
+            exit 1
+          fi
+          printf 'package_sha256=%s\n' "$(sha256sum "$candidate/package.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          printf 'lockfile_sha256=%s\n' "$(sha256sum "$candidate/pnpm-lock.yaml" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload validated dependency artifact
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: expo-dependency-candidate-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/expo-dependency-candidate/package.json
+            ${{ runner.temp }}/expo-dependency-candidate/pnpm-lock.yaml
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: false
+
+  publish:
+    name: Publish validated dependency update
+    if: needs.prepare.outputs.changed == 'true'
+    needs:
+      - prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    steps:
+      - name: Reject non-main manual execution
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "workflow_dispatch must target refs/heads/main"
+          exit 1
+
+      - name: Checkout immutable workflow source
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js for trusted metadata validation
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+
+      - name: Download validated dependency artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: expo-dependency-candidate-${{ github.run_id }}
+          path: ${{ runner.temp }}/expo-dependency-candidate
+
+      - name: Revalidate target PR or main before checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAINTENANCE_REPOSITORY: ${{ github.repository }}
+          TARGET_KIND: ${{ needs.prepare.outputs.target_kind }}
+          TARGET_PR_NUMBER: ${{ needs.prepare.outputs.target_pr_number }}
+          TARGET_BRANCH: ${{ needs.prepare.outputs.target_branch }}
+          TARGET_SHA: ${{ needs.prepare.outputs.target_sha }}
+          TARGET_MAIN_SHA: ${{ needs.prepare.outputs.target_main_sha }}
+          WORKFLOW_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$TARGET_KIND" == "existing" ]]; then
+            gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --limit 1000 \
+              --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+              | EXPECTED_PR_NUMBER="$TARGET_PR_NUMBER" \
+                EXPECTED_PR_BRANCH="$TARGET_BRANCH" \
+                EXPECTED_PR_HEAD_SHA="$TARGET_SHA" \
+                MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+                node scripts/expo-dependency-maintenance/maintenance.mjs assert-selected-pr
+          elif [[ "$TARGET_KIND" == "main" ]]; then
+            if [[ "$TARGET_SHA" != "$WORKFLOW_SHA" || "$TARGET_MAIN_SHA" != "$WORKFLOW_SHA" ]]; then
+              echo "The main dependency target SHA does not match the trusted workflow SHA." >&2
+              exit 1
+            fi
+            current_main_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+            CURRENT_MAIN_SHA="$current_main_sha" \
+              EXPECTED_MAIN_SHA="$TARGET_MAIN_SHA" \
+              MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+              node -e 'if(process.env.CURRENT_MAIN_SHA!==process.env.EXPECTED_MAIN_SHA) throw new Error("main changed during dependency preparation")'
+            gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --limit 1000 \
+              --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+              | CURRENT_MAIN_SHA="$current_main_sha" \
+                EXPECTED_MAIN_SHA="$TARGET_MAIN_SHA" \
+                MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+                node scripts/expo-dependency-maintenance/maintenance.mjs assert-no-pr
+          else
+            echo "Unknown dependency target kind." >&2
             exit 1
           fi
 
-          while IFS= read -r file; do
-            case "$file" in
-              package.json|pnpm-lock.yaml)
-                ;;
-              *)
-                echo "Unexpected changed file: $file"
-                exit 1
-                ;;
-            esac
-          done <<< "$changed_files"
+      - name: Checkout exact publish target
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ needs.prepare.outputs.target_sha }}
+          path: target
+          token: ${{ github.token }}
+          persist-credentials: false
 
-          echo "Allowed changed files:"
-          printf '%s\n' "$changed_files"
-
-      - name: Create automation branch
-        if: steps.expo_check.outputs.needs_fix == 'true'
+      - name: Verify target HEAD and artifact integrity
+        env:
+          EXPECTED_TARGET_SHA: ${{ needs.prepare.outputs.target_sha }}
+          TARGET_PACKAGE_JSON_PATH: target/package.json
+          ARTIFACT_PACKAGE_JSON_PATH: ${{ runner.temp }}/expo-dependency-candidate/package.json
+          ARTIFACT_LOCKFILE_PATH: ${{ runner.temp }}/expo-dependency-candidate/pnpm-lock.yaml
+          EXPECTED_PACKAGE_SHA256: ${{ needs.prepare.outputs.package_sha256 }}
+          EXPECTED_LOCKFILE_SHA256: ${{ needs.prepare.outputs.lockfile_sha256 }}
+          ARTIFACT_CHANGED_FILES: ${{ needs.prepare.outputs.changed_files }}
+          RECOMMENDATIONS_JSON: ${{ needs.prepare.outputs.recommendations }}
         shell: bash
         run: |
-          branch_name="automation/expo-compatible-dependencies-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          echo "AUTOMATION_BRANCH=$branch_name" >> "$GITHUB_ENV"
-          git switch -c "$branch_name"
+          set -euo pipefail
+          actual_sha="$(git -C target rev-parse HEAD)"
+          if [[ "$actual_sha" != "$EXPECTED_TARGET_SHA" ]]; then
+            echo "The publish checkout does not match the validated target SHA." >&2
+            exit 1
+          fi
+          node scripts/expo-dependency-maintenance/maintenance.mjs validate-artifact
 
-      - name: Commit compatible dependency changes
-        if: steps.expo_check.outputs.needs_fix == 'true'
+      - name: Apply only validated dependency files
+        working-directory: target
         shell: bash
         run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/expo-dependency-candidate/package.json" package.json
+          cp "$RUNNER_TEMP/expo-dependency-candidate/pnpm-lock.yaml" pnpm-lock.yaml
+          git diff --check HEAD
+          {
+            git diff --name-only -z HEAD
+            git ls-files --others --exclude-standard -z
+          } | node ../scripts/expo-dependency-maintenance/maintenance.mjs validate-publish-diff >> "$GITHUB_OUTPUT"
+
+      - name: Commit only package and lockfile changes
+        id: commit
+        working-directory: target
+        env:
+          EXPECTED_TARGET_SHA: ${{ needs.prepare.outputs.target_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json pnpm-lock.yaml
+          git add -- package.json pnpm-lock.yaml
+          {
+            git diff --cached --name-only -z
+          } | node ../scripts/expo-dependency-maintenance/maintenance.mjs validate-publish-diff
           git commit -m "chore: align Expo SDK compatible dependencies"
+          commit_sha="$(git rev-parse HEAD)"
+          parent_sha="$(git rev-parse HEAD^)"
+          if [[ "$parent_sha" != "$EXPECTED_TARGET_SHA" ]]; then
+            echo "The dependency commit does not preserve the selected target HEAD as its parent." >&2
+            exit 1
+          fi
+          printf 'commit_sha=%s\n' "$commit_sha" >> "$GITHUB_OUTPUT"
 
-      - name: Push automation branch
-        if: steps.expo_check.outputs.needs_fix == 'true'
+      - name: Revalidate target immediately before push
         env:
           GH_TOKEN: ${{ github.token }}
+          MAINTENANCE_REPOSITORY: ${{ github.repository }}
+          TARGET_KIND: ${{ needs.prepare.outputs.target_kind }}
+          TARGET_PR_NUMBER: ${{ needs.prepare.outputs.target_pr_number }}
+          TARGET_BRANCH: ${{ needs.prepare.outputs.target_branch }}
+          TARGET_SHA: ${{ needs.prepare.outputs.target_sha }}
+          TARGET_MAIN_SHA: ${{ needs.prepare.outputs.target_main_sha }}
+          WORKFLOW_SHA: ${{ github.sha }}
         shell: bash
         run: |
-          gh auth setup-git
-          git push --set-upstream origin "$AUTOMATION_BRANCH"
+          set -euo pipefail
+          if [[ "$TARGET_KIND" == "existing" ]]; then
+            gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --limit 1000 \
+              --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+              | EXPECTED_PR_NUMBER="$TARGET_PR_NUMBER" \
+                EXPECTED_PR_BRANCH="$TARGET_BRANCH" \
+                EXPECTED_PR_HEAD_SHA="$TARGET_SHA" \
+                MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+                node scripts/expo-dependency-maintenance/maintenance.mjs assert-selected-pr
+          elif [[ "$TARGET_KIND" == "main" ]]; then
+            if [[ "$TARGET_SHA" != "$WORKFLOW_SHA" || "$TARGET_MAIN_SHA" != "$WORKFLOW_SHA" ]]; then
+              echo "The main dependency target SHA does not match the trusted workflow SHA." >&2
+              exit 1
+            fi
+            current_main_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+            CURRENT_MAIN_SHA="$current_main_sha" \
+              EXPECTED_MAIN_SHA="$TARGET_MAIN_SHA" \
+              node -e 'if(process.env.CURRENT_MAIN_SHA!==process.env.EXPECTED_MAIN_SHA) throw new Error("main changed during dependency preparation")'
+            gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --limit 1000 \
+              --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+              | CURRENT_MAIN_SHA="$current_main_sha" \
+                EXPECTED_MAIN_SHA="$TARGET_SHA" \
+                MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+                node scripts/expo-dependency-maintenance/maintenance.mjs assert-no-pr
+          else
+            echo "Unknown dependency target kind." >&2
+            exit 1
+          fi
 
-      - name: Create maintenance pull request
-        if: steps.expo_check.outputs.needs_fix == 'true'
+      - name: Exchange OIDC assertion for a short-lived GitHub App token and publish
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_KIND: ${{ needs.prepare.outputs.target_kind }}
+          TARGET_PR_NUMBER: ${{ needs.prepare.outputs.target_pr_number }}
+          TARGET_BRANCH: ${{ needs.prepare.outputs.target_branch }}
+          TARGET_SHA: ${{ needs.prepare.outputs.target_sha }}
+          TARGET_MAIN_SHA: ${{ needs.prepare.outputs.target_main_sha }}
+          WORKFLOW_SHA: ${{ github.sha }}
+          COMMIT_SHA: ${{ steps.commit.outputs.commit_sha }}
+        working-directory: target
         shell: bash
         run: |
-          pr_body="$(cat <<'EOF'
-          このPRは、現在のExpo SDK lineに対するcompatible dependency mismatchを定期検知し、自動生成したものです。
+          set -euo pipefail
+          oidc_token=""
+          installation_token=""
+          cleanup_tokens() {
+            unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+            unset git_credential installation_token oidc_token
+            unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          }
+          trap cleanup_tokens EXIT
 
-          - `pnpm exec expo install --fix`を使用しました。
-          - Expo / React Nativeのmajor.minorは変更していません。
-          - changed fileは`package.json`と`pnpm-lock.yaml`だけです。
-          - fix後の`pnpm exec expo install --check`はPASSしました。
+          if [[ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" || -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]]; then
+            echo "OIDC token request is unavailable." >&2
+            exit 1
+          fi
+          oidc_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=opencode-github-action"
+          oidc_token="$(curl --fail-with-body --silent --show-error --location \
+            --header "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$oidc_url" | \
+            node --input-type=module -e 'let data=""; process.stdin.on("data",(chunk)=>data+=chunk).on("end",()=>process.stdout.write(JSON.parse(data).value))')"
+          unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          if [[ -z "$oidc_token" ]]; then
+            echo "OIDC token response was empty." >&2
+            exit 1
+          fi
+          echo "::add-mask::$oidc_token"
+
+          installation_token="$(curl --fail-with-body --silent --show-error --location --request POST \
+            --header "Authorization: Bearer $oidc_token" \
+            --header "Accept: application/json" \
+            https://api.opencode.ai/exchange_github_app_token | \
+            node --input-type=module -e 'let data=""; process.stdin.on("data",(chunk)=>data+=chunk).on("end",()=>{const token=JSON.parse(data).token;if(typeof token!=="string"||!token)process.exit(1);process.stdout.write(token)})')"
+          if [[ -z "$installation_token" ]]; then
+            echo "GitHub App token exchange returned an empty token." >&2
+            exit 1
+          fi
+          echo "::add-mask::$installation_token"
+
+          branch="$TARGET_BRANCH"
+          if [[ "$TARGET_KIND" == "main" ]]; then
+            branch="automation/expo-compatible-dependencies-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          fi
+          if [[ ! "$branch" =~ ^automation/expo-compatible-dependencies-[0-9]+-[0-9]+$ ]]; then
+            echo "Refusing to publish to a noncanonical Expo dependency branch." >&2
+            exit 1
+          fi
+
+          if [[ "$TARGET_KIND" == "existing" ]]; then
+            gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --limit 1000 \
+              --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+              | EXPECTED_PR_NUMBER="$TARGET_PR_NUMBER" \
+                EXPECTED_PR_BRANCH="$branch" \
+                EXPECTED_PR_HEAD_SHA="$TARGET_SHA" \
+                MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+                node ../scripts/expo-dependency-maintenance/maintenance.mjs assert-selected-pr
+          elif [[ "$TARGET_KIND" == "main" ]]; then
+            if [[ "$TARGET_SHA" != "$WORKFLOW_SHA" || "$TARGET_MAIN_SHA" != "$WORKFLOW_SHA" ]]; then
+              echo "The main dependency target SHA does not match the trusted workflow SHA." >&2
+              exit 1
+            fi
+            current_main_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+            gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --limit 1000 \
+              --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+              | CURRENT_MAIN_SHA="$current_main_sha" \
+                EXPECTED_MAIN_SHA="$TARGET_SHA" \
+                MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+                node ../scripts/expo-dependency-maintenance/maintenance.mjs assert-no-pr
+          else
+            echo "Unknown dependency target kind." >&2
+            exit 1
+          fi
+
+          git_credential="$(printf 'x-access-token:%s' "$installation_token" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $git_credential"
+          git push origin "HEAD:refs/heads/$branch"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 git_credential
+
+          if [[ "$TARGET_KIND" == "main" ]]; then
+            pr_body="$(cat <<'PR_BODY'
+          このPRは、現在のExpo SDK lineに対する推奨依存の不一致を定期確認し、自動生成したものです。
+
+          - `pnpm exec expo install --fix`で互換依存を更新しました。
+          - Expo / React Nativeのmajor.minorは維持しました。
+          - `expo install --check`のremote metadata検証に成功しました。
+          - 自動更新対象は`package.json`と`pnpm-lock.yaml`です。
           - auto-mergeは行いません。
-          EOF
+          PR_BODY
           )"
-          gh pr create \
+            pr_url="$(GH_TOKEN="$installation_token" gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --head "$branch" \
+              --title "chore: Expo SDK推奨依存へ同期する" \
+              --body "$pr_body")"
+            pr_number="${pr_url##*/}"
+            if [[ ! "$pr_number" =~ ^[0-9]+$ ]]; then
+              echo "Could not read the created Expo maintenance PR number." >&2
+              exit 1
+            fi
+          else
+            pr_number="$TARGET_PR_NUMBER"
+          fi
+
+          GH_TOKEN="$installation_token" gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
             --base main \
-            --head "$AUTOMATION_BRANCH" \
-            --title "chore: Expo SDK推奨依存へ同期する" \
-            --body "$pr_body"
+            --state open \
+            --limit 1000 \
+            --json number,state,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author \
+            | EXPECTED_PR_NUMBER="$pr_number" \
+              EXPECTED_PR_BRANCH="$branch" \
+              EXPECTED_PR_HEAD_SHA="$COMMIT_SHA" \
+              MAINTENANCE_REPOSITORY="$GITHUB_REPOSITORY" \
+              node ../scripts/expo-dependency-maintenance/maintenance.mjs assert-selected-pr
