@@ -65,7 +65,7 @@
   - [x] 6. Expo maintenance workflow契約を正常系・異常系・安全性要件に合わせて更新する。
   - [x] 7. PR #199のexpo-router、配布素材、NOTICE、bundle、受入Planへの今回の差分影響を確認する。
   - [x] 8. 関連標準ゲートを実行し、独立read-only reviewのP2を修正して再検証する。sandbox制約による未実行・失敗は実行記録に区別して残す。
-  - [ ] 9. Run ArtifactとPR本文を確定し、sanitizer/security scanを通す。
+  - [x] 9. Run ArtifactとPR本文を確定し、sanitizer/security scanを通す。
   - [ ] 10. 対象branch/PR/head確認後に通常commit/pushし、同一最新SHAのWeb/Mobile CIと必須Maestro flowを確認する。
 
 ## 6. 検証方法
@@ -88,3 +88,22 @@
 
 - 2026-11-24のPlan/RunはAndroid CI調査の歴史として保持し、今回の依存不一致認識を上書きしない。
 - GitHub公式資料: [GITHUB_TOKENによるworkflow trigger](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)、[workflow dispatch API permission](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)。Expo公式資料: [Expo CLI version validation](https://docs.expo.dev/more/expo-cli/#version-validation)、[package.json Expo設定](https://docs.expo.dev/versions/latest/config/package-json/)。
+
+## 10. 実行結果追記（2026-12-02）
+
+- 依存修正とExpo maintenance workflow改善を実装し、PR #229 branchへ通常pushした。最新HEADは `3a72fa0fd4621ac1a8f6d47e69b2fa866cc8dcd6`。
+- 初回push後のWeb CI `46735593720` は既存security workflow contractがrepo内`id-token: write`を1件に固定していたためFAILURE。contractを「security workflow内1件」と「許可されたOIDC workflow全件」に修正した。
+- 最新HEADのWeb CI `46738640094` はSUCCESS。Mobile App CI `46738640496` は、Expo Doctorを含むNative Static、Android Automation/Production-validation Build、Production Bundle Guard、Android Runtime/MaestroがSUCCESS。必須Maestro flowも実行・成功した。
+- 同Mobile runのiOS Automation Build `142977901541` とiOS Production-validation Build `142977901575` は20:59:12Zにcancelled、runner未割当（runner_id=0）、stepなし、job logsなし。iOS verifyと`native-ci / verify`はabandoned buildによりFAILURE。20:00–22:00Zのrun一覧で競合runは見つからず、cancel actor/reasonを特定できない。旧head runのiOS build cancellationは新head run開始時と一致するが、最新runで15分後に起きたcancelを既存concurrency設定に結び付ける証拠はないため、iOS workflow変更は行わない。
+- キャンセル済みiOS buildの対象job rerunを自動レビューが拒否した。提示理由は、原因不明cancelへのrerunは根拠のないretryに該当し、OIDC承認はActions rerunを認めない、というもの。拒否を別経路のCI起動で迂回しない。ユーザー判断まで最新CIのiOS受入は未完了。
+- 独立read-only reviewは最終差分でactionable findingなし。ローカルExpo DoctorはExpo config schema API timeout。`pnpm run verify`のlocalhost bindとcontract fixtureのgit initはsandbox `EPERM`、Web/Native component testsにworker timeoutが残り、成功扱いにしない。
+- PR #199への今回の新しい影響なし（`expo-router 57.0.32`未変更）。PR #199・main・branch保護設定は未変更。定期workflowの実運用はdefault branchへ反映後にのみ確認可能。
+- 関連公式仕様: [再利用workflowのconcurrency注意](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations)、[workflow/job concurrency](https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency)。
+
+## 11. iOS rerunと最新HEAD受入状況の追記（2026-12-02）
+
+- 直前の追記時点ではiOS build jobsがrunner割当て前にcancelledとなり、Mobile App CI集約がFAILUREだった。その後、ユーザーの明示指示を受けて対象SHA `3a72fa0fd4621ac1a8f6d47e69b2fa866cc8dcd6`のcancelled jobsを限定再実行した。
+- iOS Automation Buildはattempt 2でSUCCESS（job `143096257766`）、iOS Production-validation Buildはattempt 3でSUCCESS（job `143113509836`）。iOS Native CI Verify（`143131903272`）と`native-ci / verify`（`143131949756`）もSUCCESS。Mobile App CI [run 46738640496](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46738640496)のattempt 3は同じhead SHAでSUCCESSとなった。
+- Web CI [run 46738640094](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46738640094)はSUCCESS。Mobile runではExpo Doctor 17/17、Android builds、Production Bundle Guard、Android Runtime / Maestroが成功し、必須Maestro flow 17件も実行・成功している。
+- 初回cancelのactor/reasonは引き続き特定できない。rerunが成功し、同じcancelは再現しなかったため、iOS concurrencyやrunner設定を憶測で変更しない。
+- 以上はSHA `3a72fa0...`の証拠である。Run/Planの最終記録をPR branchへ通常追加commit/pushすると別のhead SHAになるため、その新HEADのWeb/Mobile必須CIとMaestroを別途確認する。default branch上での定期workflow実行もmain反映後の確認事項として残す。

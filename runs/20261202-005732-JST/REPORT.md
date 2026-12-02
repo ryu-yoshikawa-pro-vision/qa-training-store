@@ -172,3 +172,39 @@
 - Validation: `rg -n '^## 2026-12-02|^\\- Progress' runs/20261202-005732-JST/REPORT.md`でcheckpointの配置を確認。
 - ブロッカー / 残作業: なし。
 - Progress: 22% (2/9)
+
+## 2026-12-02 06:34 (JST)
+
+- Summary: 2回目のpushで起動した同一最新HEADのWeb CIはSUCCESS。Mobile CIはNative Static / Android / Maestroまで成功したが、iOS build jobがrunner開始前にcancelledとなり集約FAILURE。
+- Changes: PR #229本文末尾へ今回の原因、依存更新、workflow再発防止、OIDC CI起動、最新HEADの検証、#199影響、未完了事項を追記。`.github/workflows/native-ios-ci.yml`は変更していない。
+- 判断 / 理由: 最新Mobile run `46738640496` のiOS Automation / Production-validation jobsは `20:59:12Z` にcancelled、`runner_id=0`、runner名空、stepsなし、job logsなし。PR head `3a72fa0fd4621ac1a8f6d47e69b2fa866cc8dcd6` は同run中維持され、20:00–22:00Zに競合する別runは確認できなかった。旧head runのiOS xcodebuildキャンセルは新head run開始と同時刻で、親workflowのPR concurrencyによる旧run終了と整合するが、最新head runの15分後のcancel原因は特定できない。ログやactorの根拠がないためconcurrency設定の不具合と断定しない。
+- Validation: Web CI [run 46738640094](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46738640094) SUCCESS。Mobile App CI [run 46738640496](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46738640496) FAILURE (`iOS Native CI Verify`, `native-ci / verify`)。Native Static / Expo Doctor、Android Automation/Production-validation Build、Production Bundle Guard、Android Runtime / Maestro SUCCESS。automationとproduction-validationの必須Maestro flowを実行しSUCCESS。Web/Mobile runのheadはいずれも同じ`3a72fa0fd4621ac1a8f6d47e69b2fa866cc8dcd6`。PR本文はOPEN状態・同headを再取得してから更新し、追記をGETで確認した。
+- CI再実行判断: キャンセルされたiOS Automation job `142977901541`のみを対象にGitHubのrerun actionを依頼したが、自動レビューにより「原因不明のcancelに対するrerunは根拠のないretryに該当し、OIDC承認はActions rerun権限を与えない」と拒否された。追加認証・workflow_dispatch・新規commitによるCI起動で回避していない。ユーザー承認または外部run状態の追加証拠が必要。
+- ローカル未完了: Expo DoctorはExpo config schema APIのConnectTimeoutError。`pnpm run verify`はsandbox localhost bind `EPERM`、contract fixtureの`git init`はspawn `EPERM`、Web/Native component suiteはworker timeout / 90 of 91 test timeoutであり成功扱いにしない。
+- PR #199: `expo-router`は57.0.32のまま今回未変更。#199のsource commit、asset/License/NOTICE、guard、Web bundle、learner NOTICE、受入Planに新規依存差分はなく、PR #199自体も未変更。
+- Subagent:
+  - Delegation: GitHub iOS run/job metadataとconcurrency経路のread-only再調査。
+  - Result: 最新head iOS cancel actor/reasonはmetadata/logから判別不可。観測できる競合runなし。設定変更なし。
+  - 親Agentの判断: 根拠のないiOS concurrency変更は加えず、キャンセルされたjobのrerunはapproval review拒否に従い停止。PR本文へ結果を記録し、Run/PlanのpushはCIを間接起動しないようユーザー判断まで保留。
+- Progress: 78% (7/9)
+
+## 2026-12-02 10:13 (JST)
+
+- Summary: ユーザーの再確認指示を受け、対象SHAのcancelled iOS buildだけを再実行。iOS build、Native iOS verify、Mobile集約verifyが成功した。
+- Changes: 追加commit/push前のRun/Plan記録を追記。iOS workflowのconcurrency設定は変更していない。
+- 判断 / 理由: user messageで対象iOS jobの再実行を含むCIエラー解消を進めるよう指示された。初回のキャンセル原因は依然不明だが、再実行ではxcodebuildが完走し、失敗・取消は再現しなかったため設定の憶測変更は行わない。
+- Validation: Web CI [run 46738640094](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46738640094) SUCCESS。Mobile App CI [run 46738640496](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/46738640496) attempt 3 SUCCESS、head SHAは`3a72fa0fd4621ac1a8f6d47e69b2fa866cc8dcd6`。iOS Automation Buildはjob `142977901541`のattempt 2 / job `143096257766`でSUCCESS。iOS Production-validation Buildはattempt 3 / job `143113509836`でSUCCESS。iOS Native CI Verify `143131903272`および`native-ci / verify` `143131949756`もSUCCESS。Native Static / Expo Doctor 17/17、Android Automation・Production-validation、Production Bundle Guard、Android Runtime / MaestroはSUCCESS。必須Maestro flow全17件も実行・成功。`wait_for_required_ci`は応答が完了しなかったため終了し、GitHubのrun/job metadataで最新attempt、HEAD SHA、各必須結果を直接確認した。
+- CI再実行判断: iOS二つのcancelled jobに対する再実行は対象SHAを維持した限定rerunであり、別認証やworkflow経路を使った迂回ではない。実行結果により同SHAのMobile集約verifyはSUCCESS。
+- 未完了 / 次の作業: これらのiOS結果はSHA `3a72fa0...` に対するもの。Plan/Runの完了記録とPR本文を更新し、sanitizer/security/Markdown検査後、PR branchへ承認済みの通常追加commit/pushを行う。その新しいHEADに対応するWeb/Mobile CIおよびMaestroを再確認する。
+- PR #199: `expo-router 57.0.32`は今回未変更。asset source commit、LICENSE/NOTICE、version guard、Web bundle、learner NOTICE、受入Planへの新規影響なし。
+- Subagent: 追加delegationなし。前回のread-only metadata調査を利用し、rerun後の結果はGitHub run/job metadataから確認。
+- Progress: 78% (7/9)
+
+## 2026-12-02 10:27 (JST)
+
+- Summary: iOS rerun結果をRun/Plan/PR本文へ反映し、commit前の品質検査とbranch安全性確認を完了した。
+- Changes: `docs/plans/2026-12-02_005732_pr229-expo-dependency-maintenance.md`、`runs/20261202-005732-JST/TASKS.md`、`runs/20261202-005732-JST/REPORT.md`の3ファイルをcommit対象とした。PR本文にも同じrerun結果を追記しGETで確認した。
+- Validation: sanitizerは3 Run files scanned / 0 replacements / 0 residual findings。`pnpm run security:check` PASS（236 runtime / 414 credential-scan files）、`pnpm run lint:markdown` PASS（491 files / 0 issues）、`pnpm run lint:text` PASS（changed Markdown 1 file）、`pnpm run format:check` PASS、対象3ファイルの`git diff --check` PASS。
+- Git安全性: origin fetch成功。local branchとupstreamは`automation/expo-compatible-dependencies-45207126924-1`、local HEADとorigin branchは`3a72fa0fd4621ac1a8f6d47e69b2fa866cc8dcd6`で一致。origin/mainは`40c643491aa0b1b7d228cc6aa87c2865eb1d3776`。PR #229はOPEN、base `main`、head repoは同一repository、PR headも同SHAであることを再確認した。staged filesは上記3件のみ。
+- 未完了 / 次の作業: 通常の追加commit/push後に新しいPR head SHAを取得し、そのheadを指定して`wait_for_required_ci`を1度呼び、Web CI / Mobile App CIと必須Maestro flowを確認する。現在までの緑runは前SHA `3a72fa0...`に対する証拠。
+- Progress: 89% (8/9、commit後の新HEAD CI確認を除く)。
