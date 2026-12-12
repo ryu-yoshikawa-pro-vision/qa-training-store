@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { OFFICIAL_PREPARATION_SEQUENCE } from "../../scripts/agentic-qa/contracts";
 import { prepareChallenge } from "../../scripts/agentic-qa/prepare-challenge";
 
@@ -12,6 +12,10 @@ describe("Agentic QA preparation runtime", () => {
     const runId = "20260810-211500-JST";
     const runDir = fs.mkdtempSync(path.join(os.tmpdir(), "agentic-qa-preparation-contract-"));
     const artifactDir = path.join(rootDir, ".artifacts", "agentic-qa", runId);
+    const eventPath = path.join(runDir, "push-event.json");
+    fs.writeFileSync(eventPath, JSON.stringify({ ref: "refs/heads/main" }));
+    vi.stubEnv("GITHUB_EVENT_PATH", eventPath);
+    vi.stubEnv("COURSE_SOURCE_SHA", undefined);
     try {
       const result = await prepareChallenge({
         rootDir,
@@ -26,6 +30,7 @@ describe("Agentic QA preparation runtime", () => {
       expect(fs.existsSync(path.join(result.isolated_root.root, "node_modules"))).toBe(false);
       expect(result.benchmark_revision.manifest.runner_profile).toBeUndefined();
     } finally {
+      vi.unstubAllEnvs();
       fs.rmSync(runDir, { recursive: true, force: true });
       fs.rmSync(artifactDir, { recursive: true, force: true });
     }
