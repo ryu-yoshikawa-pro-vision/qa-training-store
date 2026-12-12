@@ -3,7 +3,10 @@ import fs from "node:fs";
 
 export const COURSE_SOURCE_SHA_ENV = "COURSE_SOURCE_SHA";
 
-export function resolveCourseSourceSha(rootDir: string, env = process.env): string {
+export function resolveCourseSourceSha(
+  rootDir: string,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): string {
   // A disposable build has no .git. Its caller passes the resolved SHA.
   let sha = env[COURSE_SOURCE_SHA_ENV];
   const eventPath = env.GITHUB_EVENT_PATH;
