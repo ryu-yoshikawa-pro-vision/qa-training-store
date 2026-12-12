@@ -7,6 +7,7 @@ import { performance } from "node:perf_hooks";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium, type Page } from "@playwright/test";
+import { COURSE_SOURCE_SHA_ENV, resolveCourseSourceSha } from "../docs/course-source-sha";
 import {
   answerKeySchema,
   benchmarkManifestSchema,
@@ -380,6 +381,7 @@ function runWebBuild(
   disposable: string,
   preparationRoot: string,
   phase: "baseline" | "patched",
+  courseSourceSha: string,
 ): void {
   fs.mkdirSync(preparationRoot, { recursive: true });
   const logPath = path.join(preparationRoot, `${phase}-build.log`);
@@ -388,7 +390,10 @@ function runWebBuild(
     const output = execFileSync(invocation.command, invocation.args, {
       cwd: disposable,
       encoding: "utf8",
-      env: disposableRuntimeEnvironment(disposable),
+      env: {
+        ...disposableRuntimeEnvironment(disposable),
+        [COURSE_SOURCE_SHA_ENV]: courseSourceSha,
+      },
       stdio: ["ignore", "pipe", "pipe"],
       timeout: 600_000,
     });
@@ -585,8 +590,9 @@ async function startWebRuntime(
   disposable: string,
   preparationRoot: string,
   phase: "baseline" | "patched",
+  courseSourceSha: string,
 ): Promise<RunningWebRuntime> {
-  runWebBuild(disposable, preparationRoot, phase);
+  runWebBuild(disposable, preparationRoot, phase, courseSourceSha);
   const port = await findFreePort();
   const url = `http://127.0.0.1:${port}/`;
   const stdout: string[] = [];
@@ -667,8 +673,9 @@ async function runWebRuntimePhase(
   preparationRoot: string,
   phase: "baseline" | "patched",
   challenge: Challenge,
+  courseSourceSha: string,
 ): Promise<RuntimeSanityPhase> {
-  const runtime = await startWebRuntime(disposable, preparationRoot, phase);
+  const runtime = await startWebRuntime(disposable, preparationRoot, phase, courseSourceSha);
   try {
     const groundTruth = await runtime.withPage((page) =>
       runChallengeGroundTruthSanity(page, runtime.baseUrl, challenge, phase),
@@ -698,6 +705,7 @@ async function prepareWebRuntime(
   patchFile: string | null,
   preparationRoot: string,
   challenge: Challenge,
+  courseSourceSha: string,
 ): Promise<{
   patch: PatchPreparation;
   runtimeSanity: RuntimeSanity;
@@ -707,10 +715,21 @@ async function prepareWebRuntime(
   served_html: string;
 }> {
   const reset = initialStateForChallenge(challenge);
-  const baseline = await runWebRuntimePhase(disposable, preparationRoot, "baseline", challenge);
+  const baseline = await runWebRuntimePhase(
+    disposable,
+    preparationRoot,
+    "baseline",
+    challenge,
+    courseSourceSha,
+  );
   fs.rmSync(path.join(disposable, "dist"), { recursive: true, force: true });
   const patch = applyPatchToDisposable(rootDir, disposable, patchFile);
-  const patchedRuntime = await startWebRuntime(disposable, preparationRoot, "patched");
+  const patchedRuntime = await startWebRuntime(
+    disposable,
+    preparationRoot,
+    "patched",
+    courseSourceSha,
+  );
   try {
     const patchedGroundTruth = await patchedRuntime.withPage((page) =>
       runChallengeGroundTruthSanity(page, patchedRuntime.baseUrl, challenge, "patched"),
@@ -955,6 +974,9 @@ export async function prepareChallenge(input: {
         : `training/agentic-qa/instructor/challenge-patches/${challenge.challenge_id}.patch`,
     runnerProfile,
   });
+  const courseSourceSha = resolveCourseSourceSha(rootDir, {
+    GITHUB_EVENT_PATH: process.env.GITHUB_EVENT_PATH,
+  });
   const disposable = copyDisposableSource(rootDir);
   let patch: PatchPreparation;
   let runtimeSanity: RuntimeSanity;
@@ -981,6 +1003,7 @@ export async function prepareChallenge(input: {
       patchFile,
       preparationRoot,
       challenge,
+      courseSourceSha,
     );
     preparedWebRuntime = prepared;
     patch = prepared.patch;
