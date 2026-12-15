@@ -581,9 +581,9 @@ M03のテスト条件（Condition）とテストケース（Case）の設計を�
 6. **CoverageとCaseを結ぶ**：
    `materialize_coverage(artifact)` によるカバレッジ情報の生成と、テストケース（Case）の作成・参照の照合を行います。TR（テスト要求）→ TCN（テスト条件ノード）→ CI（カバレッジ項目）→ Case（テストケース）→ BR/AC（仕様根拠）の連鎖が成立しているかを、単にID文字列が存在するかだけでなく、意味的な妥当性も含めて点検します。
 7. **現在の成果物を保存する**：
-   所定の作業ディレクトリに `workspace/M03/condition-design.md` および `workspace/M03/cases.md` を作成・確認し、実際に使用した入力と実行結果を `condition-runtime-evidence.json` および `case-runtime-evidence.json` に保存します。`artifact_markdown` の項目には、対応する現在のMarkdownファイル全文を正確に一致させて格納します。`skill`、`normalized_skill_input`、`partial_rerun`、過去の成果物情報などの値には、**実際の実行に用いた真実の値**を記録します。見本のJSONをそのままコピー＆ペーストしたり、`valid=true` と手入力して偽りの証拠を作成したりしてはいけません。
+   演習のP01〜P05を済ませ、`workspace/M03/condition-design.md` と `workspace/M03/cases.md` に設計内容と実際の `Machine Runtime Result` を残します。`condition-runtime-evidence.json` と `case-runtime-evidence.json` に保存するのは **検証入力だけ** です。`artifact_markdown` には対応するMarkdownの先頭のBOMを除いた全文を入れ、`skill`、`normalized_skill_input`、`partial_rerun`、過去の成果物情報には実際に使用した値を記録します。テンプレートの転記や `valid=true` の自己申告は証拠になりません。
 8. **決定論的検証を実行する**：
-   リポジトリのルートディレクトリにおいて、実際の入力JSONファイルが存在することを確認した上で、次の2つの検証コマンドを実行します。
+   リポジトリのルートで次の2つのコマンドを実行すると、検証結果が画面に表示されます。演習ページの一括照合では、結果を入力とは別の `condition-verification-result.json` と `case-verification-result.json` に保存します。
 
    ```bash
    python3 .agents/skills/test-condition-design/scripts/runtime_contract.py < workspace/M03/condition-runtime-evidence.json

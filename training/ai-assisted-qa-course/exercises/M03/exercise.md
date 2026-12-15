@@ -22,7 +22,8 @@ M02提出物またはこのモジュールの別ID公開サンプル、Cart仕�
 
    製品データや条件組合せが確認できない行は値を作らず、必要な入力と確認方法を未決として記録します。4技法すべてを固定Skillのruntimeで実行する必要はありません。Skill統合の機械証拠は、同一artifact群で実行した一つの選択技法についてのみ記録します。
 5. `materialize_coverage(artifact)`でcurrent CIを作り、Caseを生成してTR→TCN→CI→Case→BR/ACの参照を照合します。4技法の練習Caseも技法ごとの行から追跡できるようにします。
-6. `verify_runtime_evidence` の入力は、`workspace/M03/condition-runtime-evidence.json`と`workspace/M03/case-runtime-evidence.json`へそれぞれ保存します。`artifact_markdown`は同じ行程で作った現在の`condition-design.md`または`cases.md`の全文と一致させ、`skill`、`normalized_skill_input`、`partial_rerun`、previous artifactも実際の実行に使った値を記録します。テンプレートのplaceholderや自己申告の出力は証拠になりません。
+6. 後半の「追加実践」でP01〜P05を先に行います。最初の4技法のworksheetは残し、P01〜P04の条件と期待を`condition-design.md`に、対応するCaseを`cases.md`に保存します。P05では技法を選んだ理由も記録します。追加実践のすべてをruntimeで実行する必要はありません。P06は次の検証が済んでから行います。
+7. `verify_runtime_evidence` の入力だけを、`workspace/M03/condition-runtime-evidence.json`と`workspace/M03/case-runtime-evidence.json`にUTF-8（BOMなし）で保存します。`artifact_markdown`には現在の`condition-design.md`または`cases.md`の全文を入れます。先頭にBOMがあれば除いてください。`skill`、`normalized_skill_input`、`partial_rerun`、previous artifactには実際に使った値を記録します。テンプレートのplaceholderや自己申告の出力は証拠になりません。
 
 ### 条件とケースの検証入力をまとめて確認する
 
@@ -99,9 +100,9 @@ Phase 1正式評価が将来再開された場合の設計では、配布元の�
 3. **P03 複合条件のデシジョンテーブル（M03-03）**：`BR-CART-003`の価格変更の有無と、在庫切れの有無を2値で組み合わせて4ルールにします。各ルールでチェックアウト可否、ユーザーによる承認や明細修正の必要性、**両方同時に起きた場合の未明示の処理順**を区別します。**証拠**：4行、仕様で決まる期待、決まらない期待と質問。
 4. **P04 途中で拒否される状態遷移（M03-04）**：`BR-CART-001`の許容上限3・初期数量1という仮想状態から、数量2への変更→数量4への変更要求→数量0指定、の順に状態図と遷移表を作ります。2番目の拒否では数量2を維持し、3番目は明細削除の業務規則として扱います。**Web UIで数量0を選択できることは前提にしません。** **証拠**：操作前後、禁止/拒否、UIからの実行可否。
 5. **P05 技法を選び直す（M03-01〜04）**：「再検証の4状態」「支配する上限が変わる2条件」「価格と在庫の組合せ」「数量の連続変更」のうち2題材を選び、主に使う技法・補助技法・不採用の理由を記録します。たとえば表ができても期待が未決ならCaseを実行可能とはしません。**証拠**：条件→技法→選定理由→Case→必要データ。
-6. **P06 固定Skillの機械検証と人の意味評価（M03-05）**：既存の`condition-runtime-evidence.json`と`case-runtime-evidence.json`を改変せず、検証した2件の`valid/issues/missing/extra`を記録します。**別の一時的なコピー**で誤った参照IDを入れた場合、helperがどう拒否するか確認します。次にhelperでvalidなCaseでも仕様に反する期待を含められる可能性を説明します。**証拠**：本番2件の結果、一時的な負例の結果、仕様レビューの採否。
+6. **P06 固定Skillの機械検証と人の意味評価（M03-05）**：既存の`condition-runtime-evidence.json`と`case-runtime-evidence.json`を改変せず、検証した2件の`valid/issues/missing/extra`を記録します。**一時コピー**の`artifact_markdown`にある`Machine Runtime Input`の参照IDを1つだけ誤った値に変えます。コピーを対応するhelperだけに入力し、`valid`と`issues`を確認します。本文だけの変更や、提出物との全文不一致によるBLOCKEDは、この負例の証拠になりません。次にhelperでvalidなCaseでも仕様に反する期待を含められる可能性を説明します。**証拠**：本番2件の結果、一時的な負例の結果、仕様レビューの採否。
 
-**完了確認**：P01〜P04で作った条件・期待・Caseを`condition-design.md`/`cases.md`の独立実践欄へ保存します。すべてをruntimeへ無理に投入する必要はありません。前の4技法worksheetと同一内容なら新しい実践の達成としません。
+**完了確認**：最初のworksheetの転記は、独立した実践に数えません。P06の記録などで検証後にどちらかのMarkdownを変更したら、必要なSkill処理をやり直し、両方の検証入力を作り直します。「条件とケースの検証入力をまとめて確認する」のコード全体を再実行し、最終版との一致を確認してください。
 
 ## AIチューターで反復する補助練習（実動作・正式評価は別）
 

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { validateTrainingWorkflow } from "./workflow-contract";
 
 const FULL_SHA = /^[0-9a-f]{40}$/;
@@ -38,68 +39,75 @@ function parseManifest(text: string): { sourceSha: string; resolvedSourceSha: st
   return { sourceSha: record.sourceSha, resolvedSourceSha: record.resolvedSourceSha };
 }
 
-const root = resolve(option("--root"));
-const workflowDirectory = join(root, ".github", "workflows");
-if (!existsSync(workflowDirectory)) fail(".github/workflows is missing");
+export function validateTrainingCopyLayout(root: string): string {
+  const workflowDirectory = join(root, ".github", "workflows");
+  if (!existsSync(workflowDirectory)) fail(".github/workflows is missing");
 
-const activeWorkflows = readdirSync(workflowDirectory).filter(
-  (name) => name.endsWith(".yml") || name.endsWith(".yaml"),
-);
-if (
-  activeWorkflows.length !== activeWorkflowAllowlist.size ||
-  activeWorkflows.some((name) => !activeWorkflowAllowlist.has(name))
-) {
-  fail(
-    `active workflow allowlist must be exactly ${[...activeWorkflowAllowlist].join(", ")}; found ${activeWorkflows.join(", ")}`,
+  const activeWorkflows = readdirSync(workflowDirectory).filter(
+    (name) => name.endsWith(".yml") || name.endsWith(".yaml"),
   );
-}
-
-const manifestPath = join(root, "training-copy-source.json");
-if (!existsSync(manifestPath)) fail("training-copy-source.json is missing");
-const manifest = parseManifest(readFileSync(manifestPath, "utf8"));
-if (!FULL_SHA.test(manifest.sourceSha)) fail("manifest sourceSha is not a full lowercase SHA");
-if (manifest.resolvedSourceSha !== manifest.sourceSha)
-  fail("manifest source SHA was not resolved exactly");
-if (git(["rev-parse", "HEAD"], root) !== manifest.sourceSha)
-  fail("copy HEAD does not match resolved source SHA");
-
-for (const workflowName of activeWorkflowAllowlist) {
-  const templatePath = join(root, "training", "github-actions", workflowName);
-  const activePath = join(workflowDirectory, workflowName);
-  if (!existsSync(templatePath)) fail(`template is missing: ${templatePath}`);
-  if (readFileSync(templatePath, "utf8") !== readFileSync(activePath, "utf8"))
-    fail(`${workflowName} does not match its repository-owned Training template`);
-}
-
-for (const workflowName of activeWorkflowAllowlist) {
-  const workflowPath = join(workflowDirectory, workflowName);
-  const text = readFileSync(workflowPath, "utf8");
-  try {
-    validateTrainingWorkflow(workflowName, text);
-  } catch (error) {
-    fail(error instanceof Error ? error.message : String(error));
+  if (
+    activeWorkflows.length !== activeWorkflowAllowlist.size ||
+    activeWorkflows.some((name) => !activeWorkflowAllowlist.has(name))
+  ) {
+    fail(
+      `active workflow allowlist must be exactly ${[...activeWorkflowAllowlist].join(", ")}; found ${activeWorkflows.join(", ")}`,
+    );
   }
-  if (workflowName === "training-native-ci.yml") {
-    for (const required of [
-      "ubuntu-24.04",
-      'java-version: "17"',
-      'MAESTRO_VERSION: "2.8.0"',
-      "maestro/bin/maestro",
-      "--version",
-      'ANDROID_API_LEVEL: "34"',
-      "google_apis",
-      "x86_64",
-      "KVM",
-      "sys.boot_completed",
-      "timeout",
-      "adb devices",
-      "if: always()",
-      "-avd",
-    ]) {
-      if (!text.includes(required))
-        fail(`${workflowName} is missing Android runtime contract token: ${required}`);
+
+  const manifestPath = join(root, "training-copy-source.json");
+  if (!existsSync(manifestPath)) fail("training-copy-source.json is missing");
+  const manifest = parseManifest(readFileSync(manifestPath, "utf8"));
+  if (!FULL_SHA.test(manifest.sourceSha)) fail("manifest sourceSha is not a full lowercase SHA");
+  if (manifest.resolvedSourceSha !== manifest.sourceSha)
+    fail("manifest source SHA was not resolved exactly");
+
+  for (const workflowName of activeWorkflowAllowlist) {
+    const templatePath = join(root, "training", "github-actions", workflowName);
+    const activePath = join(workflowDirectory, workflowName);
+    if (!existsSync(templatePath)) fail(`template is missing: ${templatePath}`);
+    if (readFileSync(templatePath, "utf8") !== readFileSync(activePath, "utf8"))
+      fail(`${workflowName} does not match its repository-owned Training template`);
+  }
+
+  for (const workflowName of activeWorkflowAllowlist) {
+    const workflowPath = join(workflowDirectory, workflowName);
+    const text = readFileSync(workflowPath, "utf8");
+    try {
+      validateTrainingWorkflow(workflowName, text);
+    } catch (error) {
+      fail(error instanceof Error ? error.message : String(error));
+    }
+    if (workflowName === "training-native-ci.yml") {
+      for (const required of [
+        "ubuntu-24.04",
+        'java-version: "17"',
+        'MAESTRO_VERSION: "2.8.0"',
+        "maestro/bin/maestro",
+        "--version",
+        'ANDROID_API_LEVEL: "34"',
+        "google_apis",
+        "x86_64",
+        "KVM",
+        "sys.boot_completed",
+        "timeout",
+        "adb devices",
+        "if: always()",
+        "-avd",
+      ]) {
+        if (!text.includes(required))
+          fail(`${workflowName} is missing Android runtime contract token: ${required}`);
+      }
     }
   }
+  return manifest.sourceSha;
 }
 
-console.log(`Training Copy validation passed for ${manifest.sourceSha}`);
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const root = resolve(option("--root"));
+  const sourceSha = validateTrainingCopyLayout(root);
+  // HEAD equals the source only at preparation, not after learners commit their exercises.
+  if (git(["rev-parse", "HEAD"], root) !== sourceSha)
+    fail("copy HEAD does not match resolved source SHA");
+  console.log(`Training Copy validation passed for ${sourceSha}`);
+}

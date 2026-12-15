@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { isSeq, parseDocument } from "yaml";
 import { isNormativeSpecPath } from "./spec/build-spec";
 import { isExternalLink, parseMarkdownFile } from "./spec/markdown";
 import { collectNormativeSpecReferences } from "./spec/validate-spec";
+import { validateTrainingCopyLayout } from "./training/validate-training-copy";
 import { validateTrainingWorkflow } from "./training/workflow-contract";
 import { WORKBOOK_HEADERS } from "./training/workbook-schema";
 
@@ -605,6 +607,17 @@ function validateTrainingAssets(rootDir: string): string[] {
   return ["training-chromium", "training-mobile-chromium"];
 }
 
+function sourceWorkflowRows(rootDir: string, relativePath: string) {
+  const workflow = parseDocument(read(rootDir, relativePath));
+  if (workflow.errors.length) fail(`${relativePath} is not valid YAML`);
+  return (...keys: string[]): Record<string, unknown>[] => {
+    const rows = workflow.getIn(["jobs", ...keys]);
+    if (!isSeq(rows)) fail(`${relativePath} is missing jobs.${keys.join(".")}`);
+    const values: unknown[] = rows.toJSON();
+    return values.filter(isRecord);
+  };
+}
+
 export function validateCurriculum(rootDir = process.cwd()): CurriculumSummary {
   for (const relativePath of REQUIRED_CURRICULUM_FILES) read(rootDir, relativePath);
   const rubric = read(rootDir, "docs/curriculum/test-automation/02_competency-rubric.md");
@@ -671,24 +684,50 @@ export function validateCurriculum(rootDir = process.cwd()): CurriculumSummary {
   const tsconfigTraining = read(rootDir, "tsconfig.training.json");
   assertContains(tsconfigTraining, "playwright.training.config.ts", "Training TypeScript config");
   assertContains(tsconfigTraining, "training/**/*.ts", "Training TypeScript config");
-  const phaseOneWorkflow = read(rootDir, ".github/workflows/ci.yml");
-  assertContains(phaseOneWorkflow, "pnpm run validate:curriculum", "Phase 1 CI");
-  assertContains(phaseOneWorkflow, "pnpm run training:web:baseline", "Phase 1 CI");
-  assertContains(
-    phaseOneWorkflow,
-    "PLAYWRIGHT_BASE_URL: ${{ matrix.name == 'training-web-baseline' && 'http://127.0.0.1:8082'",
-    "Phase 1 Training Web runtime",
-  );
-  assertContains(
-    read(rootDir, ".github/workflows/native-ci.yml"),
-    "training/maestro/**",
-    "Native change detection",
-  );
-  assertContains(
-    read(rootDir, ".github/workflows/native-ci.yml"),
-    "training/maestro/baseline/native-training-baseline.yaml",
-    "Native Training baseline",
-  );
+  let sourceWorkflows = ".github/workflows";
+  if (fs.existsSync(path.join(rootDir, "training-copy-source.json"))) {
+    validateTrainingCopyLayout(rootDir);
+    sourceWorkflows = ".github/training-copy-source-workflows";
+  }
+  const web = sourceWorkflowRows(rootDir, `${sourceWorkflows}/ci.yml`);
+  if (!web("style-quality", "steps").some((step) => step.run === "pnpm run validate:curriculum"))
+    fail("Phase 1 CI is missing: pnpm run validate:curriculum");
+  const matrix = web("e2e-chromium", "strategy", "matrix", "include");
+  if (
+    !matrix.some(
+      (entry) =>
+        entry.name === "training-web-baseline" &&
+        entry.command === "pnpm run training:web:baseline",
+    )
+  )
+    fail("Phase 1 CI is missing: command: pnpm run training:web:baseline");
+  if (
+    !web("e2e-chromium", "steps").some(
+      (step) =>
+        step.run === "${{ matrix.command }}" &&
+        isRecord(step.env) &&
+        step.env.PLAYWRIGHT_BASE_URL ===
+          "${{ matrix.name == 'training-web-baseline' && 'http://127.0.0.1:8082' || 'http://127.0.0.1:8081' }}",
+    )
+  )
+    fail("Phase 1 Training Web runtime is missing the dedicated baseline URL");
+
+  const native = sourceWorkflowRows(rootDir, `${sourceWorkflows}/native-ci.yml`);
+  const hasRunLine = (job: string, expected: string) =>
+    native(job, "steps").some(
+      ({ run }) =>
+        typeof run === "string" &&
+        run.split("\n").some((line) => line.trim().replace(/\s+\\$/, "") === expected),
+    );
+  if (!hasRunLine("detect", "'training/maestro/**'"))
+    fail("Native change detection is missing: training/maestro/**");
+  if (
+    !hasRunLine(
+      "android-runtime",
+      '--flow "$GITHUB_WORKSPACE/training/maestro/baseline/native-training-baseline.yaml"',
+    )
+  )
+    fail("Native Training baseline is missing: native-training-baseline.yaml");
 
   return { documents: REQUIRED_CURRICULUM_FILES.length, workbookFiles, trainingProjects };
 }

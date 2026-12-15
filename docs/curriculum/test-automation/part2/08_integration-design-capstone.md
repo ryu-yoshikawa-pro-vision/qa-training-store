@@ -316,7 +316,7 @@ AndroidとiOSを同一のジョブツリーに配置する必要はありませ�
 
 ## フェーズ10: 現行のScenario Shop CIとの比較（参考比較）
 
-自身の設計が完成した後、リポジトリ内の以下のファイルを確認します。
+自身の設計が完成した後、本体リポジトリの以下のファイルを確認します。トレーニングコピーで比較する場合、先頭の3ファイルは `.github/workflows/` ではなく `.github/training-copy-source-workflows/` にあります。
 
 - `.github/workflows/ci.yml`
 - `.github/workflows/native-ci.yml`

@@ -129,10 +129,12 @@ describe("Phase 1 fixed Skill and runtime evidence preparation", () => {
       expect(lesson).toContain(call);
       const expectedResultPath = `result_path = Path(f"workspace/M03/{phase}-verification-result.json")`;
       expect(exercise).toContain(expectedResultPath);
+      expect(lesson).toContain(`${artifact}-verification-result.json`);
     }
     expect(exercise).not.toContain(
       "test-condition-design/scripts/runtime_contract.py < workspace/M03/case-runtime-evidence.json",
     );
+    expect(exercise).toMatch(/P01〜P05[\s\S]*`verify_runtime_evidence`/);
     expect(exercise).toContain('result.get("valid") is not True');
     expect(exercise).toContain('not structure.get("runtime_results")');
     expect(exercise).toContain('"missing_entities", "extra_entities", "duplicate_entities"');
@@ -145,6 +147,16 @@ describe("Phase 1 fixed Skill and runtime evidence preparation", () => {
       const file = "training/ai-assisted-qa-course/exercises/M03/exercise.md";
       const template = document.createElement("template");
       template.innerHTML = renderMarkdown(parseMarkdownFile(path.join(root, file), file));
+      const keys = [...template.content.querySelectorAll("li code")].map(
+        (node) => node.textContent,
+      );
+      expect(keys).toEqual(
+        expect.arrayContaining([
+          "verify_runtime_evidence",
+          "artifact_markdown",
+          "normalized_skill_input",
+        ]),
+      );
       const script = [...template.content.querySelectorAll("pre code.language-bash")]
         .map((block) => block.textContent)
         .find((text) => text.includes("condition-verification-result.json"));
@@ -203,11 +215,14 @@ describe("Phase 1 fixed Skill and runtime evidence preparation", () => {
           );
         }
         run(0);
-        fs.writeFileSync(path.join(work, "cases.md"), "revised");
+        const revised = "case\n\nP06: 検証結果を記録\n";
+        fs.writeFileSync(path.join(work, "cases.md"), "\ufeff" + revised.replaceAll("\n", "\r\n"));
         run(1, "BLOCKED: cases.md");
-        fs.writeFileSync(path.join(work, "cases.md"), "case");
         const input = path.join(work, "case-runtime-evidence.json");
-        const original = fs.readFileSync(input, "utf8");
+        const request = JSON.parse(fs.readFileSync(input, "utf8"));
+        const original = JSON.stringify({ ...request, artifact_markdown: revised });
+        fs.writeFileSync(input, original);
+        run(0);
         fs.writeFileSync(input, original.replace("test-case-design", "test-condition-design"));
         run(1, "BLOCKED: cases.md");
         fs.writeFileSync(input, original);
