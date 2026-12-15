@@ -253,15 +253,15 @@ function createC10Handoff(root: string): void {
         "design_technique",
       ],
       [
-        "TC-CART-900",
+        "TC-CART-001",
         "RISK-CART-001",
         "docs/spec/features/cart.md",
         "BR-CART-001",
         "AC-CART-001",
-        "商品一覧見出しを確認する",
+        "同一SKUの数量上限を確認する",
         "default ScenarioをResetする",
-        "見出しが表示され商品という文言を含む",
-        "保守性;同値分割",
+        "購入上限を超える追加が拒否される",
+        "境界値",
       ],
     ]),
   );
@@ -279,13 +279,13 @@ function createC10Handoff(root: string): void {
         "reason",
       ],
       [
-        "TC-CART-900",
+        "TC-CART-001",
         "Automate",
         "Web E2E",
         "Playwright",
         "",
         "Local",
-        "同じLocatorの変更箇所を減らす改善を確認する",
+        "カートの数量上限を自動で確認する",
       ],
     ]),
   );
@@ -682,7 +682,6 @@ describe("実Playwright Training経路", () => {
             context: "c10-improved",
             result: "Pass",
             evidence: improvedCase.evidence[0]!,
-            failureCategory: "Maintainability",
             cause: "Locator式が長く、同じ対象の修正箇所が増える",
             action: "対象Locatorを変数へ切り出した",
             improvement: `Assertionの対象を一箇所で変更できるようにした; Improvement Target: ${CASES[0].implementationPath}; Problem: Locator式が長く同じ対象の修正箇所が増える; Why: 保守漏れを減らす; Action: 対象Locatorを変数へ切り出した; Improvement: 再実行がPassした`,
@@ -806,7 +805,7 @@ describe("実Playwright Training経路", () => {
               "c10-improved",
               "Pass",
               afterCase.evidence[0]!,
-              "Maintainability",
+              "",
               "同じLocator式が複数Assertionに重複していた",
               "Locatorを変数へ抽出した",
               "Improvement Target: training/playwright/exercises/c10-cart-900.spec.ts; Problem: 同じLocator式が複数Assertionに重複していた; Why: Locator変更時の保守漏れを減らす; Action: Locatorを変数へ抽出した; Improvement: 再実行がPassした",
@@ -814,6 +813,7 @@ describe("実Playwright Training経路", () => {
           ]),
         );
         const completion = checkCompletion(handoffRoot, "common");
+        expect(completion.receipt.checked_outputs.workbook_schema).toBe(true);
         expect(completion.receipt.checked_outputs.c10_improvement).toBe(true);
         expect(completion.receipt.checked_competencies).toContain("C10");
       } finally {

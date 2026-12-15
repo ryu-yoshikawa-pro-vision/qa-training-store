@@ -7,7 +7,11 @@ import { isExternalLink, parseMarkdownFile } from "./spec/markdown";
 import { collectNormativeSpecReferences } from "./spec/validate-spec";
 import { validateTrainingCopyLayout } from "./training/validate-training-copy";
 import { validateTrainingWorkflow } from "./training/workflow-contract";
-import { WORKBOOK_HEADERS } from "./training/workbook-schema";
+import {
+  isProvidedC10Execution,
+  PROVIDED_C10_CASE_ID,
+  WORKBOOK_HEADERS,
+} from "./training/workbook-schema";
 
 const REQUIRED_CURRICULUM_FILES = [
   "docs/curriculum/test-automation/README.md",
@@ -363,6 +367,8 @@ export function validateWorkbook(rootDir: string): number {
         assertWorkbookId(table.name, rowLabel, "test_case_id", testCaseId);
         assertWorkbookId(table.name, rowLabel, "risk_id", riskId);
         if (!riskIds.has(riskId)) fail(`${rowLabel} references unknown risk_id: ${riskId}`);
+        if (testCaseId === PROVIDED_C10_CASE_ID)
+          fail(`${rowLabel} uses a reserved C10 test_case_id: ${testCaseId}`);
         unique(testCaseIds, testCaseId, table.name, "test_case_id");
       }
       if (table.name === "03_automation-mapping.csv") {
@@ -392,7 +398,7 @@ export function validateWorkbook(rootDir: string): number {
         executionContexts.add(contextKey);
         if (!new Set(["Pass", "Fail", "Not run"]).has(result))
           fail(`${rowLabel} has an invalid result: ${result}`);
-        if (!testCaseIds.has(testCaseId))
+        if (!testCaseIds.has(testCaseId) && !isProvidedC10Execution(testCaseId, runContext))
           fail(`${rowLabel} references unknown test_case_id: ${testCaseId}`);
         const evidence = cell(table, row, "evidence");
         const diagnosticFields = ["evidence", "failure_category", "cause", "action", "improvement"];

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
@@ -37,6 +37,22 @@ function parseManifest(text: string): { sourceSha: string; resolvedSourceSha: st
   if (typeof record.resolvedSourceSha !== "string")
     fail("manifest resolvedSourceSha must be a string");
   return { sourceSha: record.sourceSha, resolvedSourceSha: record.resolvedSourceSha };
+}
+
+export function trainingCopySourceShaIfPresent(root: string): string | undefined {
+  const manifest = lstatSync(join(root, "training-copy-source.json"), { throwIfNoEntry: false });
+  // A partially copied exercise must not silently fall back to the learner's Git revision.
+  if (
+    !manifest &&
+    !existsSync(join(root, ".github", "training-copy-source-workflows")) &&
+    ![...activeWorkflowAllowlist].some((name) =>
+      existsSync(join(root, ".github", "workflows", name)),
+    )
+  )
+    return undefined;
+  if (!manifest?.isFile())
+    fail("training-copy-source.json manifest is missing or not a regular file");
+  return validateTrainingCopyLayout(root);
 }
 
 export function validateTrainingCopyLayout(root: string): string {

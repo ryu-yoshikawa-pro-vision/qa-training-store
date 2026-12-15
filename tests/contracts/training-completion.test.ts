@@ -42,6 +42,7 @@ type ReceiptContext =
 type FixtureOptions = {
   mode?: "common" | "part2";
   codeStyle?: "valid" | "starter";
+  assertion?: string;
   contexts?: ReceiptContext[];
   omitCases?: boolean;
   missingEvidence?: boolean;
@@ -68,14 +69,18 @@ function writeText(root: string, relativePath: string, value: string): void {
   fs.writeFileSync(target, value, "utf8");
 }
 
-function learnerCode(caseId: string, style: "valid" | "starter"): string {
+function learnerCode(
+  caseId: string,
+  style: "valid" | "starter",
+  assertion = 'await expect(page.getByRole("heading", { name: "商品一覧" }).first()).toBeVisible();',
+): string {
   return `import { ${style === "valid" ? "expect, " : ""}test } from "@playwright/test";
 import { resetScenario } from "../../support/reset-scenario";
 
 test("${caseId} learner cart case", async ({ page }) => {
   await resetScenario(page, "default");
   await page.getByRole("heading", { name: "商品一覧" }).first().waitFor();
-${style === "valid" ? '  await expect(page.getByRole("heading", { name: "商品一覧" }).first()).toBeVisible();\n' : ""}});
+${style === "valid" ? `  ${assertion}\n` : ""}});
 `;
 }
 
@@ -384,11 +389,7 @@ function createHandoff(options: FixtureOptions = {}): string {
           context === "ci-exercise"
             ? `evidence/ci-exercise-${entry.caseId}.md`
             : `evidence/${context}-${entry.caseId}.md`,
-          context === "diagnostic-initial" ||
-          context === "learner-failure" ||
-          context === "c10-improved"
-            ? "Assertion"
-            : "",
+          context === "diagnostic-initial" || context === "learner-failure" ? "Assertion" : "",
           context === "diagnostic-initial" ||
           context === "learner-failure" ||
           context === "c10-improved"
@@ -418,7 +419,7 @@ function createHandoff(options: FixtureOptions = {}): string {
     writeText(
       root,
       `code/${entry.implementationPath}`,
-      learnerCode(entry.caseId, options.codeStyle ?? "valid"),
+      learnerCode(entry.caseId, options.codeStyle ?? "valid", options.assertion),
     );
     for (const context of contexts) {
       const evidencePath =
@@ -484,7 +485,7 @@ function createHandoff(options: FixtureOptions = {}): string {
         writeText(
           root,
           `code/${entry.implementationPath}`,
-          `${learnerCode(entry.caseId, options.codeStyle ?? "valid")}\n// C10 minimal maintainability improvement\n`,
+          `${learnerCode(entry.caseId, options.codeStyle ?? "valid", options.assertion)}\n// C10 minimal maintainability improvement\n`,
         );
       }
     }
@@ -869,41 +870,89 @@ describe("受講者向け修了確認契約", () => {
     }
   });
 
-  it.each(["expect(1).toBe(1);", 'expect("x").toEqual("x");'])(
-    "rejects a meaningless literal assertion: %s",
-    (assertion) => {
-      const root = createHandoff();
-      try {
-        const implementationPath = path.join(root, "code", CASES[0].implementationPath);
-        const source = fs.readFileSync(implementationPath, "utf8");
-        fs.writeFileSync(
-          implementationPath,
-          source.replace(
-            '  await expect(page.getByRole("heading", { name: "商品一覧" }).first()).toBeVisible();\n',
-            `  ${assertion}\n`,
-          ),
-          "utf8",
-        );
-        refreshReceiptDigests(root);
-        for (const context of ["diagnostic-initial", "diagnostic-repaired"] as const) {
-          updateReceipt(root, context, (receipt) => {
-            for (const executionCase of receipt.cases) {
-              const implementationPath = executionCase.implementation_path;
-              if (typeof implementationPath === "string")
-                executionCase.code_digest = digest(
-                  `${fs.readFileSync(path.join(root, "code", implementationPath), "utf8")}\n${context}`,
-                );
-            }
-          });
-        }
-        const result = checkCompletion(root, "common");
-        expect(result.status).not.toBe("PASS");
-        expect(result.receipt.reasons.join("\n")).toContain("meaningless literal Assertion");
-      } finally {
-        removeFixture(root);
+  it.each([
+    "expect(page);",
+    "expect(page).toHaveTitle;",
+    "expect.soft(page);",
+    "expect.poll(() => page.title());",
+    "expect.configure({ soft: true });",
+    "expect(page).not.toHaveTitle;",
+    "expect(page).toHaveTitle.bind(null);",
+    "expect(page).toString();",
+    'expect(page)["toLocaleString"]();',
+    "expect(page).not.toString();",
+    "expect(page).valueOf();",
+    'expect(page).hasOwnProperty("toHaveTitle");',
+    "expect(page).not();",
+  ])("does not count an expect without a matcher call: %s", (assertion) => {
+    const root = createHandoff({ assertion });
+    try {
+      const result = checkCompletion(root, "common");
+      expect(result.status).toBe("INCOMPLETE");
+      expect(result.receipt.checked_outputs.learner_code).toBe(false);
+      expect(result.receipt.reasons).toContain(
+        "incomplete: TC-CART-101 learner code has no Assertion",
+      );
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it.each([
+    'await expect(page).not.toHaveTitle("Error");',
+    "expect((await page.title()).length > 0).toBe(true);",
+    'await expect(page.title()).resolves.toBe("Shop");',
+    'await expect(page)["toHaveTitle"]("Shop");',
+    'await expect.soft(page).toHaveTitle("Shop");',
+    'await expect.poll(() => page.title()).toBe("Shop");',
+    'const expect = (await import("@playwright/test")).expect.extend({ isNonEmpty(received: string) { return { pass: received.length > 0, message: () => "Expected a title" }; } }); expect(await page.title()).isNonEmpty();',
+    'const { default: assert } = await import("node:assert"); assert(await page.title());',
+  ])("accepts an invoked assertion: %s", (assertion) => {
+    const root = createHandoff({ assertion });
+    try {
+      expect(checkCompletion(root, "common").status).toBe("PASS");
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it.each([
+    "expect(1).toBe(1);",
+    'expect("x").toEqual("x");',
+    "expect(true).toBe(true);",
+    "expect(false);",
+  ])("rejects a meaningless literal assertion: %s", (assertion) => {
+    const root = createHandoff();
+    try {
+      const implementationPath = path.join(root, "code", CASES[0].implementationPath);
+      const source = fs.readFileSync(implementationPath, "utf8");
+      fs.writeFileSync(
+        implementationPath,
+        source.replace(
+          '  await expect(page.getByRole("heading", { name: "商品一覧" }).first()).toBeVisible();\n',
+          `  ${assertion}\n`,
+        ),
+        "utf8",
+      );
+      refreshReceiptDigests(root);
+      for (const context of ["diagnostic-initial", "diagnostic-repaired"] as const) {
+        updateReceipt(root, context, (receipt) => {
+          for (const executionCase of receipt.cases) {
+            const implementationPath = executionCase.implementation_path;
+            if (typeof implementationPath === "string")
+              executionCase.code_digest = digest(
+                `${fs.readFileSync(path.join(root, "code", implementationPath), "utf8")}\n${context}`,
+              );
+          }
+        });
       }
-    },
-  );
+      const result = checkCompletion(root, "common");
+      expect(result.status).not.toBe("PASS");
+      expect(result.receipt.reasons.join("\n")).toContain("meaningless literal Assertion");
+    } finally {
+      removeFixture(root);
+    }
+  });
 
   it("accepts an assertion against a runtime value", () => {
     const root = createHandoff();
@@ -1313,6 +1362,49 @@ test("TC-CART-102 shared Case", async ({ page }) => {
       expect(result.receipt.execution_sha).toBe(CI_EXECUTION_SHA);
       expect(result.receipt.evidence_refs).toContain("evidence/ci.md");
       expect(result.receipt.checked_competencies).toEqual(["C07", "C09", "C10", "C11", "C12"]);
+
+      const file = path.join(root, "evidence/ci-exercise-TC-CART-101.md");
+      const evidence = fs
+        .readFileSync(file, "utf8")
+        .replace("Result: success", "Artifact URL: https://example.test/artifact\nResult: PASSED")
+        .replaceAll("\n", "  \r\n  ");
+      fs.writeFileSync(file, "  " + evidence + "Notes: viewed the report.\r\n");
+      expect(checkCompletion(root, "part2").status).toBe("PASS");
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it.each([
+    ["Run ID: 12345", "Run ID: 123450"],
+    ["Run attempt: 1", "Run attempt: 10"],
+    [" / training-web", " / training-web-mobile"],
+    ["Artifact: training-web-12345-1", "Artifact: training-web-12345-10"],
+    ["Case: TC-CART-101", "Case: TC-CART-1010"],
+    ["Run ID: 12345", "Previous Run ID: 12345"],
+    ["Run ID: 12345", "Run ID: 12345\nRun ID: 23456"],
+    ["Result: success", "Result: failed\nResult: success"],
+  ])("rejects an inexact or conflicting Part 2 Evidence field: %s → %s", (from, to) => {
+    const root = createHandoff({
+      mode: "part2",
+      contexts: [
+        "local-exercise",
+        "c10-before",
+        "diagnostic-initial",
+        "diagnostic-repaired",
+        "c10-improved",
+        "ci-exercise",
+      ],
+    });
+    try {
+      const file = path.join(root, "evidence/ci-exercise-TC-CART-101.md");
+      const original = fs.readFileSync(file, "utf8");
+      fs.writeFileSync(file, original.replace(from, to));
+      const result = checkCompletion(root, "part2");
+      expect(result.status).toBe("INCOMPLETE");
+      expect(result.receipt.reasons.join("\n")).toContain(
+        "requires learner-confirmed Run/Check/Artifact Evidence for TC-CART-101",
+      );
     } finally {
       removeFixture(root);
     }
@@ -1514,6 +1606,27 @@ test("TC-CART-102 shared Case", async ({ page }) => {
     }
   });
 
+  it("keeps learner Cases when a Training Copy contains the submitted Workbook", () => {
+    const root = createHandoff();
+    const mapping = "03_automation-mapping.csv";
+    const checkoutMapping = path.resolve("training", "workbook", mapping);
+    const readFile = fs.readFileSync;
+    // materializeTrainingHandoff replaces the checkout's mapping with the learner's rows.
+    const spy = vi.spyOn(fs, "readFileSync").mockImplementation((...args) => {
+      if (args[0] === checkoutMapping)
+        return readFile(path.join(root, "workbook", mapping), "utf8");
+      return readFile(...args);
+    });
+    try {
+      const result = checkCompletion(root, "common");
+      expect(result.receipt.checked_case_ids).toEqual(["TC-CART-101", "TC-CART-102"]);
+      expect(result.status).toBe("PASS");
+    } finally {
+      spy.mockRestore();
+      removeFixture(root);
+    }
+  });
+
   it("permits canonical sample and non-automated rows to keep an empty implementation_path", () => {
     const root = createHandoff({ contexts: [] });
     try {
@@ -1589,9 +1702,11 @@ test("TC-CART-102 shared Case", async ({ page }) => {
 
       const result = checkCompletion(root, "common");
       expect(result.status).toBe("FAIL");
-      expect(result.receipt.reasons.join("\n")).toContain(
-        "Canonical sample Case must keep implementation_path empty",
-      );
+      for (const caseId of ["TC-CART-001", "TC-CART-002"]) {
+        expect(result.receipt.reasons.join("\n")).toContain(
+          `Canonical sample Case must keep implementation_path empty; use a learner ID instead: ${caseId}`,
+        );
+      }
     } finally {
       removeFixture(root);
     }
@@ -1769,6 +1884,55 @@ test("TC-CART-102 shared Case", async ({ page }) => {
     }
   });
 
+  it.each(["ci-exercise", "c10-before-other"])(
+    "rejects a reserved C10 execution outside its exact contexts: %s",
+    (context) => {
+      const root = createHandoff();
+      try {
+        fs.appendFileSync(
+          path.join(root, "workbook", "04_execution-improvement.csv"),
+          csv([["TC-CART-900", context, "Not run", "", "", "", "", ""]]),
+        );
+        const result = checkCompletion(root, "common");
+        expect(result.status).toBe("FAIL");
+        expect(result.receipt.checked_outputs.workbook_schema).toBe(false);
+        expect(result.receipt.reasons.join("\n")).toContain("TC-CART-900");
+      } finally {
+        removeFixture(root);
+      }
+    },
+  );
+
+  it("rejects a reserved C10 ID in the product Case table", () => {
+    const root = createHandoff();
+    try {
+      const cases = path.join(root, "workbook", "02_test-cases.csv");
+      const row = fs.readFileSync(cases, "utf8").split("\n")[1] ?? "";
+      fs.appendFileSync(cases, row.replace(CASES[0].caseId, "TC-CART-900") + "\n");
+      const result = checkCompletion(root, "common");
+      expect(result.status).toBe("FAIL");
+      expect(result.receipt.checked_outputs.workbook_schema).toBe(false);
+      expect(result.receipt.reasons.join("\n")).toContain("TC-CART-900");
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it("rejects a failure_category on a passing execution", () => {
+    const root = createHandoff();
+    try {
+      updateExecutionRow(root, CASES[0].caseId, "c10-improved", {
+        failure_category: "Maintainability",
+      });
+      const result = checkCompletion(root, "common");
+      expect(result.status).toBe("FAIL");
+      expect(result.receipt.checked_outputs.workbook_schema).toBe(false);
+      expect(result.receipt.reasons.join("\n")).toContain("failure_category");
+    } finally {
+      removeFixture(root);
+    }
+  });
+
   it("accepts the provided deterministic C10 exercise under its reserved Case ID", () => {
     const root = createHandoff({
       contexts: ["local-exercise", "diagnostic-initial", "diagnostic-repaired"],
@@ -1789,7 +1953,7 @@ test("TC-CART-102 shared Case", async ({ page }) => {
             "c10-improved",
             "Pass",
             "evidence/c10-provided-improved.md",
-            "Maintainability",
+            "",
             "repeated Locator",
             "centralize the Locator",
             `Improvement Target: ${implementationPath}; Problem: repeated Locator; Why: maintenance changes would be duplicated; Action: centralize the Locator; Improvement: rerun passed`,

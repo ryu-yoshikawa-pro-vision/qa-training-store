@@ -1,10 +1,14 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import * as ts from "typescript";
 import { parseCsv } from "../validate-curriculum";
 import {
+  C10_BEFORE_CONTEXT,
+  C10_IMPROVEMENT_CONTEXT,
+  isProvidedC10Execution,
+  PROVIDED_C10_CASE_ID,
   WORKBOOK_AUTOMATION_DECISIONS,
   WORKBOOK_HEADERS,
   WORKBOOK_TEST_LAYERS,
@@ -12,14 +16,13 @@ import {
   type WorkbookFilename,
 } from "./workbook-schema";
 
+export { PROVIDED_C10_CASE_ID };
+
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const FORMAL_RECEIPT_PRODUCER = "training:web:exercise:with-receipt";
 const FORMAL_PROJECTS = new Set(["training-chromium", "training-mobile-chromium"]);
-const C10_BEFORE_CONTEXT = "c10-before";
-const C10_IMPROVEMENT_CONTEXT = "c10-improved";
 const PROVIDED_TRAINING_CODE_PATHS = new Set(["training/playwright/support/reset-scenario.ts"]);
 const PROVIDED_TRAINING_CASE_IDS = new Set(["TC-PRODUCT-001"]);
-export const PROVIDED_C10_CASE_ID = "TC-CART-900";
 const CODE_DIGEST = /^[0-9a-f]{64}$/;
 
 export const HANDOFF_DIRECTORIES = [
@@ -50,6 +53,10 @@ export const PART2_SELF_CHECK_LESSONS = [
   "P2-07",
   "P2-08",
 ] as const;
+
+// Reserved by P1-05 and training/workbook/README.md. In a Training Copy,
+// 03_automation-mapping.csv is learner-editable, not a sample catalog.
+const CANONICAL_SAMPLE_CASE_IDS = new Set(["TC-CART-001", "TC-CART-002"]);
 
 const ID_PATTERNS = {
   target_id: /^TARGET-[A-Z0-9]+-\d{3}$/,
@@ -103,7 +110,6 @@ type WorkbookData = {
   tables: Record<string, WorkbookRow[]>;
   testCases: Map<string, WorkbookRow>;
   mappings: Map<string, WorkbookRow>;
-  sampleCaseIds: Set<string>;
   learnerCaseIds: string[];
   playwrightLearnerCaseIds: string[];
   nonUiAutomateCaseIds: string[];
@@ -195,31 +201,6 @@ function safeRelativePath(value: string): boolean {
 
 function normalizedRepositoryPath(value: string): string {
   return value.replace(/\\/g, "/");
-}
-
-function canonicalSampleCaseIds(): Set<string> {
-  const mappingPath = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "../../training/workbook/03_automation-mapping.csv",
-  );
-  try {
-    const rows = parseCsv(fs.readFileSync(mappingPath, "utf8"), "03_automation-mapping.csv");
-    const header = rows[0] ?? [];
-    const caseIndex = header.indexOf("test_case_id");
-    const decisionIndex = header.indexOf("automation_decision");
-    if (caseIndex < 0 || decisionIndex < 0) return new Set();
-    return new Set(
-      rows
-        .slice(1)
-        .filter((row) => row[decisionIndex] === "Automate" && row[caseIndex])
-        .map((row) => row[caseIndex] ?? "")
-        .filter((caseId) => caseId.length > 0),
-    );
-  } catch {
-    // If the canonical sample is unavailable, treating every Automate row as
-    // learner-owned is the conservative outcome for completion checking.
-    return new Set();
-  }
 }
 
 function parseFormalReceiptCommand(
@@ -554,6 +535,8 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
     const testCaseId = row.test_case_id ?? "";
     if (!ID_PATTERNS.test_case_id.test(testCaseId))
       addIssue(issues, "failure", `Invalid test_case_id: ${testCaseId}`);
+    if (testCaseId === PROVIDED_C10_CASE_ID)
+      addIssue(issues, "failure", `Reserved C10 test_case_id in product Case table: ${testCaseId}`);
     if (testCaseIds.has(testCaseId))
       addIssue(issues, "failure", `Duplicate test_case_id: ${testCaseId}`);
     testCaseIds.add(testCaseId);
@@ -567,9 +550,8 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
   }
 
   const mappings = new Map<string, WorkbookRow>();
-  const sampleCaseIds = canonicalSampleCaseIds();
   const providedCaseIds = new Set([
-    ...sampleCaseIds,
+    ...CANONICAL_SAMPLE_CASE_IDS,
     ...PROVIDED_TRAINING_CASE_IDS,
     PROVIDED_C10_CASE_ID,
   ]);
@@ -619,7 +601,7 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
           addIssue(
             issues,
             "failure",
-            sampleCaseIds.has(testCaseId)
+            CANONICAL_SAMPLE_CASE_IDS.has(testCaseId)
               ? `Canonical sample Case must keep implementation_path empty; use a learner ID instead: ${testCaseId}`
               : `Provided Training Case must keep implementation_path empty; use a learner ID instead: ${testCaseId}`,
           );
@@ -646,7 +628,7 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
     const context = (row.run_context ?? "").trim();
     const result = row.result ?? "";
     const key = `${testCaseId}\u0000${context}`;
-    if (!testCases.has(testCaseId) && testCaseId !== PROVIDED_C10_CASE_ID)
+    if (!testCases.has(testCaseId) && !isProvidedC10Execution(testCaseId, context))
       addIssue(issues, "failure", `Unknown test_case_id in execution table: ${testCaseId}`);
     if (!context) addIssue(issues, "incomplete", `run_context is empty for ${testCaseId}`);
     if (contexts.has(key))
@@ -666,6 +648,12 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
           addIssue(issues, "failure", `Not run row has ${field}: ${testCaseId}/${context}`);
       }
     }
+    if (result === "Pass" && (row.failure_category ?? "").trim())
+      addIssue(
+        issues,
+        "failure",
+        `Pass row has failure_category in execution table: ${testCaseId}/${context}`,
+      );
     if (result === "Pass" && !(row.evidence ?? "").trim())
       addIssue(issues, "incomplete", `Pass row has no evidence: ${testCaseId}/${context}`);
     if (result === "Fail") {
@@ -697,7 +685,6 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
     tables,
     testCases,
     mappings,
-    sampleCaseIds,
     learnerCaseIds,
     playwrightLearnerCaseIds,
     nonUiAutomateCaseIds,
@@ -1041,6 +1028,34 @@ function calledIdentifier(expression: ts.Expression): string | undefined {
   return undefined;
 }
 
+const EXPECT_MATCHER_MODIFIERS = new Set(["not", "resolves", "rejects"]);
+
+function expectMatcherCall(subject: ts.CallExpression): ts.CallExpression | undefined {
+  let receiver: ts.Node = subject;
+  while (
+    ts.isParenthesizedExpression(receiver.parent) ||
+    (ts.isPropertyAccessExpression(receiver.parent) &&
+      EXPECT_MATCHER_MODIFIERS.has(receiver.parent.name.text))
+  )
+    receiver = receiver.parent;
+  const member = receiver.parent;
+  if (
+    !(ts.isPropertyAccessExpression(member) || ts.isElementAccessExpression(member)) ||
+    member.expression !== receiver
+  )
+    return undefined;
+  const name = ts.isPropertyAccessExpression(member)
+    ? member.name.text
+    : ts.isStringLiteralLike(member.argumentExpression)
+      ? member.argumentExpression.text
+      : "";
+  // Matchers can have custom names, but Object methods and modifier objects are not matchers.
+  if (!name || EXPECT_MATCHER_MODIFIERS.has(name) || Object.hasOwn(Object.prototype, name))
+    return undefined;
+  const call = member.parent;
+  return ts.isCallExpression(call) && call.expression === member ? call : undefined;
+}
+
 function learnerCodeSignals(
   source: string,
   fileName: string,
@@ -1108,8 +1123,15 @@ function learnerCodeSignals(
     if (ts.isCallExpression(node)) {
       const name = calledIdentifier(node.expression);
       if (name === "resetScenario") signals.hasReset = true;
-      if (name === "expect" || name === "assert") {
-        signals.hasAssertion = true;
+      const isExpect =
+        name === "expect" &&
+        (ts.isIdentifier(node.expression) ||
+          (ts.isPropertyAccessExpression(node.expression) &&
+            ["soft", "poll"].includes(node.expression.name.text)));
+      if (isExpect || name === "assert") {
+        // Creating an expectation or reading a matcher does not run an assertion.
+        const matcherCall = isExpect ? expectMatcherCall(node) : undefined;
+        signals.hasAssertion ||= name === "assert" || matcherCall !== undefined;
         const firstArgument = node.arguments[0];
         if (
           firstArgument?.kind === ts.SyntaxKind.TrueKeyword ||
@@ -1117,12 +1139,7 @@ function learnerCodeSignals(
         ) {
           signals.meaninglessAssertion = true;
         }
-        const parent = node.parent;
-        const matcherCall =
-          parent && ts.isPropertyAccessExpression(parent) && ts.isCallExpression(parent.parent)
-            ? parent.parent
-            : undefined;
-        if (matcherCall && calledIdentifier(matcherCall.expression) === name) {
+        if (matcherCall) {
           const subject = literalValue(firstArgument);
           const expected = literalValue(matcherCall.arguments[0]);
           if (subject !== undefined && expected !== undefined && subject === expected)
@@ -1479,8 +1496,35 @@ function validateC09WorkbookPair(
   return valid;
 }
 
-function isMachineCiEvidence(content: string): boolean {
-  return content.includes("Generated by Training Receipt producer");
+function matchesLearnerCiEvidence(
+  content: string,
+  ci: Record<string, unknown>,
+  caseId: string,
+): boolean {
+  if (content.includes("Generated by Training Receipt producer")) return false;
+  const expected = new Map<string, unknown>([
+    ["run id", ci.github_run_id],
+    ["run attempt", ci.github_run_attempt],
+    ["check", `${ci.workflow} / ${ci.job}`],
+    ["artifact", ci.artifact_name],
+    ["case", caseId],
+  ]);
+  const confirmed = new Set<string>();
+  let successful = false;
+  for (const line of content.split(/\r?\n/)) {
+    const colon = line.indexOf(":");
+    if (colon < 0) continue;
+    const key = line.slice(0, colon).trim().toLowerCase();
+    const value = line.slice(colon + 1).trim();
+    if (key === "result") {
+      if (!/^(?:success|passed|pass)$/i.test(value)) return false;
+      successful = true;
+    } else if (expected.has(key)) {
+      if (value !== expected.get(key)) return false;
+      confirmed.add(key);
+    }
+  }
+  return successful && confirmed.size === expected.size;
 }
 
 function validateLatestLearnerCodeDigests(
@@ -1676,17 +1720,7 @@ function validatePart2CiReferences(
       if (candidate && fs.existsSync(candidate)) {
         try {
           const content = fs.readFileSync(candidate, "utf8");
-          const requiredEvidenceLines = [
-            `Run ID: ${ci.github_run_id}`,
-            `Run attempt: ${ci.github_run_attempt}`,
-            `Check: ${ci.workflow} / ${ci.job}`,
-            `Artifact: ${ci.artifact_name}`,
-            `Case: ${caseId}`,
-          ];
-          validHumanEvidence =
-            !isMachineCiEvidence(content) &&
-            requiredEvidenceLines.every((line) => content.includes(line)) &&
-            /^\s*Result\s*:\s*(?:success|passed|pass)\s*$/im.test(content);
+          validHumanEvidence = matchesLearnerCiEvidence(content, ci, caseId);
         } catch {
           validHumanEvidence = false;
         }

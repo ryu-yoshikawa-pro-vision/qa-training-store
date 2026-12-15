@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import { trainingCopySourceShaIfPresent } from "../training/validate-training-copy";
 
 export const COURSE_SOURCE_SHA_ENV = "COURSE_SOURCE_SHA";
 
@@ -9,6 +10,13 @@ export function resolveCourseSourceSha(
 ): string {
   // A disposable build has no .git. Its caller passes the resolved SHA.
   let sha = env[COURSE_SOURCE_SHA_ENV];
+  // A Training Copy's HEAD and pull requests belong to the learner, not the source repository.
+  const sourceSha = trainingCopySourceShaIfPresent(rootDir);
+  if (sourceSha !== undefined) {
+    if (sha !== undefined && sha !== sourceSha)
+      throw new Error("Training Copy の配布元と COURSE_SOURCE_SHA が一致しません");
+    return sourceSha;
+  }
   const eventPath = env.GITHUB_EVENT_PATH;
   if (sha === undefined && eventPath) {
     // A PR checkout can be a temporary merge commit. Link to the PR head.
