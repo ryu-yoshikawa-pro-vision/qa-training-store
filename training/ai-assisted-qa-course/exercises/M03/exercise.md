@@ -24,38 +24,59 @@ M02提出物またはこのモジュールの別ID公開サンプル、Cart仕�
 5. `materialize_coverage(artifact)`でcurrent CIを作り、Caseを生成してTR→TCN→CI→Case→BR/ACの参照を照合します。4技法の練習Caseも技法ごとの行から追跡できるようにします。
 6. `verify_runtime_evidence` の入力は、`workspace/M03/condition-runtime-evidence.json`と`workspace/M03/case-runtime-evidence.json`へそれぞれ保存します。`artifact_markdown`は同じ行程で作った現在の`condition-design.md`または`cases.md`の全文と一致させ、`skill`、`normalized_skill_input`、`partial_rerun`、previous artifactも実際の実行に使った値を記録します。テンプレートのplaceholderや自己申告の出力は証拠になりません。
 
-   保存したrequestを次の固定Skill helperへ直接渡して確認します。JSONの`valid=true`、issues/missing/extra/incomplete pairsが空であることも確認します。
+### 条件とケースの検証入力をまとめて確認する
 
-   ```bash
-   python3 .agents/skills/test-condition-design/scripts/runtime_contract.py < workspace/M03/condition-runtime-evidence.json > workspace/M03/condition-verification-result.json
-   python3 .agents/skills/test-case-design/scripts/runtime_contract.py < workspace/M03/case-runtime-evidence.json > workspace/M03/case-verification-result.json
+次のコード全体を、学習リポジトリのルートでBashに貼り付けて実行します。`&&` でつなぐのは、入力ファイルが見つからないときなどに処理を止め、前回の結果を誤って読み込まないためです。最後の照合だけを単独で実行しないでください。
 
-   python3 - <<'PY'
-   import json
-   from pathlib import Path
+```bash
+python3 .agents/skills/test-condition-design/scripts/runtime_contract.py < workspace/M03/condition-runtime-evidence.json > workspace/M03/condition-verification-result.json &&
+python3 .agents/skills/test-case-design/scripts/runtime_contract.py < workspace/M03/case-runtime-evidence.json > workspace/M03/case-verification-result.json &&
+python3 - <<'PY'
+import json
+from pathlib import Path
 
-   for phase in ("condition", "case"):
-       result_path = Path(f"workspace/M03/{phase}-verification-result.json")
-       result = json.loads(result_path.read_text(encoding="utf-8"))
-       empty_fields = (
-           "issues", "missing", "extra", "incomplete_pairs", "duplicates",
-           "missing_entities", "extra_entities", "duplicate_entities",
-       )
-       structure = result.get("current_structure_state")
-       if (
-           result.get("valid") is not True
-           or any(result.get(field) for field in empty_fields)
-           or not isinstance(structure, dict)
-           or not structure.get("runtime_results")
-       ):
-           raise SystemExit(f"BLOCKED: {phase}のruntime証拠を受け入れられません: {result_path}")
-       print(f"{phase}: valid=true、未解決・不足なし（意味上の採否は別）")
-   PY
-   ```
+for phase, filename in (("condition", "condition-design.md"), ("case", "cases.md")):
+    request_path = Path(f"workspace/M03/{phase}-runtime-evidence.json")
+    request = json.loads(request_path.read_text(encoding="utf-8"))
+    if not isinstance(request, dict):
+        raise SystemExit(f"BLOCKED: 入力はJSONオブジェクトにしてください: {request_path}")
+    current = (request_path.parent / filename).read_text(encoding="utf-8-sig")
+    saved = request.get("artifact_markdown")
+    if (
+        request.get("operation") != "verify_runtime_evidence"
+        or request.get("skill") != f"test-{phase}-design"
+        or not isinstance(saved, str)
+        or saved.removeprefix("\ufeff").replace("\r\n", "\n").replace("\r", "\n") != current
+    ):
+        raise SystemExit(f"BLOCKED: {filename}と検証入力の対応を確認してください")
+    result_path = Path(f"workspace/M03/{phase}-verification-result.json")
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    if not isinstance(result, dict):
+        raise SystemExit(f"BLOCKED: 検証結果の形式を確認してください: {result_path}")
+    empty_fields = (
+        "issues", "missing", "extra", "incomplete_pairs", "duplicates",
+        "missing_entities", "extra_entities", "duplicate_entities",
+    )
+    structure = result.get("current_structure_state")
+    if (
+        result.get("valid") is not True
+        or any(result.get(field) != [] for field in empty_fields)
+        or not isinstance(result.get("expected_runtime_units"), list)
+        or not result["expected_runtime_units"]
+        or not isinstance(result.get("actual_runtime_units"), list)
+        or not result["actual_runtime_units"]
+        or not isinstance(structure, dict)
+        or not isinstance(structure.get("runtime_results"), list)
+        or not structure.get("runtime_results")
+    ):
+        raise SystemExit(f"BLOCKED: {phase}のruntime証拠を受け入れられません: {result_path}")
+print("条件・ケースの両方で現在の提出物と検証入力が一致し、valid=true（仕様との照合は別）")
+PY
+```
 
-   **注意**：固定helperは不正入力や`valid=false`でも終了コード0を返す場合があります。上記のJSON検査がBLOCKEDなら成功扱いにせず、`issues`・欠落・fingerprint/currentnessを確認してください。`current_structure_state`とMachine Runtime Resultの内容も照合し、モデル依存の評価と仕様意味上の採否は別に記録します。
+**注意**：固定helperは不正入力や`valid=false`でも終了コード0を返す場合があります。上記のJSON検査がBLOCKEDなら成功扱いにせず、`issues`・欠落・fingerprint/currentnessを確認してください。`current_structure_state`とMachine Runtime Resultの内容も照合し、モデル依存の評価と仕様意味上の採否は別に記録します。
 
-   Phase 1正式評価が将来再開された場合の設計では、配布元の固定revisionから同じhelperをPython 3.11で再実行し、request内のartifactが現在の提出物と一致することを検証します。現在、新しい外部AI正式評価はBLOCKEDで実行しません。JSON内のvalid=trueという自己申告だけでは通らず、モデル/技法runtimeの生成を実行していない場合は、決定論的helperの成功と分けて報告します。
+Phase 1正式評価が将来再開された場合の設計では、配布元の固定revisionから同じhelperをPython 3.11で再実行し、request内のartifactが現在の提出物と一致することを検証します。現在、新しい外部AI正式評価はBLOCKEDで実行しません。JSON内のvalid=trueという自己申告だけでは通らず、モデル/技法runtimeの生成を実行していない場合は、決定論的helperの成功と分けて報告します。
 
 ## 提出物
 

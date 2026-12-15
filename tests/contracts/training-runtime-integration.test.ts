@@ -503,6 +503,9 @@ describe("実Playwright Training経路", () => {
       const fixtureParent = fs.mkdtempSync(path.join(os.tmpdir(), "training-runtime-"));
       const handoffRoot = path.join(fixtureParent, "handoff");
       const diagnosticRoot = path.join(fixtureParent, "diagnostic-copy");
+      const output = path.resolve("output/training/playwright");
+      fs.mkdirSync(output, { recursive: true });
+      const priorRun = fs.mkdtempSync(path.join(output, "expected-failure-"));
       const previousBaseUrl = process.env.PLAYWRIGHT_BASE_URL;
       const previousUsePrebuilt = process.env.PLAYWRIGHT_USE_PREBUILT_DIST;
       const previousSkipWebServer = process.env.PLAYWRIGHT_SKIP_WEB_SERVER;
@@ -510,6 +513,7 @@ describe("実Playwright Training経路", () => {
       const externalBaseUrl = process.env.TRAINING_RUNTIME_BASE_URL?.trim();
       let serverProcess: FixtureServerProcess | undefined;
       try {
+        writeText(priorRun, "report.json", "prior run");
         createHandoff(handoffRoot);
         expect(
           fs.existsSync(
@@ -549,6 +553,10 @@ describe("実Playwright Training経路", () => {
           0,
         );
         expect(localReceipt.cases).toHaveLength(2);
+        const report = caseIn(localReceipt, "TC-CART-101").evidence[0]!;
+        const copied = path.join(handoffRoot, path.dirname(report), "playwright");
+        expect(fs.readdirSync(copied).sort()).toEqual(["report", "test-results"]);
+        expect(fs.readFileSync(path.join(priorRun, "report.json"), "utf8")).toBe("prior run");
         expect(localReceipt.cases.map((executionCase) => executionCase.case_id)).toEqual(
           expect.arrayContaining(["TC-CART-101", "TC-CART-102"]),
         );
@@ -703,6 +711,7 @@ describe("実Playwright Training経路", () => {
         else process.env.PLAYWRIGHT_SKIP_WEB_SERVER = previousSkipWebServer;
         if (previousCi === undefined) delete process.env.CI;
         else process.env.CI = previousCi;
+        fs.rmSync(priorRun, { recursive: true, force: true });
         fs.rmSync(fixtureParent, { recursive: true, force: true });
       }
     },

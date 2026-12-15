@@ -522,7 +522,16 @@ function validateTrainingAssets(rootDir: string): string[] {
     assertContains(maestroInvocation, required, "Training Maestro invocation");
 
   const expectedFailureRunner = read(rootDir, "scripts/training/run-expected-failure.ts");
-  for (const required of ["rmSync(evidenceRoot", '".zip"', '".png"', '".webm"', '".html"'])
+  for (const required of [
+    "mkdtempSync(",
+    "PLAYWRIGHT_JSON_OUTPUT_FILE",
+    "PLAYWRIGHT_HTML_OUTPUT_DIR",
+    "--retries=0",
+    '".zip"',
+    '".png"',
+    '".webm"',
+    '"index.html"',
+  ])
     assertContains(expectedFailureRunner, required, "Training expected-failure runner");
 
   const nativeLesson = read(

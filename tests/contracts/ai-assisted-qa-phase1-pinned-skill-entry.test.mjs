@@ -1,6 +1,9 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parseMarkdownFile, renderMarkdown } from "../../scripts/spec/markdown";
 
 const root = process.cwd();
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
@@ -135,6 +138,94 @@ describe("Phase 1 fixed Skill and runtime evidence preparation", () => {
     expect(exercise).toContain('"missing_entities", "extra_entities", "duplicate_entities"');
     expect(exercise).toContain("不正入力や`valid=false`でも終了コード0");
   });
+
+  it.runIf(process.platform === "linux")(
+    "M03の公開手順で前回の結果や別の提出物を採用しない",
+    () => {
+      const file = "training/ai-assisted-qa-course/exercises/M03/exercise.md";
+      const template = document.createElement("template");
+      template.innerHTML = renderMarkdown(parseMarkdownFile(path.join(root, file), file));
+      const script = [...template.content.querySelectorAll("pre code.language-bash")]
+        .map((block) => block.textContent)
+        .find((text) => text.includes("condition-verification-result.json"));
+      expect(script).toBeTruthy();
+
+      // helperの出力は合成値。配布版の実行や学習者の修了を検証するテストではない。
+      const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "m03-verification-"));
+      const work = path.join(cwd, "workspace/M03");
+      const run = (expected, reason) => {
+        const result = spawnSync("bash", ["--noprofile", "--norc"], {
+          cwd,
+          input: script + "\n",
+          env: { PATH: process.env.PATH, PYTHONUTF8: "1" },
+          encoding: "utf8",
+          timeout: 5000,
+        });
+        expect(result.error).toBeUndefined();
+        expect(result.status, result.stderr + result.stdout).toBe(expected);
+        if (reason) expect(result.stderr).toContain(reason);
+      };
+      try {
+        fs.mkdirSync(work, { recursive: true });
+        for (const [phase, name] of [
+          ["condition", "condition-design.md"],
+          ["case", "cases.md"],
+        ]) {
+          const skill = `test-${phase}-design`;
+          const dir = path.join(cwd, ".agents/skills", skill, "scripts");
+          fs.mkdirSync(dir, { recursive: true });
+          const result = {
+            valid: true,
+            issues: [],
+            missing: [],
+            extra: [],
+            incomplete_pairs: [],
+            duplicates: [],
+            missing_entities: [],
+            extra_entities: [],
+            duplicate_entities: [],
+            expected_runtime_units: [phase],
+            actual_runtime_units: [phase],
+            current_structure_state: { runtime_results: [phase] },
+          };
+          fs.writeFileSync(
+            path.join(dir, "runtime_contract.py"),
+            `print('${JSON.stringify(result)}')`,
+          );
+          fs.writeFileSync(path.join(work, name), phase);
+          fs.writeFileSync(
+            path.join(work, `${phase}-runtime-evidence.json`),
+            JSON.stringify({
+              operation: "verify_runtime_evidence",
+              skill,
+              artifact_markdown: phase,
+            }),
+          );
+        }
+        run(0);
+        fs.writeFileSync(path.join(work, "cases.md"), "revised");
+        run(1, "BLOCKED: cases.md");
+        fs.writeFileSync(path.join(work, "cases.md"), "case");
+        const input = path.join(work, "case-runtime-evidence.json");
+        const original = fs.readFileSync(input, "utf8");
+        fs.writeFileSync(input, original.replace("test-case-design", "test-condition-design"));
+        run(1, "BLOCKED: cases.md");
+        fs.writeFileSync(input, original);
+        const helper = path.join(
+          cwd,
+          ".agents/skills/test-case-design/scripts/runtime_contract.py",
+        );
+        const success = fs.readFileSync(helper, "utf8");
+        fs.writeFileSync(helper, success.replace('"valid":true', '"valid":false'));
+        run(1, "BLOCKED: caseのruntime");
+        fs.writeFileSync(helper, success);
+        fs.unlinkSync(path.join(work, "condition-runtime-evidence.json"));
+        run(1, "condition-runtime-evidence.json");
+      } finally {
+        fs.rmSync(cwd, { recursive: true, force: true });
+      }
+    },
+  );
 
   it("keeps tutor practice and formal assessment separate while blocking external sends", () => {
     for (const module of ["M00", "M01", "M02", "M03", "M04"]) {

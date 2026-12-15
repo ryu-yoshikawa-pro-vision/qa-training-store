@@ -757,7 +757,8 @@ export function runPlaywrightWithReceipt(options: {
     }
     const packageManager = process.platform === "win32" ? "corepack.cmd" : "corepack";
     const outputRoot = outputRootPath();
-    for (const generatedDirectory of ["test-results", "report"]) {
+    const generatedDirectories = ["test-results", "report"];
+    for (const generatedDirectory of generatedDirectories) {
       fs.rmSync(path.join(outputRoot, generatedDirectory), { recursive: true, force: true });
     }
     const result = spawnSync(packageManager, ["pnpm", ...args], {
@@ -771,8 +772,12 @@ export function runPlaywrightWithReceipt(options: {
     const exitCode = result.error ? 1 : result.status;
     const normalizedExitCode = typeof exitCode === "number" ? exitCode : 1;
     const evidencePlaywright = path.join(evidenceDirectory, "playwright");
-    if (fs.existsSync(outputRoot))
-      fs.cpSync(outputRoot, evidencePlaywright, { recursive: true, force: true });
+    // Keep previous expected-failure runs out of the learner's receipt.
+    for (const directory of generatedDirectories) {
+      const source = path.join(outputRoot, directory);
+      if (fs.existsSync(source))
+        fs.cpSync(source, path.join(evidencePlaywright, directory), { recursive: true });
+    }
     const stdout = typeof result.stdout === "string" ? result.stdout : "";
     const stderr = typeof result.stderr === "string" ? result.stderr : "";
     const environmentFailure = knownEnvironmentFailure(
