@@ -561,6 +561,30 @@ function updateExecutionRow(
   fs.writeFileSync(workbookPath, `${lines.join("\n")}\n`, "utf8");
 }
 
+function markC09InitialPass(
+  root: string,
+  context: "learner-failure" | "diagnostic-initial",
+  caseId: string,
+): void {
+  updateReceipt(root, context, (receipt) => {
+    const entry = receipt.cases.find((item) => item.case_id === caseId);
+    if (!entry) throw new Error(`Missing C09 fixture Case: ${caseId}`);
+    entry.status = "passed";
+    entry.result = "passed";
+    entry.retries = [
+      { retry_index: 0, status: "passed", duration_ms: 25, evidence: entry.evidence },
+    ];
+    if (receipt.cases.every((item) => item.status === "passed")) receipt.run.exit_code = 0;
+  });
+  updateExecutionRow(root, caseId, context, {
+    result: "Pass",
+    failure_category: "",
+    cause: "",
+    action: "",
+    improvement: "",
+  });
+}
+
 function removeExecutionRow(root: string, caseId: string, context: string): void {
   const workbookPath = path.join(root, "workbook", "04_execution-improvement.csv");
   const lines = fs.readFileSync(workbookPath, "utf8").trimEnd().split(/\r?\n/);
@@ -1237,6 +1261,104 @@ test("TC-CART-102 shared Case", async ({ page }) => {
     }
   });
 
+  function createNaturalC09Handoff(): string {
+    return createHandoff({
+      contexts: [
+        "local-exercise",
+        "c10-before",
+        "learner-failure",
+        "learner-repaired",
+        "c10-improved",
+      ],
+    });
+  }
+
+  it("requires C09 analysis only for failures in a mixed learner run", () => {
+    const root = createNaturalC09Handoff();
+    try {
+      markC09InitialPass(root, "learner-failure", "TC-CART-102");
+      const mixed = checkCompletion(root, "common");
+      expect(mixed.status).toBe("PASS");
+      expect(mixed.receipt.checked_outputs.c09_diagnostic).toBe(true);
+
+      updateExecutionRow(root, "TC-CART-101", "learner-failure", { cause: "" });
+      const incomplete = checkCompletion(root, "common");
+      expect(incomplete.status).not.toBe("PASS");
+      expect(incomplete.receipt.reasons).toContain(
+        "incomplete: Learner C09 initial Workbook row is missing cause: TC-CART-101",
+      );
+      expect(incomplete.receipt.checked_outputs.c09_diagnostic).toBe(false);
+
+      markC09InitialPass(root, "learner-failure", "TC-CART-101");
+      const noFailure = checkCompletion(root, "common");
+      expect(noFailure.status).not.toBe("PASS");
+      expect(noFailure.receipt.checked_outputs.c09_diagnostic).toBe(false);
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it.each([
+    ["missing row", "INCOMPLETE"],
+    ["another Case's Evidence", "FAIL"],
+  ] as const)("rejects a passing C09 companion with %s", (condition, expectedStatus) => {
+    const root = createNaturalC09Handoff();
+    try {
+      markC09InitialPass(root, "learner-failure", "TC-CART-102");
+      if (condition === "missing row") removeExecutionRow(root, "TC-CART-102", "learner-failure");
+      else
+        updateExecutionRow(root, "TC-CART-102", "learner-failure", {
+          evidence: "evidence/learner-failure-TC-CART-101.md",
+        });
+      const result = checkCompletion(root, "common");
+      expect(result.status).toBe(expectedStatus);
+      expect(result.receipt.checked_outputs.c09_diagnostic).toBe(false);
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it("does not accept a non-Playwright Case as a passing C09 companion", () => {
+    const root = createNaturalC09Handoff();
+    try {
+      addUnitLearnerCase(root);
+      expect(checkCompletion(root, "common").status).toBe("PASS");
+      updateReceipt(root, "learner-failure", ({ cases }) => {
+        const evidence = ["evidence/learner-failure-TC-CART-101.md"];
+        cases.push({
+          case_id: "TC-CART-103",
+          title: "TC-CART-103 unit case",
+          status: "passed",
+          result: "passed",
+          code_digest: null,
+          evidence,
+          retries: [{ retry_index: 0, status: "passed", duration_ms: 25, evidence }],
+        });
+      });
+      const result = checkCompletion(root, "common");
+      expect(result.status).not.toBe("PASS");
+      expect(result.receipt.reasons.join("\n")).toContain(
+        "C09 initial run did not produce an ordinary expected Failure: TC-CART-103",
+      );
+    } finally {
+      removeFixture(root);
+    }
+  });
+
+  it("still requires each diagnostic-initial Case to fail for C09", () => {
+    const root = createHandoff();
+    try {
+      markC09InitialPass(root, "diagnostic-initial", "TC-CART-102");
+      const result = checkCompletion(root, "common");
+      expect(result.status).not.toBe("PASS");
+      expect(result.receipt.reasons.join("\n")).toContain(
+        "C09 initial run did not produce an ordinary expected Failure: TC-CART-102",
+      );
+    } finally {
+      removeFixture(root);
+    }
+  });
+
   it.each(["failure_category", "cause", "action"] as const)(
     "requires %s in every selected C09 initial Workbook row",
     (field) => {
@@ -1409,6 +1531,69 @@ test("TC-CART-102 shared Case", async ({ page }) => {
       removeFixture(root);
     }
   });
+
+  it.each(["spec", "helper"])(
+    "does not let a later mobile run mask a stale %s in the selected Part 2 CI Receipt",
+    (target) => {
+      const root = createHandoff({
+        mode: "part2",
+        contexts: [
+          "local-exercise",
+          "c10-before",
+          "diagnostic-initial",
+          "diagnostic-repaired",
+          "c10-improved",
+          "ci-exercise",
+        ],
+      });
+      try {
+        const helper = "training/playwright/support/cart-helper.ts";
+        const source = "export const heading = 'new';";
+        writeText(root, `code/${helper}`, source);
+        const ciPath = "receipts/execution-receipt-ci-exercise.json";
+        const receipt = receiptAt(path.join(root, ciPath));
+        const entry = receipt.cases[0];
+        if (!entry) throw new Error("CI Case is missing");
+        entry.code_digests = {
+          [helper]: digest(source),
+          [CASES[0].implementationPath]: entry.code_digest,
+          "training/playwright/report.json": digest("generated report"),
+        };
+        const current = JSON.stringify(receipt);
+        if (target === "spec") entry.code_digest = digest(learnerCode(CASES[0].caseId, "valid"));
+        else entry.code_digests = { [helper]: digest("export const heading = 'old';") };
+        writeText(root, ciPath, JSON.stringify(receipt));
+
+        const result = checkCompletion(root, "part2");
+        expect(result.status).toBe("FAIL");
+        expect(result.receipt.checked_outputs.part2_ci_references).toBe(false);
+        expect(result.receipt.checked_competencies).not.toContain("C12");
+        expect(result.receipt.reasons.join("\n")).toContain(
+          target === "spec" ? CASES[0].implementationPath : helper,
+        );
+
+        // Once superseded by a matching CI run, this Receipt is valid history.
+        receipt.run.started_at = "2026-09-16T00:00:00.000Z";
+        receipt.generated_at = "2026-09-16T00:00:01.000Z";
+        receipt.run.finished_at = receipt.generated_at;
+        const previousCi = receipt.run.ci as Record<string, unknown>;
+        previousCi.github_run_id = "12344";
+        previousCi.artifact_name = "training-web-12344-1";
+        previousCi.github_sha = EXECUTION_SHA;
+        receipt.run.ci_sha = EXECUTION_SHA;
+        receipt.run.submission_sha = SUBMISSION_SHA;
+        receipt.run.execution_sha = EXECUTION_SHA;
+        writeText(root, "receipts/previous-ci.json", JSON.stringify(receipt));
+        writeText(root, ciPath, current);
+        const updated = checkCompletion(root, "part2");
+        expect(updated.status).toBe("PASS");
+        expect(updated.receipt.ci_sha).toBe(CI_SHA);
+        expect(updated.receipt.execution_receipt_refs).toContain("receipts/previous-ci.json");
+      } finally {
+        removeFixture(root);
+      }
+    },
+  );
 
   it("rejects CI metadata when ci_sha and github_sha are not the same evaluated revision", () => {
     const root = createHandoff({ mode: "part2", contexts: ["ci-exercise"] });
@@ -1852,13 +2037,43 @@ test("TC-CART-102 shared Case", async ({ page }) => {
     }
   });
 
-  it("accepts a C10 improvement made only in learner-owned helper code", () => {
+  it.each(["missing", "unreadable"])(
+    "writes an INCOMPLETE Receipt when the C10 target spec is %s",
+    (condition) => {
+      const root = createHandoff();
+      const target = fs.realpathSync(path.join(root, "code", CASES[0].implementationPath));
+      const readFile = fs.readFileSync;
+      const spy = vi.spyOn(fs, "readFileSync").mockImplementation((...args) => {
+        if (condition === "unreadable" && args[0] === target)
+          throw Object.assign(new Error("fixture read denied"), { code: "EACCES" });
+        return readFile(...args);
+      });
+      try {
+        removeExecutionRow(root, CASES[1].caseId, "c10-improved");
+        if (condition === "missing") fs.rmSync(target);
+        const result = checkCompletion(root, "common");
+        expect(result.status).toBe("INCOMPLETE");
+        expect(result.receipt.checked_outputs.c10_improvement).toBe(false);
+        expect(result.receipt.reasons.join("\n")).toContain(
+          "C10 improvement target file is missing",
+        );
+        if (condition === "unreadable")
+          expect(result.receipt.reasons.join("\n")).toContain("Required file is unreadable");
+        expect(JSON.parse(fs.readFileSync(result.receiptPath, "utf8"))).toEqual(result.receipt);
+      } finally {
+        spy.mockRestore();
+        removeFixture(root);
+      }
+    },
+  );
+
+  it("checks missing, stale, and matching C10 learner helper code", () => {
     const root = createHandoff();
     try {
       const helperPath = "training/playwright/support/cart-helper.ts";
       const beforeHelper = "export const productsHeading = 'old';\n";
       const afterHelper = "export const productsHeading = 'new';\n";
-      writeText(root, `code/${helperPath}`, afterHelper);
+      removeExecutionRow(root, CASES[1].caseId, "c10-improved");
       const beforeSource = learnerCode(CASES[0].caseId, "valid");
       updateReceipt(root, "c10-before", (receipt) => {
         const executionCase = receipt.cases.find((entry) => entry.case_id === CASES[0].caseId);
@@ -1876,6 +2091,21 @@ test("TC-CART-102 shared Case", async ({ page }) => {
       updateExecutionRow(root, CASES[0].caseId, "c10-improved", {
         improvement: `Improvement Target: ${helperPath}; Problem: repeated Locator maintenance; Why: changes would be duplicated; Action: centralize the helper; Improvement: rerun passed`,
       });
+      const missing = checkCompletion(root, "common");
+      expect(missing.status).toBe("INCOMPLETE");
+      expect(missing.receipt.checked_competencies).not.toContain("C10");
+      expect(missing.receipt.reasons.join("\n")).toContain(
+        "C10 improvement target file is missing",
+      );
+
+      writeText(root, `code/${helperPath}`, beforeHelper);
+      const stale = checkCompletion(root, "common");
+      expect(stale.status).toBe("FAIL");
+      expect(stale.receipt.reasons.join("\n")).toContain(
+        "target digest does not match current code",
+      );
+
+      writeText(root, `code/${helperPath}`, afterHelper);
       const result = checkCompletion(root, "common");
       expect(result.status).toBe("PASS");
       expect(result.receipt.checked_outputs.c10_improvement).toBe(true);
@@ -1883,6 +2113,91 @@ test("TC-CART-102 shared Case", async ({ page }) => {
       removeFixture(root);
     }
   });
+
+  it.each([
+    ["missing helper", "INCOMPLETE", "C10 improvement target file is missing"],
+    ["stale helper", "FAIL", "target digest does not match current code"],
+    ["two valid improvements", "PASS", ""],
+    ["unselected alternative", "PASS", ""],
+    ["no improvement selected", "INCOMPLETE", "C10 requires a c10-improved Workbook row"],
+  ] as const)(
+    "does not depend on the order of C10 Workbook rows: %s",
+    (condition, expectedStatus, expectedReason) => {
+      const root = createHandoff({
+        mode: "part2",
+        contexts: [
+          "local-exercise",
+          "c10-before",
+          "diagnostic-initial",
+          "diagnostic-repaired",
+          "c10-improved",
+          "ci-exercise",
+        ],
+      });
+      try {
+        const helper = "training/playwright/support/cart-helper.ts";
+        const source = "export const heading = 'new';";
+        if (condition !== "missing helper")
+          writeText(
+            root,
+            `code/${helper}`,
+            condition === "stale helper" ? "export const heading = 'old';" : source,
+          );
+        updateReceipt(root, "c10-before", (receipt) => {
+          if (!receipt.cases[0]) throw new Error("C10 before Case is missing");
+          receipt.cases[0].code_digests = { [helper]: digest("export const heading = 'old';") };
+        });
+        updateReceipt(root, "c10-improved", (receipt) => {
+          if (!receipt.cases[0]) throw new Error("C10 after Case is missing");
+          receipt.cases[0].code_digests = { [helper]: digest(source) };
+        });
+        updateExecutionRow(root, CASES[0].caseId, "c10-improved", {
+          improvement: `Improvement Target: ${helper}; Problem: repeated Locator maintenance; Why: changes would be duplicated; Action: centralize the helper; Improvement: rerun passed`,
+        });
+
+        const notRunCases =
+          condition === "no improvement selected"
+            ? CASES
+            : condition === "unselected alternative"
+              ? [CASES[1]]
+              : [];
+        for (const { caseId } of notRunCases) {
+          removeCaseFromReceipt(root, "c10-improved", caseId);
+          updateExecutionRow(root, caseId, "c10-improved", {
+            result: "Not run",
+            evidence: "",
+            cause: "",
+            action: "",
+            improvement: "",
+          });
+        }
+
+        const workbook = path.join(root, "workbook", "04_execution-improvement.csv");
+        const rows = fs.readFileSync(workbook, "utf8").split("\n");
+        const first = rows.findIndex((row) => row.startsWith("TC-CART-101,c10-improved,"));
+        const second = rows.findIndex((row) => row.startsWith("TC-CART-102,c10-improved,"));
+        if (!rows[first] || !rows[second]) throw new Error("C10 Workbook rows are missing");
+
+        const original = checkCompletion(root, "part2").receipt;
+        [rows[first], rows[second]] = [rows[second], rows[first]];
+        fs.writeFileSync(workbook, rows.join("\n"));
+        const reversed = checkCompletion(root, "part2").receipt;
+
+        const valid = expectedStatus === "PASS";
+        for (const receipt of [original, reversed]) {
+          expect(receipt.status).toBe(expectedStatus);
+          expect(receipt.checked_outputs.c10_improvement).toBe(valid);
+          expect(receipt.checked_competencies).toEqual(
+            valid ? ["C07", "C09", "C10", "C11", "C12"] : ["C07", "C09", "C11", "C12"],
+          );
+          if (expectedReason) expect(receipt.reasons.join("\n")).toContain(expectedReason);
+        }
+        expect(reversed.reasons).toEqual(original.reasons);
+      } finally {
+        removeFixture(root);
+      }
+    },
+  );
 
   it.each(["ci-exercise", "c10-before-other"])(
     "rejects a reserved C10 execution outside its exact contexts: %s",
