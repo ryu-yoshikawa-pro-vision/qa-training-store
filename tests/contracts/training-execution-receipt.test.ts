@@ -1,3 +1,5 @@
+// @vitest-environment node
+import { vi } from "vitest";
 import {
   buildExecutionReceipt,
   collectLearnerCodeDigests,
@@ -5,11 +7,74 @@ import {
   parseJsonReport,
   runPlaywrightWithReceipt,
 } from "../../scripts/training/run-playwright-with-receipt";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+const playwrightProcess = vi.hoisted(() => vi.fn());
+vi.mock("node:child_process", async (load) => ({
+  ...(await load<typeof import("node:child_process")>()),
+  spawnSync: playwrightProcess,
+}));
+
 describe("Execution Receipt contract", () => {
+  it.each([
+    "clean",
+    "dirty before",
+    "unrelated evidence during",
+    "changed HEAD",
+    "external tests",
+    "nested directory",
+  ])("records only the unchanged, clean execution checkout: %s", (state) => {
+    const previous = process.cwd();
+    const temp = fs.mkdtempSync(path.join(os.tmpdir(), "training-receipt-"));
+    const repo = path.join(temp, "repo");
+    const git = (...args: string[]) =>
+      execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim();
+    try {
+      fs.mkdirSync(repo);
+      git("init", "--quiet");
+      git("config", "user.name", "Receipt fixture");
+      git("config", "user.email", "receipt@example.test");
+      const source = path.join(repo, "learner.ts");
+      fs.writeFileSync(source, "original");
+      git("add", "learner.ts");
+      git("commit", "--quiet", "-m", "fixture");
+      const head = git("rev-parse", "HEAD");
+      const cwd = state === "nested directory" ? path.join(repo, "nested") : repo;
+      fs.mkdirSync(cwd, { recursive: true });
+      process.chdir(cwd);
+      vi.stubEnv("PLAYWRIGHT_TEST_ROOT", temp);
+      if (state === "dirty before") fs.writeFileSync(source, "edited");
+      playwrightProcess.mockImplementationOnce(() => {
+        if (state === "dirty before") fs.writeFileSync(source, "original");
+        if (state === "unrelated evidence during") fs.writeFileSync("evidence/other.txt", "other");
+        if (state === "changed HEAD") git("commit", "--quiet", "--allow-empty", "-m", "next");
+        return { status: 0 };
+      });
+
+      const { receiptPath, exitCode } = runPlaywrightWithReceipt({
+        suite: "exercise",
+        project: "training-chromium",
+        rootOption: ".",
+        runContext: "ci-exercise",
+        ...(state === "external tests" ? { testRootOption: temp } : {}),
+      });
+      expect(playwrightProcess).toHaveBeenCalledTimes(1);
+      expect(playwrightProcess.mock.calls[0]?.[2].env.PLAYWRIGHT_TEST_ROOT).toBe(
+        state === "external tests" ? fs.realpathSync(temp) : "",
+      );
+      expect(exitCode).toBe(0);
+      const receipt = JSON.parse(fs.readFileSync(receiptPath, "utf8"));
+      expect(receipt.run.execution_sha).toBe(state === "clean" ? head : undefined);
+    } finally {
+      vi.unstubAllEnvs();
+      process.chdir(previous);
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
   it("keeps run exit_code separate from case and Retry status", () => {
     const receipt = buildExecutionReceipt({
       command: "pnpm run training:web:exercise:with-receipt",

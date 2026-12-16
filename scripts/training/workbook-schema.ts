@@ -1,3 +1,16 @@
+// The provided C10 exercise belongs in execution records, not the product Case table.
+export const PROVIDED_C10_CASE_ID = "TC-CART-900";
+export const C10_BEFORE_CONTEXT = "c10-before";
+export const C10_IMPROVEMENT_CONTEXT = "c10-improved";
+
+export function isProvidedC10Execution(caseId: string, runContext: string): boolean {
+  const context = runContext.trim();
+  return (
+    caseId === PROVIDED_C10_CASE_ID &&
+    (context === C10_BEFORE_CONTEXT || context === C10_IMPROVEMENT_CONTEXT)
+  );
+}
+
 export const WORKBOOK_HEADERS = {
   "01_target-risk.csv": [
     "target_id",

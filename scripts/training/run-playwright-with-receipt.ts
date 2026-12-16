@@ -320,12 +320,15 @@ function runGitHead(): string | undefined {
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
     if (status) return undefined;
-    const value = execFileSync("git", ["rev-parse", "HEAD"], {
+    const [root, value] = execFileSync("git", ["rev-parse", "--show-toplevel", "HEAD"], {
       cwd: process.cwd(),
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    return FULL_SHA.test(value) ? value : undefined;
+    })
+      .trimEnd()
+      .split(/\r?\n/);
+    if (!root || fs.realpathSync(root) !== fs.realpathSync(process.cwd())) return undefined;
+    return value && FULL_SHA.test(value) ? value : undefined;
   } catch {
     return undefined;
   }
@@ -707,6 +710,7 @@ export function runPlaywrightWithReceipt(options: {
   try {
     executionRoot = resolveExecutionRoot(root, options.testRootOption, temporaryRoot);
     const usesCustomExecutionRoot = executionRoot !== path.resolve(process.cwd());
+    const initialHead = usesCustomExecutionRoot ? undefined : runGitHead();
     const args =
       options.testRootOption || usesCustomExecutionRoot
         ? [
@@ -737,6 +741,7 @@ export function runPlaywrightWithReceipt(options: {
     };
     const childEnvironment: NodeJS.ProcessEnv = {
       ...process.env,
+      PLAYWRIGHT_TEST_ROOT: usesCustomExecutionRoot ? executionRoot : "",
       PLAYWRIGHT_JSON_OUTPUT_FILE: jsonReportPath,
       PLAYWRIGHT_HTML_OUTPUT_DIR: path.resolve("output/training/playwright/report"),
       PLAYWRIGHT_HTML_OPEN: "never",
@@ -744,7 +749,6 @@ export function runPlaywrightWithReceipt(options: {
         .filter(Boolean)
         .join(path.delimiter),
     };
-    if (usesCustomExecutionRoot) childEnvironment.PLAYWRIGHT_TEST_ROOT = executionRoot;
     if (process.platform === "win32") {
       fs.writeFileSync(
         path.join(packageManagerShimRoot, "pnpm.cmd"),
@@ -757,7 +761,8 @@ export function runPlaywrightWithReceipt(options: {
     }
     const packageManager = process.platform === "win32" ? "corepack.cmd" : "corepack";
     const outputRoot = outputRootPath();
-    for (const generatedDirectory of ["test-results", "report"]) {
+    const generatedDirectories = ["test-results", "report"];
+    for (const generatedDirectory of generatedDirectories) {
       fs.rmSync(path.join(outputRoot, generatedDirectory), { recursive: true, force: true });
     }
     const result = spawnSync(packageManager, ["pnpm", ...args], {
@@ -768,11 +773,17 @@ export function runPlaywrightWithReceipt(options: {
       stdio: ["ignore", "pipe", "pipe"],
     });
     const finishedAt = new Date().toISOString();
+    // With --root ., the receipt's own evidence would dirty an otherwise clean checkout.
+    const executionSha = initialHead && runGitHead() === initialHead ? initialHead : undefined;
     const exitCode = result.error ? 1 : result.status;
     const normalizedExitCode = typeof exitCode === "number" ? exitCode : 1;
     const evidencePlaywright = path.join(evidenceDirectory, "playwright");
-    if (fs.existsSync(outputRoot))
-      fs.cpSync(outputRoot, evidencePlaywright, { recursive: true, force: true });
+    // Keep previous expected-failure runs out of the learner's receipt.
+    for (const directory of generatedDirectories) {
+      const source = path.join(outputRoot, directory);
+      if (fs.existsSync(source))
+        fs.cpSync(source, path.join(evidencePlaywright, directory), { recursive: true });
+    }
     const stdout = typeof result.stdout === "string" ? result.stdout : "";
     const stderr = typeof result.stderr === "string" ? result.stderr : "";
     const environmentFailure = knownEnvironmentFailure(
@@ -874,7 +885,6 @@ export function runPlaywrightWithReceipt(options: {
       environmentStatus: environmentFailure ? "blocked" : "available",
       ...(environmentFailure ? { blockedReason: environmentFailure } : {}),
     };
-    const executionSha = runGitHead();
     if (executionSha) receiptInput.executionSha = executionSha;
     const trainingCopySourceSha = readTrainingCopySourceSha();
     if (trainingCopySourceSha) receiptInput.trainingCopySourceSha = trainingCopySourceSha;

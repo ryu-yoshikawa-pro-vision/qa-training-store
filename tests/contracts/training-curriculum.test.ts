@@ -1,6 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path, { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import {
@@ -1103,6 +1111,59 @@ jobs:
         "utf8",
       );
       expect(() => validateWorkbook(root)).toThrow(/unknown test_case_id: TC-CART-999/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("accepts the P1-08 C10 examples only as reserved execution rows", () => {
+    const root = mkdtempSync(join(tmpdir(), "training-c10-"));
+    const workbook = join(root, "training/workbook");
+    const execution = join(workbook, "04_execution-improvement.csv");
+    try {
+      cpSync("training/workbook", workbook, { recursive: true });
+      const cartSpec = "docs/spec/features/cart.md";
+      cpSync(cartSpec, join(root, cartSpec));
+      const source = readFileSync(execution, "utf8");
+      const lesson = readFileSync(
+        "docs/curriculum/test-automation/part1/08_test-management-and-maintainability.md",
+        "utf8",
+      );
+      const examples = lesson
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.startsWith("TC-CART-900,"));
+      for (const result of ["Not run", "Pass"]) {
+        const rows = examples.filter((line) => line.split(",")[2] === result);
+        expect(rows.map((line) => line.split(",")[1])).toEqual(["c10-before", "c10-improved"]);
+        writeFileSync(execution, source + rows.join("\n") + "\n");
+        expect(validateWorkbook(root)).toBe(4);
+      }
+
+      for (const row of [
+        "TC-CART-900,ci-exercise,Not run,,,,,",
+        "TC-CART-900,c10-before-other,Not run,,,,,",
+        "TC-CART-901,c10-improved,Not run,,,,,",
+      ]) {
+        writeFileSync(execution, source + row + "\n");
+        expect(() => validateWorkbook(root)).toThrow(/unknown test_case_id/);
+      }
+      writeFileSync(
+        execution,
+        source + "TC-CART-900,c10-improved,Pass,evidence/log,Maintainability,,,\n",
+      );
+      expect(() => validateWorkbook(root)).toThrow(/leave failure_category blank for Pass/);
+
+      writeFileSync(execution, source);
+      const mapping = join(workbook, "03_automation-mapping.csv");
+      const originalMapping = readFileSync(mapping, "utf8");
+      writeFileSync(mapping, originalMapping.replace("TC-CART-001", "TC-CART-900"));
+      expect(() => validateWorkbook(root)).toThrow(/unknown test_case_id: TC-CART-900/);
+      writeFileSync(mapping, originalMapping);
+      const cases = join(workbook, "02_test-cases.csv");
+      const original = readFileSync(cases, "utf8");
+      writeFileSync(cases, original.replace("TC-CART-001", "TC-CART-900"));
+      expect(() => validateWorkbook(root)).toThrow(/reserved.*TC-CART-900/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

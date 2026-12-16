@@ -522,7 +522,7 @@ Scenario Shopの正式仕様書（`BR-CART-002` および `AC-CART-002`）には
 普段、ChatGPTなどのAIチャットツールを使うときは、人間が画面に入力した自由な文章に対して、AIも自由に文章を返してくれます。しかし、ソフトウェアテストや開発の現場では、AIに「自由で曖昧な回答」をされると困る場面が多々あります。決まったJSONフォーマットで出力してほしい、あらかじめ決められたID規則を1文字の狂いもなく厳密に守ってほしい、といった場合です。
 
 そこで本教材のリポジトリでは、AIエージェントに対して**特定の作業手順や厳密なデータ契約（入力形式と出力形式のスキーマ）を定義した拡張機能**を用意しています。これを**Skill**と呼びます。
-本コースのM03では、テスト設計支援用の固定Skill（`qa-workflow`）を使用します。
+M03では、`qa-workflow` が必要な工程と受け渡しを整理します。検証したい条件とカバレッジ項目を設計するのは `test-condition-design`、その項目を第三者が単独で実行できる手順・期待結果に落とし込むのは `test-case-design` です。どちらも配布された固定版を使います。
 
 ### 8.2 AI協働における人間の役割とSkillの役割
 
@@ -581,9 +581,9 @@ M03のテスト条件（Condition）とテストケース（Case）の設計を�
 6. **CoverageとCaseを結ぶ**：
    `materialize_coverage(artifact)` によるカバレッジ情報の生成と、テストケース（Case）の作成・参照の照合を行います。TR（テスト要求）→ TCN（テスト条件ノード）→ CI（カバレッジ項目）→ Case（テストケース）→ BR/AC（仕様根拠）の連鎖が成立しているかを、単にID文字列が存在するかだけでなく、意味的な妥当性も含めて点検します。
 7. **現在の成果物を保存する**：
-   所定の作業ディレクトリに `workspace/M03/condition-design.md` および `workspace/M03/cases.md` を作成・確認し、実際に使用した入力と実行結果を `condition-runtime-evidence.json` および `case-runtime-evidence.json` に保存します。`artifact_markdown` の項目には、対応する現在のMarkdownファイル全文を正確に一致させて格納します。`skill`、`normalized_skill_input`、`partial_rerun`、過去の成果物情報などの値には、**実際の実行に用いた真実の値**を記録します。見本のJSONをそのままコピー＆ペーストしたり、`valid=true` と手入力して偽りの証拠を作成したりしてはいけません。
+   演習のP01〜P05を済ませ、`workspace/M03/condition-design.md` と `workspace/M03/cases.md` に設計内容と実際の `Machine Runtime Result` を残します。`condition-runtime-evidence.json` と `case-runtime-evidence.json` に保存するのは **検証入力だけ** です。`artifact_markdown` には対応するMarkdownの先頭のBOMを除いた全文を入れ、`skill`、`normalized_skill_input`、`partial_rerun`、過去の成果物情報には実際に使用した値を記録します。テンプレートの転記や `valid=true` の自己申告は証拠になりません。
 8. **決定論的検証を実行する**：
-   リポジトリのルートディレクトリにおいて、実際の入力JSONファイルが存在することを確認した上で、次の2つの検証コマンドを実行します。
+   リポジトリのルートで次の2つのコマンドを実行すると、検証結果が画面に表示されます。演習ページの一括照合では、結果を入力とは別の `condition-verification-result.json` と `case-verification-result.json` に保存します。
 
    ```bash
    python3 .agents/skills/test-condition-design/scripts/runtime_contract.py < workspace/M03/condition-runtime-evidence.json
@@ -591,7 +591,9 @@ M03のテスト条件（Condition）とテストケース（Case）の設計を�
    ```
 
 9. **結果を評価する**：
-   検証結果の出力において、`valid` が `true` であることだけでなく、`issues`（問題点）、`missing`（欠落項目）、`extra`（余剰項目）、`incomplete pairs`（不完全なペア）などの警告やエラーが一切出ていないことを確認します。ヘルパースクリプトの成功は、あくまで形式的・構造的な証拠の整合性を確認したにすぎず、テストケースの期待結果が仕様上本当に正しいかどうかを保証するものではありません。AIの説明、実際の成果物、正式仕様書のBR/ACを自身の目で必ず照合してください。
+   **終了コードが0でも、JSONが `valid=false` なら検証は不合格です。** 条件とケースの両方について、現在の提出物に対する結果が `valid=true` で、`issues`（問題点）、`missing`（欠落項目）、`extra`（余剰項目）、`incomplete_pairs`（不完全なペア）などが空の配列であることを確認します。実行したはずの処理が1件も記録されていない場合も成功にはしません。演習ページの「条件とケースの検証入力をまとめて確認する」で、この照合を試せます。
+
+   例えば、上限3のときに数量2から4への変更を拒否しても、数量を3に補正するケースは正しくありません。`BR-CART-001` と `AC-CART-001` が求めるのは、変更前の数量2を維持することです。機械検証の成否とは別に、期待結果を正式仕様と照合してください。
 
 **失敗した場合のトラブルシューティング**：
 

@@ -8,7 +8,7 @@ import {
   withoutNonPublicLegacyLinks,
 } from "../../scripts/docs/build-docs";
 import { repairExpoRouterWebAssets } from "../../scripts/docs/repair-expo-router-web-assets";
-import { parseMarkdownFile, renderMarkdown } from "../../scripts/spec/markdown";
+import { parseMarkdownFile, renderInline, renderMarkdown } from "../../scripts/spec/markdown";
 
 const roots: string[] = [];
 const png = Buffer.from("89504e470d0a1a0a0102030405", "hex");
@@ -266,6 +266,15 @@ describe("public Web export dependencies", () => {
         /<a[^>]+href="[^"]*(?:00_learning-design|01_spreadsheet-test-design|02_competency-rubric|03_instructor-reference|04_learning-effort-reference)/,
       );
     }
+  });
+
+  it("keeps inline code literal and escaped without suppressing surrounding emphasis", () => {
+    expect(renderInline("**手順** `plain` `artifact_markdown` `normalized_skill_input`")).toBe(
+      "<strong>手順</strong> <code>plain</code> <code>artifact_markdown</code> <code>normalized_skill_input</code>",
+    );
+    expect(renderInline("[`a_b_c`](./docs) `<x> *literal* $&` _補足_")).toBe(
+      '<a href="./docs"><code>a_b_c</code></a> <code>&lt;x&gt; *literal* $&amp;</code> <em>補足</em>',
+    );
   });
 
   it("does not rewrite example links inside fenced source code", () => {

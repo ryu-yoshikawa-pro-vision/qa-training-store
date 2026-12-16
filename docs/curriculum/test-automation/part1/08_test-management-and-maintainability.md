@@ -365,11 +365,11 @@ P1-5で自身が作成したテストコードを確認し、実際に存在す�
    Copy-Item training/playwright/maintenance-exercises/c10-locator-maintenance.spec.ts <handoff-root>/code/training/playwright/exercises/c10-cart-900.spec.ts
    ```
 
-   決定的な教材演習として実施する場合、コピー先のテストタイトルおよびメタデータには提供時の `TC-CART-900` をそのまま使用します。この提供演習は製品の `TARGET`／`RISK` や受講者独自の既存ケースとは紐づけず、`01_target-risk.csv` や `02_test-cases.csv` に製品リスクを追加することもありません。`04_execution-improvement.csv` において `TC-CART-900` の改善前後コンテキストを記録し、受講者自身のケースを改善するフローとは区別して扱います。
+   決定的な教材演習として実施する場合、コピー先のテストタイトルおよびメタデータには提供時の `TC-CART-900` をそのまま使用します。この提供演習は製品の `TARGET`／`RISK` や受講者独自の既存ケースとは紐づけず、`01_target-risk.csv` や `02_test-cases.csv` に製品リスクを追加することもありません。`03_automation-mapping.csv` にも追加せず、`04_execution-improvement.csv` にだけ、次の2行を記入します。
 
    ```text
-   TC-CART-900,c10-before,Not run,,,,
-   TC-CART-900,c10-improved,Not run,,,,
+   TC-CART-900,c10-before,Not run,,,,,
+   TC-CART-900,c10-improved,Not run,,,,,
    ```
 
    受講者自身の実装ケースの改善を選択する場合に限り、そのケースのテストタイトル、ワークブック上の既存リスク／ケース、実装ファイルパス、エビデンスを同一のケースIDに紐づけます。提供素材である `TC-CART-900` の手順を、別の自作ケースの代替として混同させてはいけません。
@@ -396,7 +396,7 @@ P1-5で自身が作成したテストコードを確認し、実際に存在す�
 
 ### 成果物
 
-`04_execution-improvement.csv` に、同一ケースの改善前（`c10-before`）と改善後（`c10-improved`）の実行記録を記載します。エビデンス欄には、実際に生成されたReceipt、レポート、スクリーンショット、Traceなど、後から追跡可能なパスを指定します。`c10-improved` の行には、問題点、原因または保守上の懸念、選定したAction、改善内容を受講者自身の言葉で記録します。さらに既存の `improvement` 欄へ、実際に修正を加えた受講者管理コードのパスを記載します。前後のコードDigestはテストランナーがReceipt内の `code_digests` に自動記録するため、受講者自身が手動で計算・転記する必要はありません。これにより、specファイル自体ではなくヘルパー関数やPOM等のみを修正した場合でも、対象の変更を機械的に検証できます。
+`04_execution-improvement.csv` の改善前（`c10-before`）と改善後（`c10-improved`）の各行を、実際の実行結果で更新します。`Pass` と `Not run` の場合、5列目の `failure_category` は空欄にします。エビデンス欄には、実際に生成されたReceipt、レポート、スクリーンショット、Traceなど、後から追跡可能なパスを指定します。`c10-improved` の行には、問題点、原因または保守上の懸念、選定したAction、改善内容を受講者自身の言葉で記録します。さらに既存の `improvement` 欄へ、実際に修正を加えた受講者管理コードのパスを記載します。前後のコードDigestはテストランナーがReceipt内の `code_digests` に自動記録するため、受講者自身が手動で計算・転記する必要はありません。これにより、specファイル自体ではなくヘルパー関数やPOM等のみを修正した場合でも、対象の変更を機械的に検証できます。
 
 ```text
 Improvement Target: training/playwright/support/cart-helper.ts
@@ -410,7 +410,7 @@ Improvement: Helperを追加し、再実行がPassした
 
 ```text
 TC-CART-900,c10-before,Pass,<改善前の実Evidence>,,,,
-TC-CART-900,c10-improved,Pass,<改善後の別Evidence>,Maintainability,<同じLocatorの変更箇所が増える>,<Locatorを変数へ切り出す>,Improvement Target: training/playwright/exercises/c10-cart-900.spec.ts; Problem: 同じLocator変更を複数箇所へ反映する必要がある; Why: 保守漏れが起きやすい; Action: Locatorを変数へ切り出す; Improvement: 再実行がPassした
+TC-CART-900,c10-improved,Pass,<改善後の別Evidence>,,<同じLocatorの変更箇所が増える>,<Locatorを変数へ切り出す>,Improvement Target: training/playwright/exercises/c10-cart-900.spec.ts; Problem: 同じLocator変更を複数箇所へ反映する必要がある; Why: 保守漏れが起きやすい; Action: Locatorを変数へ切り出す; Improvement: 再実行がPassした
 ```
 
 上記の値は記入フォーマットの一例です。架空のパス、Receipt、原因を捏造せず、実際の実行結果に合わせて記述してください。自身のテストコードの保守課題を扱った場合も、対象ケースと改善前後の実際の差分（Diff）が確認できるよう同様の項目を記録します。

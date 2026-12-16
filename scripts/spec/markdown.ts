@@ -152,14 +152,15 @@ export function renderInline(
       },
     );
   let rendered = escapeHtml(tokenized)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/`([^`]+)`/g, (_all, code: string) => addToken(`<code>${code}</code>`))
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/__([^_]+)__/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
     .replace(/_([^_]+)_/g, "<em>$1</em>");
-  tokens.forEach((token, index) => {
-    rendered = rendered.replace(`\u0000${index}\u0000`, token);
-  });
+  // 後から保護したコードに先に作ったリンクのトークンが含まれる場合も復元する。
+  for (let index = tokens.length - 1; index >= 0; index -= 1) {
+    rendered = rendered.replace(`\u0000${index}\u0000`, () => tokens[index]!);
+  }
   return rendered;
 }
 

@@ -253,15 +253,15 @@ function createC10Handoff(root: string): void {
         "design_technique",
       ],
       [
-        "TC-CART-900",
+        "TC-CART-001",
         "RISK-CART-001",
         "docs/spec/features/cart.md",
         "BR-CART-001",
         "AC-CART-001",
-        "商品一覧見出しを確認する",
+        "同一SKUの数量上限を確認する",
         "default ScenarioをResetする",
-        "見出しが表示され商品という文言を含む",
-        "保守性;同値分割",
+        "購入上限を超える追加が拒否される",
+        "境界値",
       ],
     ]),
   );
@@ -279,13 +279,13 @@ function createC10Handoff(root: string): void {
         "reason",
       ],
       [
-        "TC-CART-900",
+        "TC-CART-001",
         "Automate",
         "Web E2E",
         "Playwright",
         "",
         "Local",
-        "同じLocatorの変更箇所を減らす改善を確認する",
+        "カートの数量上限を自動で確認する",
       ],
     ]),
   );
@@ -503,6 +503,9 @@ describe("実Playwright Training経路", () => {
       const fixtureParent = fs.mkdtempSync(path.join(os.tmpdir(), "training-runtime-"));
       const handoffRoot = path.join(fixtureParent, "handoff");
       const diagnosticRoot = path.join(fixtureParent, "diagnostic-copy");
+      const output = path.resolve("output/training/playwright");
+      fs.mkdirSync(output, { recursive: true });
+      const priorRun = fs.mkdtempSync(path.join(output, "expected-failure-"));
       const previousBaseUrl = process.env.PLAYWRIGHT_BASE_URL;
       const previousUsePrebuilt = process.env.PLAYWRIGHT_USE_PREBUILT_DIST;
       const previousSkipWebServer = process.env.PLAYWRIGHT_SKIP_WEB_SERVER;
@@ -510,6 +513,7 @@ describe("実Playwright Training経路", () => {
       const externalBaseUrl = process.env.TRAINING_RUNTIME_BASE_URL?.trim();
       let serverProcess: FixtureServerProcess | undefined;
       try {
+        writeText(priorRun, "report.json", "prior run");
         createHandoff(handoffRoot);
         expect(
           fs.existsSync(
@@ -549,6 +553,10 @@ describe("実Playwright Training経路", () => {
           0,
         );
         expect(localReceipt.cases).toHaveLength(2);
+        const report = caseIn(localReceipt, "TC-CART-101").evidence[0]!;
+        const copied = path.join(handoffRoot, path.dirname(report), "playwright");
+        expect(fs.readdirSync(copied).sort()).toEqual(["report", "test-results"]);
+        expect(fs.readFileSync(path.join(priorRun, "report.json"), "utf8")).toBe("prior run");
         expect(localReceipt.cases.map((executionCase) => executionCase.case_id)).toEqual(
           expect.arrayContaining(["TC-CART-101", "TC-CART-102"]),
         );
@@ -674,7 +682,6 @@ describe("実Playwright Training経路", () => {
             context: "c10-improved",
             result: "Pass",
             evidence: improvedCase.evidence[0]!,
-            failureCategory: "Maintainability",
             cause: "Locator式が長く、同じ対象の修正箇所が増える",
             action: "対象Locatorを変数へ切り出した",
             improvement: `Assertionの対象を一箇所で変更できるようにした; Improvement Target: ${CASES[0].implementationPath}; Problem: Locator式が長く同じ対象の修正箇所が増える; Why: 保守漏れを減らす; Action: 対象Locatorを変数へ切り出した; Improvement: 再実行がPassした`,
@@ -703,6 +710,7 @@ describe("実Playwright Training経路", () => {
         else process.env.PLAYWRIGHT_SKIP_WEB_SERVER = previousSkipWebServer;
         if (previousCi === undefined) delete process.env.CI;
         else process.env.CI = previousCi;
+        fs.rmSync(priorRun, { recursive: true, force: true });
         fs.rmSync(fixtureParent, { recursive: true, force: true });
       }
     },
@@ -797,7 +805,7 @@ describe("実Playwright Training経路", () => {
               "c10-improved",
               "Pass",
               afterCase.evidence[0]!,
-              "Maintainability",
+              "",
               "同じLocator式が複数Assertionに重複していた",
               "Locatorを変数へ抽出した",
               "Improvement Target: training/playwright/exercises/c10-cart-900.spec.ts; Problem: 同じLocator式が複数Assertionに重複していた; Why: Locator変更時の保守漏れを減らす; Action: Locatorを変数へ抽出した; Improvement: 再実行がPassした",
@@ -805,6 +813,7 @@ describe("実Playwright Training経路", () => {
           ]),
         );
         const completion = checkCompletion(handoffRoot, "common");
+        expect(completion.receipt.checked_outputs.workbook_schema).toBe(true);
         expect(completion.receipt.checked_outputs.c10_improvement).toBe(true);
         expect(completion.receipt.checked_competencies).toContain("C10");
       } finally {

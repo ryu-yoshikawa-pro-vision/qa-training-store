@@ -6,6 +6,7 @@ import {
   materializeTrainingHandoff,
   syncTrainingCopyToHandoff,
 } from "../../scripts/training/materialize-training-handoff";
+import { validateCurriculum } from "../../scripts/validate-curriculum";
 import { describe, expect, it } from "vitest";
 
 const CASE_ID = "TC-CART-101";
@@ -153,6 +154,32 @@ describe("Training Copy handoff contract", () => {
         const result = materializeTrainingHandoff({ root, target, sourceSha, remote });
 
         expect(result.sourceSha).toBe(sourceSha);
+        expect(() => validateCurriculum(target)).not.toThrow();
+        const archivedCi = path.join(target, ".github/training-copy-source-workflows/ci.yml");
+        fs.renameSync(archivedCi, `${archivedCi}.bak`);
+        expect(() => validateCurriculum(target)).toThrow(
+          "missing required file: .github/training-copy-source-workflows/ci.yml",
+        );
+        fs.renameSync(`${archivedCi}.bak`, archivedCi);
+        const webCi = fs.readFileSync(archivedCi, "utf8");
+        const baseline = "command: pnpm run training:web:baseline";
+        for (const invalidCi of [
+          webCi.replace(baseline, `# ${baseline}`),
+          webCi.replace(baseline, `${baseline}:old`),
+          webCi.replace("name: training-web-baseline", "name: different"),
+        ]) {
+          fs.writeFileSync(archivedCi, invalidCi);
+          expect(() => validateCurriculum(target)).toThrow(baseline);
+        }
+        fs.writeFileSync(archivedCi, `${webCi}\ninvalid: [\n`);
+        expect(() => validateCurriculum(target)).toThrow("is not valid YAML");
+        fs.writeFileSync(archivedCi, webCi);
+        const archivedNativeCi = path.join(path.dirname(archivedCi), "native-ci.yml");
+        const nativeCi = fs.readFileSync(archivedNativeCi, "utf8");
+        const flow = "native-training-baseline.yaml";
+        fs.writeFileSync(archivedNativeCi, nativeCi.replace(flow, `${flow}.bak`));
+        expect(() => validateCurriculum(target)).toThrow("Native Training baseline");
+        fs.writeFileSync(archivedNativeCi, nativeCi);
         expect(result.files).toEqual([IMPLEMENTATION_PATH]);
         expect(
           execFileSync("git", ["remote", "get-url", "origin"], { cwd: target, encoding: "utf8" }),
