@@ -1,0 +1,87 @@
+{
+  "basis": "利用者が全工程の実施を指示。確定済み全機能QA計画の各成果物を継続検証する。機械設計は各担当が固定した母集団と実証を代替しない。",
+  "frozen_utc": "2026-12-18T07:17:15.879222+00:00",
+  "qa_workflow_skills": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "started_requested_scopes": [
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-analysis",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-requirement-design",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-condition-design",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-case-design",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "coverage-analysis",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-requirements-analysis",
+      "target": "artifact:qra-scenario-shop-full-feature"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-architecture-design",
+      "target": "artifact:arch-scenario-shop-full-feature"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-web"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-integration"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-android"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-ios-build"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "e2e-test-selection",
+      "target": "E2ESEL-002"
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-reporting",
+      "target": "snapshot:scenario-shop-full-feature"
+    }
+  ],
+  "training_store": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "workflow_ref": "9e955834-661f-42fc-9bae-78bee5b1454c"
+}
