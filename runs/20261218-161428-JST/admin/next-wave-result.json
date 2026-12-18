@@ -1,0 +1,87 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skill_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "resolved_pool": 5,
+  "raw_pool": 5,
+  "identity_exact": true,
+  "exit_code": 0,
+  "cleanup": true,
+  "raw_sha256": "ad7c1dec87fdf1f3c7ce0a41333a58916c1144714b3f7884944a41bff1141696",
+  "expected_sha256": "7f8040c74c416f5d78237c0cf444269a1c4d24103f61ee0b56cae329a4ff54c2",
+  "testware_sha256": "92fc9cf03256a4ddc2961684b1fea3cf0c372b4c755d1ec88638e4bcdf302057",
+  "stats": {
+    "PASS": 5
+  },
+  "cases": [
+    {
+      "file": "e2e/web/admin-next-wave-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 全機能QA 次波",
+        "ADM-TC-008 2タブの正常操作で在庫の古い版を拒否し数量・履歴を保持"
+      ],
+      "case_id": "487be32ea5b21ebc1b69-660cba3f09d785d279b5",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "e2e/web/admin-next-wave-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 全機能QA 次波",
+        "ADM-TC-009 同一表示ページの一括非公開で成功1件・拒否1件を区別"
+      ],
+      "case_id": "487be32ea5b21ebc1b69-04895635014e051c843d",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "e2e/web/admin-next-wave-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 全機能QA 次波",
+        "ADM-TC-010 一覧の登録リンク→新規プレビューだけでは商品も在庫行も増えない"
+      ],
+      "case_id": "487be32ea5b21ebc1b69-541bcb499ad705d2b527",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "e2e/web/admin-next-wave-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 全機能QA 次波",
+        "ADM-TC-011 既存SKUを使った新規登録を拒否し既存行を維持して新行を作らない"
+      ],
+      "case_id": "487be32ea5b21ebc1b69-658a02a662e7e5c36f16",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "e2e/web/admin-next-wave-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 全機能QA 次波",
+        "ADM-TC-012 注文番号・状態・合計で絞り込み、同一注文の版付き詳細に進む"
+      ],
+      "case_id": "487be32ea5b21ebc1b69-be38008d1c2ac16e111a",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    }
+  ]
+}
