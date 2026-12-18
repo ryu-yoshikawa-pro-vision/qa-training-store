@@ -1,0 +1,316 @@
+{
+  "can_complete": false,
+  "domain_projection_rule": "Customer and Admin share exact case identities; keep independent domain owner snapshots and verify intersection receipt. Page-wide totals are not a product quality judgment.",
+  "domain_snapshot_receipts": {
+    "admin-host": {
+      "owner_status": "verified",
+      "quality_exit": "undetermined",
+      "receipt_sha256": "e681a1187c20ae6fce2684b261769a6499bf973529f7bd87b1793bda6ed36600",
+      "snapshot_ref": "RPT-5c5df3ac4597e749bde524e26cdb45af56bdc636"
+    },
+    "customer-host": {
+      "owner_status": "verified",
+      "quality_exit": "undetermined",
+      "receipt_sha256": "cf98525a226fe5451b6270d93d7981a3732ef2d366eadf74c490705afeeeead1",
+      "snapshot_ref": "RPT-c0f93a1ffab76a467491e13dd8b739ea328d1de3"
+    },
+    "native-host": {
+      "owner_status": "verified",
+      "quality_exit": "undetermined",
+      "receipt_sha256": "024e68b1dccb8884b07a88334a03b41277c83b71bcd04db0b41ddf981dafe86a",
+      "snapshot_ref": "RPT-48e5c49ee32859a6ee848a8162e82c5fff1cabde"
+    }
+  },
+  "e2e_selection": {
+    "candidate_count": 100,
+    "decision_counts": {
+      "not_selected": 16,
+      "selected": 84
+    },
+    "owner_status": "unverified",
+    "population_complete": false,
+    "result_status": "blocked",
+    "selected_count": 84
+  },
+  "issues": [
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "approval_not_satisfied",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-android",
+      "target_key": null
+    },
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "approval_not_satisfied",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-integration",
+      "target_key": null
+    },
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "approval_not_satisfied",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-ios-build",
+      "target_key": null
+    },
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "approval_not_satisfied",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-web",
+      "target_key": null
+    },
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "completion_not_met",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "test-architecture-design",
+      "target": "artifact:arch-scenario-shop-full-feature",
+      "target_key": null
+    },
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "owner_verification_missing",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "test-reporting",
+      "target": "RPT-c636082f1a2c476717e34b0e9b187e1bac129760",
+      "target_key": null
+    },
+    {
+      "blocking": true,
+      "execution_range": null,
+      "generation_fingerprint": "sha256:a4cea67eb5c62cfc49520325fa50e0f008f4deda154a43cfb4e7835b103f5df2",
+      "issue_type": "owner_verification_failed",
+      "model_key": null,
+      "reason": "selection_not_ready",
+      "runtime_unit_key": "artifact:workflow_runtime:all",
+      "skill": "e2e-test-selection",
+      "target": "E2ESEL-002",
+      "target_key": null
+    }
+  ],
+  "report": {
+    "exit_judgement": "undetermined",
+    "issues": [
+      "plan_not_approved"
+    ],
+    "overall": {
+      "complete": false,
+      "pass_rate": null,
+      "pass_rate_note": "units_are_never_summed_see_by_unit",
+      "population_known": false
+    },
+    "owner": {
+      "reason": "snapshot_not_complete",
+      "status": "unverified"
+    },
+    "owner_transport_blocked": true,
+    "snapshot_ref": "RPT-c636082f1a2c476717e34b0e9b187e1bac129760",
+    "sources": [
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "web-customer",
+        "unit": "resolved_primary_testcase"
+      },
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "web-admin",
+        "unit": "resolved_primary_testcase"
+      },
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "web-cross",
+        "unit": "resolved_primary_testcase"
+      },
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "vitest",
+        "unit": "test"
+      },
+      {
+        "closure": {
+          "cleanup_closed": true,
+          "population_complete": true,
+          "results_observable": true,
+          "source_current": true
+        },
+        "complete": true,
+        "counts": {
+          "PASS": 174
+        },
+        "source_id": "native-host-vitest-targeted",
+        "unit": "test"
+      },
+      {
+        "closure": {
+          "cleanup_closed": true,
+          "population_complete": true,
+          "results_observable": true,
+          "source_current": true
+        },
+        "complete": true,
+        "counts": {
+          "PASS": 88
+        },
+        "source_id": "admin-vitest-targeted",
+        "unit": "test"
+      },
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "android",
+        "unit": "flow"
+      },
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "android-build",
+        "unit": "build"
+      },
+      {
+        "closure": {
+          "cleanup_closed": false,
+          "population_complete": false,
+          "results_observable": false,
+          "source_current": false
+        },
+        "complete": false,
+        "counts": {},
+        "source_id": "ios-build",
+        "unit": "build"
+      }
+    ]
+  },
+  "unverified_scopes": [
+    {
+      "execution_range": null,
+      "reason": "completion_not_met",
+      "skill": "test-architecture-design",
+      "target": "artifact:arch-scenario-shop-full-feature"
+    },
+    {
+      "execution_range": null,
+      "reason": "approval_not_satisfied",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-web"
+    },
+    {
+      "execution_range": null,
+      "reason": "approval_not_satisfied",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-integration"
+    },
+    {
+      "execution_range": null,
+      "reason": "approval_not_satisfied",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-android"
+    },
+    {
+      "execution_range": null,
+      "reason": "approval_not_satisfied",
+      "skill": "test-management",
+      "target": "tm-plan:scenario-shop-full-feature-ios-build"
+    },
+    {
+      "execution_range": null,
+      "reason": "selection_not_ready",
+      "skill": "e2e-test-selection",
+      "target": "E2ESEL-002"
+    },
+    {
+      "execution_range": null,
+      "reason": "owner_verification_missing",
+      "skill": "test-reporting",
+      "target": "RPT-c636082f1a2c476717e34b0e9b187e1bac129760"
+    }
+  ],
+  "verified_scopes": [
+    {
+      "execution_range": null,
+      "skill": "test-requirements-analysis",
+      "target": "artifact:qra-scenario-shop-full-feature",
+      "verified_artifact": {
+        "approval_authenticity": "not_established_by_this_validator",
+        "artifact_ref": "artifact:qra-scenario-shop-full-feature",
+        "artifact_revision": 2,
+        "content_hash": "290e08d91dfcdb8ff3c104ee07a36590fae8dccaa42d1249fe524904ae34c409"
+      }
+    }
+  ],
+  "verifier_issues": [],
+  "workflow_input_compact_bytes": 6656824,
+  "workflow_ref": "9e955834-661f-42fc-9bae-78bee5b1454c",
+  "workflow_status": "ok",
+  "workflow_verifier_input_compact_bytes": 15977114,
+  "workflow_verifier_valid": true
+}
