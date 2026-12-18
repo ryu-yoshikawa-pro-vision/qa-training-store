@@ -1,0 +1,3025 @@
+{
+  "notes": [
+    "OS and browser failures do not count as product FAIL.",
+    "Source and environment groups separate; no across-layer pass rate.",
+    "Raw JSON, screenshots, traces and videos are private. Hashes retained for exact custody."
+  ],
+  "runs": [
+    {
+      "layer": "unit",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "4b6a97aa6467d0fe8c7ab40e5897294518a5bb7b960da1e8256f41058abf9504",
+      "raw_report_digest": "efd3892be25bbe552ffc75b67a374170b4e5927800f7f8bed4d9aeef1ef0d090",
+      "raw_ref": "customer-unit.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-UT-D7D3D8444A1F",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "normalization > uses the shared NFKC, case, and whitespace rules",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-D1978B3D44B6",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "normalization > projects active and inactive option scope keys deterministically",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-F6D9ABA3B440",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "cart and catalog policies > rejects updates above the minimum of stock, purchase, and global limits",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-3F583C8692F9",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "cart and catalog policies > merges a guest cart up to the permitted maximum and reports overflow",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-4C3748C212A3",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "cart and catalog policies > uses active SKU total stock and facet OR-within/AND-between semantics",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-A9933DF06A31",
+          "file": "tests/unit/customer-review-state.test.ts",
+          "title": "deriveCustomerReviewState > maps delivered and undefined to NOT_POSTED",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-B4C72E2F666C",
+          "file": "tests/unit/customer-review-state.test.ts",
+          "title": "deriveCustomerReviewState > maps delivered and null to NOT_POSTED",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-DC9A5A8E096C",
+          "file": "tests/unit/customer-review-state.test.ts",
+          "title": "deriveCustomerReviewState > maps paid and undefined to NOT_ELIGIBLE",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-1FD4EEAB1E50",
+          "file": "tests/unit/customer-review-state.test.ts",
+          "title": "deriveCustomerReviewState > maps delivered and { status: 'published' } to PUBLISHED",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-8A5823D98E58",
+          "file": "tests/unit/customer-review-state.test.ts",
+          "title": "deriveCustomerReviewState > maps delivered and { status: 'hidden' } to HIDDEN",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-01DE71CC0AE2",
+          "file": "tests/unit/customer-review-state.test.ts",
+          "title": "deriveCustomerReviewState > maps delivered and { status: 'deleted' } to DELETED",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-D566EAF0B246",
+          "file": "tests/unit/reviews.test.ts",
+          "title": "review summary > stores an unrounded average and rounds only for display",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-UT-E6E5468D4473",
+          "file": "tests/unit/reviews.test.ts",
+          "title": "review summary > applies rating replacement as a single summary delta",
+          "raw_status": "passed",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 13
+      }
+    },
+    {
+      "layer": "integration",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "34d98370c86730d226da36b5c14fdabd34bb583acd78bc536ed96316d4fe84bd",
+      "raw_report_digest": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+      "raw_ref": "customer-integration.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-IT-E9FC9D1E89BE",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > creates, updates, and deletes one delivered owned review with aggregate changes",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-694E2AC57B1E",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > enforces canonical review title and body limits",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-5186CA6767E7",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > rejects a review for an undelivered order and a deleted review repost",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-6282500ADF83",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > keeps the reviews-empty scenario free of reviewable order items",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-217B4BFFE86B",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > searches reviews and changes visibility with history and summary atomically",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-E32A23519589",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > limits review bulk operations to the current page maximum of 50",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-E7357B3E6E75",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > changes customer rank, abandons checkout, and keeps the cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-1F42B60B91BB",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > invalidates all sessions when role or status changes",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-87CCD2B8AD7D",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > protects self-change, the last admin, withdrawn users, and customer role",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-802192B8E063",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > rejects rank changes if the acting admin is revoked before the write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-59DF24B2E1C6",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > rejects role changes if the acting admin is revoked before the write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-62183FF1C2F2",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > rejects suspension changes if the acting admin is revoked before the write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-261FF2D275BE",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > rejects a role change when the actor is demoted without removing its Session",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-D80F1EAF509E",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > blocks review visibility updates after staff access is revoked",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-85C7871003A6",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not create a review after customer session deletion immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C94ACBD44C9C",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not update a review after customer session deletion immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-70FE4BD04AAA",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not delete a review after customer session deletion immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-4FCA8C56EE8B",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not create a review after customer suspension immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-691FD8B1D466",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not update a review after customer suspension immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-0F9685DAF925",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not delete a review after customer suspension immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-263089347CBA",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not create a review after customer role change immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-A453745D6158",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not update a review after customer role change immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-D0E409CE3700",
+          "file": "tests/integration/review-user-use-cases.test.ts",
+          "title": "review and user administration integration > does not delete a review after customer role change immediately before its write transaction",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-12E1A9F56D5D",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > logs in active [合成メール] as customer with the correct role branch",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-E52FC0990C79",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > logs in active [合成メール] as operator with the correct role branch",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-093F40FEFFCF",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > logs in active [合成メール] as admin with the correct role branch",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-3E13AB414499",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > rejects [合成メール] before creating a session",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-E09ED8C40DA9",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > rejects [合成メール] before creating a session",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-9A795BCD18B2",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > rejects overlong login credentials at the Application boundary",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-F167895AEC32",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > merges a customer guest cart with caps and abandons only the guest cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-B761B0EFB5B5",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > rolls back a completed cart merge when session creation fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C0CD9A5715AA",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > does not begin database changes when the session pointer cannot be set",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-87B61DE9CF9A",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > registers a normalized regular customer and logs out",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-581EB60B82EB",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > enforces shared input limits at Registration and Profile application boundaries",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-BA9DC970CFB4",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > checks the customer role before suggesting an address from a postal code",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-A26AB47967C8",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > keeps exactly one default address and deterministically reassigns it",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-F3D4145DA770",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > sets a different default address atomically and rejects stale edits",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-CCBA4B9DB27B",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > enforces the shared address label limit at the Application boundary",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-F27FE734F23C",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > rejects malformed address characters on create and update without changing stored values",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-D1ED9D8DA7F8",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > enforces shared address field limits at the Application boundary",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C90EEC5765BA",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > keeps management roles out of customer profile operations",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-6292AE049088",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > creates the first guest cart without requiring a parent version",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-5CDA3633EE07",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > uses a new generated ID when an existing user cart is no longer active",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C61557F863B0",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > uses a new generated ID when an existing guest cart is abandoned",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-5DB88F7E6E19",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-4DACA523284A",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > rejects stock or purchase-limit overflow without changing versions",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-91A50DE4C776",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > blocks a stored cart line after its purchase limit is reduced without altering versions",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-6330BF354596",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > accepts a price change using every item version and touches the parent once",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-F4649BD484C5",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > rejects price acceptance when the current quantity exceeds stock without changing versions",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-F953C66910E5",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-80A99BA04577",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > forbids management roles from cart access",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-47CA535ACF5A",
+          "file": "tests/integration/pr219-checkout-boundaries.test.ts",
+          "title": "PR #219: Checkout Session isolation and 24-hour expiry > resumes the same Checkout across two authenticated Sessions of its owner",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-312363656E1F",
+          "file": "tests/integration/pr219-checkout-boundaries.test.ts",
+          "title": "PR #219: Checkout Session isolation and 24-hour expiry > rejects another customer's access to a Checkout without changing stored state",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-851C31CE4067",
+          "file": "tests/integration/pr219-checkout-boundaries.test.ts",
+          "title": "PR #219: Checkout Session isolation and 24-hour expiry > rejects a stale Checkout version with no address, payment or order mutations",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-12981F0DA110",
+          "file": "tests/integration/pr219-checkout-boundaries.test.ts",
+          "title": "PR #219: Checkout Session isolation and 24-hour expiry > refuses confirm-ready Checkout after Cart version changes, preserving DB tables",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-B70F62E8AFA8",
+          "file": "tests/integration/pr219-checkout-boundaries.test.ts",
+          "title": "PR #219: Checkout Session isolation and 24-hour expiry > expires exactly at 24 hours without producing Order, Payment or Inventory changes",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-FCB094847D80",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > stock 0: quantity 0/1/5/6 preserves cart and checkout on rejection",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-10BC7BF1025A",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > stock 1: quantity 0/1/5/6 preserves cart and checkout on rejection",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C96F6AEC2FFC",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > stock 5: quantity 0/1/5/6 preserves cart and checkout on rejection",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-8E15BA3EB7D0",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > stock 6: quantity 0/1/5/6 preserves cart and checkout on rejection",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-0AA1833A323C",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > rejects quantity after stock and purchase limit shrink without mutating Cart or Checkout",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C0484E121DF0",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > preserves an active customer Checkout on a rejected Cart quantity mutation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-5329A8E2C56A",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > rejects stale cart and item versions without changing DB",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-6A9874755117",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > keeps Cart and Checkout unchanged when guest cannot buy a rank-limited product",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-11D988A32B2B",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > revalidates expired Sale price and accepts the new price with version CAS",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-3C3A0B07599A",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > permits eligible gold customer to add a discounted item during its sale window",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-79CC516F3974",
+          "file": "tests/integration/pr219-order-review-boundaries.test.ts",
+          "title": "PR #219: Order, Shipment and Review snapshot acceptance > preserves OrderItem, Address, Rank and Payment snapshots across shipment transitions",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-78BB0B33B360",
+          "file": "tests/integration/pr219-order-review-boundaries.test.ts",
+          "title": "PR #219: Order, Shipment and Review snapshot acceptance > rolls back Shipment and Order when history persistence fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-F68634DA225D",
+          "file": "tests/integration/pr219-order-review-boundaries.test.ts",
+          "title": "PR #219: Order, Shipment and Review snapshot acceptance > rejects another customer and stale version Review updates without changing DB",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-7E9B5F711412",
+          "file": "tests/integration/pr219-order-review-boundaries.test.ts",
+          "title": "PR #219: Order, Shipment and Review snapshot acceptance > rolls back Review, history and summary when the summary update fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-8630A26F464D",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects unsupported payment methods without advancing the checkout session",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-E10F93722652",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > starts, resumes, replaces, and rejects a cart version changed after start",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-0C16DF3EBEC6",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > refuses the payment step until a shipping address is saved",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-5EFE2C2D3744",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > refuses a stale Cart on the payment step without changing the chosen method",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-1B4DB4166218",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > revalidates checkout address text limits at the Application boundary",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-14D66B7C615B",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects incomplete checkout addresses and preserves the session",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-232E7C26FA90",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects invalid checkout postal and phone characters without changing a saved snapshot",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-2BB51C58D573",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects a Cart version change immediately before the address repository save",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-A08E994C9BB6",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects a Cart version change immediately before the payment repository save",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-FEBF49C21C3F",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > normalizes checkout address input before persisting the snapshot",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C4D962F22B8F",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-88426F98852C",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > handles TEST-DECLINED deterministically without decrementing inventory",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-7F17908130AB",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > handles TEST-INSUFFICIENT deterministically without decrementing inventory",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-E331F1CF3D73",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > handles TEST-AUTH-FAILED deterministically without decrementing inventory",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-BB4EE7B973ED",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > turns a post-submit stock change into the fourth explicit failure",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-131FA91367E0",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-1D278DAC9DCB",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > finalizes one payment and one stock deduction for overlapping resume calls",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-2DCAAF3FE207",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > creates a fresh attempt on retry and stores one result-clock value everywhere",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-9160C6A820C2",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects an unsupported runtime retry method without changing order or payment state",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-D3D09017A8CF",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects a stale cart version on confirmation and order creation without mutation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-3CD02BD3C01F",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects a stale product price on confirmation and order creation without mutation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-C49216CF58EB",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects checkout and order creation after a purchase-limit reduction without state changes",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-IT-39B25C6923D0",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > does not create an order when price or rank revalidation fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 93
+      }
+    },
+    {
+      "layer": "repository",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "f4c0e662dbf1b8716646405d98bbb9e1e43da3f5c1aa174978e040172cc4b02f",
+      "raw_report_digest": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+      "raw_ref": "customer-repository.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-RP-49681AD850C1",
+          "file": "tests/repository-contract/cart-mutations.test.ts",
+          "title": "cart mutation repository contract > atomically creates the first cart/item and increments the parent once",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-553CC7A8ED47",
+          "file": "tests/repository-contract/cart-mutations.test.ts",
+          "title": "cart mutation repository contract > keeps item and parent unchanged when optimistic versions conflict",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-D314C6EF59C6",
+          "file": "tests/repository-contract/cart-mutations.test.ts",
+          "title": "cart mutation repository contract > rejects quantity updates for an item owned by another cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-F0FD123C1C40",
+          "file": "tests/repository-contract/cart-mutations.test.ts",
+          "title": "cart mutation repository contract > rejects deletion for an item owned by another cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-A064CB40F594",
+          "file": "tests/repository-contract/cart-mutations.test.ts",
+          "title": "cart mutation repository contract > counts adjusted and fully excluded merge items without overlap",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-8447D0AB97DC",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > returns the fixed 8 newest products for a platinum viewer and preserves out of stock",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-B46DF624F5AE",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > applies viewer rank and active sale windows to Home and Search",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-BC537137A9D0",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > uses all active SKU prices for range filters and the minimum for sorting",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-D4578039A882",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > calculates each facet with its own selected facet excluded",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-7F72AE0C6E76",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > filters and sorts by unrounded review average with deterministic ties",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-RP-FE1B2A7A23E5",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > returns at most 8 grouped suggestions with fixed destinations supplied by type",
+          "raw_status": "passed",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 11
+      }
+    },
+    {
+      "layer": "component",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "28a2b1b0db2a69b4303678d8d35ad5ad6d37c5c7a02e6626c42ec16e0cbcdcbb",
+      "raw_report_digest": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+      "raw_ref": "customer-component.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-CP-CA44AB15B685",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > selects a registered address and advances with a snapshot",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-A13C72C94335",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > restores the previously selected non-default shipping address on resume",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-6F305189C70D",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > requires a new address selection if the saved snapshot no longer matches",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-8952154668CA",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > does not advance to payment when saving a delivery address fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-BC96285F17FB",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders snapshot totals and prevents a second confirmation click",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-EFE0DA3FDB97",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows quantity, subtotal, discount, shipping and total from the confirmation DTO",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-E5465897C15B",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > routes a CART_VERSION_CHANGED confirmation load failure to the cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-A0CF920AFA01",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > routes a PRICE_CHANGED confirmation load failure to the cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-480F59F891E3",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > routes a QUANTITY_LIMIT_EXCEEDED confirmation load failure to the cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-4EDF7628B796",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > blocks confirmation submission on PRICE_CHANGED and links to the cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-46E5AB5AF212",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > blocks confirmation submission on QUANTITY_LIMIT_EXCEEDED and links to the cart",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-428BA87B12D1",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows the full saved shipping address on confirmation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-49E02E23191C",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > restores the previously saved payment method when returning from confirmation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-BB7A77B4024E",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > does not offer payment confirmation for an incomplete checkout",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-35D0C0BBF773",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > keeps payment open and displays an error when saving the method fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-82AEBD798B0E",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > explains each deterministic payment outcome before selection",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-3EA95432694E",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > uses the persisted paid state even when the failed route is requested",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-B27C68E12A6A",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows the customer-facing order number and links to the owned order detail",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-B3167A161335",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > uses the persisted failed state even when the complete route is requested",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-4A73B8AC0FE1",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > uses the existing not-found boundary when orderId is missing",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-B61331F101E7",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > uses the existing not-found boundary for an unauthorized order",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-348E033D7533",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > resumes processing and routes from the deterministic result",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-53F984B843AE",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows immutable order, payment, shipment, and timeline snapshots",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-8B2E94A13C12",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders the NOT_POSTED review state from the customer order service",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-86322A3AD143",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders the PUBLISHED review state from the customer order service",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-194159EAA204",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders the HIDDEN review state from the customer order service",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-575BB4C41CFD",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders the DELETED review state from the customer order service",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-80F2E8B058A2",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders the NOT_ELIGIBLE review state from the customer order service",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-5869BB2CC9FD",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > submits Login and links fixed fixture account guidance to Guide",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-E64150614CCC",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > focuses Login errors again on the same single-error invalid submit",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-5B641F7F4F17",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > keeps the edited Login field focused when revalidation removes one error",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-ED6DCF0D0BCB",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > does not hide a checkout storage error as an address fallback",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-330301C1EA9B",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > falls back to the address step for the expected checkout state error: CHECKOUT_STEP_INCOMPLETE",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-0FDABB0099A3",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > falls back to the address step for the expected checkout state error: CHECKOUT_EXPIRED",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-6CE21E56B533",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > falls back to the address step for the expected checkout state error: CART_VERSION_CHANGED",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-3E296706EE04",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > keeps Signup submission blocked until the notice is accepted",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-BDD71180D4E9",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > uses shared Signup limits for controls and rejects an over-limit display name",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-4C848B31D31B",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > renders the regular member's benefits without exposing user ID",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-24C01AF192D4",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > renders the gold member's benefits without exposing user ID",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-4F9DE7DD27DD",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > renders the platinum member's benefits without exposing user ID",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-0D5821188D00",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > updates Profile with the hidden actionVersion",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-FD8CD1CE251E",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > shows a registration form for an empty address list without checkout selection",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-AE6C33EA1B5B",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > shows address count, create form, and deterministic default action",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-142D79A07DAB",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > 'uses the normal deletion message for …'",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-16C28E6CAE54",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > 'explains the default reassignment whe…'",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-8FAD35692714",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > 'describes an empty address list when …'",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-570D39F50349",
+          "file": "tests/component/cart-page.test.tsx",
+          "title": "cart page > shows all DTO prices, issues, totals, and a disabled recovery CTA",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-CAAC94328393",
+          "file": "tests/component/cart-page.test.tsx",
+          "title": "cart page > shows the original over-limit quantity and a recovery choice",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-04D3F17F5F5B",
+          "file": "tests/component/cart-page.test.tsx",
+          "title": "cart page > renders the empty recovery route when no lines exist",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-0F3F0F0B8FBB",
+          "file": "tests/component/cart-page.test.tsx",
+          "title": "cart page > keeps the cart visible while surfacing a mutation failure",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-1DB5A7377283",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > offers a keyboard-native rating radio group and creates a review",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-025832587EA3",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > shows order context on the undelivered Review URL",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-CC40B2CA0BC9",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > keeps a single main landmark when Customer Review is rendered in StorefrontShell",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-F37C6DFFBE0E",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > requires confirmation before deleting an existing customer review",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-E5AC78AF9B6A",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > filters and hides an admin review, and exposes its history",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-02CC8499753D",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > combines membership Rank, role and status filters and resets pagination",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-8C711A4F4CEB",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > links the user list to detail and changes a customer rank with Version",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-026F081A4CA7",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > initializes an admin role without enabling an unchanged mutation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-B03A9CF95BBC",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > initializes a gold customer rank without enabling an unchanged mutation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-85900C7FCE70",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > reinitializes the form when the viewed user changes",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-9CE98F794D19",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > confirms a user suspension before invalidating sessions",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-0F19EAF1EFFB",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > shows the specific Last Active Admin error without a generic-only message",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-EC1BCCD1CFBB",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > shows build metadata and applies the Test API payment-delay constraint",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-86AAE87E1306",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > reloads the web page after a successful test-control reset",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-122104C64044",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > does not run Scenario Reset twice during a repeated Confirm operation",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-3C00A1CE0BA3",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > stays on the page when Scenario Reset fails",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-7BF01BD89DFC",
+          "file": "tests/component/review-user-pages.test.tsx",
+          "title": "review, user, and test-control pages > hard-navigates after a successful reset even if the notice cannot be saved",
+          "raw_status": "passed",
+          "status": "PASS"
+        },
+        {
+          "tc_id": "QA-CUST-CP-C110CD7AFCE4",
+          "file": "tests/component/pr219-storefront-states.test.tsx",
+          "title": "PR #219: storefront loading/error/empty state boundary > shows an error without leaking the exception and retries to unfiltered empty",
+          "raw_status": "passed",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 68
+      }
+    },
+    {
+      "layer": "cart99",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "ae872c57439e2611b8772356b5a96ff69a5d83fabb07e1725c71c43a766724b0",
+      "raw_report_digest": "ad14a7f8333a5e53e65bd1bafa512cac407c787f33b4fcc382d084d9c560ad9a",
+      "raw_ref": "customer-cart99.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-BVA-2C093013702D",
+          "file": "output/customer-add/cart-99.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > TC-WEB-CART-99-DATA: absolute cap limits stock 103 and SKU limit 102",
+          "raw_status": "passed",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 1
+      }
+    },
+    {
+      "layer": "desktop",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 1,
+      "expected_digest": "42638d5dd1f90f2cd0a7de94a61c985536a14d2d65b847f64c6f7b63505ed4d9",
+      "raw_report_digest": "f9c66048c318b107bebef174a514a642cc4c089f54a854aab0166abc6193aeb5",
+      "raw_ref": "customer-desktop.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-BW-348EA62910A2",
+          "project": "chromium",
+          "file": "accessibility.spec.ts",
+          "title": "Accessibility smoke > Public／Guest代表画面",
+          "line": 63,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 7032,
+              "evidence_types": [
+                "axe--",
+                "scenario-metadata-console",
+                "video",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-18487D76535E",
+          "project": "chromium",
+          "file": "accessibility.spec.ts",
+          "title": "Accessibility smoke > customer代表画面",
+          "line": 119,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 1550,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-97811E7D6EB0",
+          "project": "chromium",
+          "file": "accessibility.spec.ts",
+          "title": "Accessibility smoke > Breadcrumbのlabel・link・current・focus表示をdesktopとcompactで維持する",
+          "line": 196,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 4233,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-D307CFE3A9D5",
+          "project": "chromium",
+          "file": "accessibility.spec.ts",
+          "title": "Accessibility smoke > Keyboardで本文へ移動し、Dialogを閉じるとFocusが戻る",
+          "line": 230,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 6058,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "line": 37,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 5428,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-FE3FE4F858AD",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Mouse操作でReviewへ移動する",
+          "line": 77,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2998,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Keyboard操作でReviewへ移動する",
+          "line": 93,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4067,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-0A1641A50C46",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のReview Anchorは直接#reviewsでも初期表示される",
+          "line": 113,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3045,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "line": 122,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4887,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-C0149B34F872",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+          "line": 138,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 3034,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+          "line": 149,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 3846,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-D72089E42E56",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+          "line": 166,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 1086,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-A218977F99F9",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+          "line": 181,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 6252,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-16AF7F6EA97E",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+          "line": 202,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 3861,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-A468A04C84E1",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 08 delivered商品のReview投稿・編集",
+          "line": 215,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 3166,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-B2AE1EC62136",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 13 customer Logout後はSessionが消え保護Routeへ入れない",
+          "line": 400,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 4012,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-17C742B75E45",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 15 未知URLから安全なホームへ戻り、Guest/Session pointerを維持する",
+          "line": 431,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 1190,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-71DA29457BC3",
+          "project": "chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 16 未検出の深いURLをアプリ境界で表示し、既知の拒否画面と区別する",
+          "line": 465,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 715,
+              "evidence_types": [
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-F6310CE94B79",
+          "project": "chromium",
+          "file": "reset-boundary.spec.ts",
+          "title": "Scenario reset browser boundary > resets one Browser Context while preserving the primary Page",
+          "line": 4,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 2872,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-D4BEE699EB01",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow A: Guestから購入完了までの導線と見出しFocus",
+          "line": 83,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 3713,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-0C690E0C73D4",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow B: Cart統合調整のSummaryとPath消費",
+          "line": 123,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 1353,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-339864AFE043",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow C: Checkout再開・置換Noticeの一度限り表示",
+          "line": 144,
+          "raw_outcome": "unexpected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration_ms": 2209,
+              "evidence_types": [
+                "scenario-metadata-console",
+                "video",
+                "error-context",
+                "trace"
+              ]
+            }
+          ],
+          "status": "BLOCKED",
+          "classification": "renderer_or_process"
+        },
+        {
+          "tc_id": "QA-CUST-BW-97A0948465B4",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow D: Customer Account、住所候補、Review Snapshot",
+          "line": 160,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 7592,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-F2B20F5876E2",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow E: Role別Home CTA、Guide、Empty Catalog",
+          "line": 194,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 12805,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-8B9C0021C419",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow H: Scenario Resetの確認、安全Path、Reset Notice",
+          "line": 340,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 9469,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-9372105BAA87",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow I-1: 既存支払い処理中Orderの状態確認",
+          "line": 372,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 6082,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-2F5679DFE374",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow I-2: 通常CheckoutからProcessingへ進み見出しFocusを確認",
+          "line": 386,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 9781,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-E4E1A45735A9",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow J: Cross-role inventory、Review、Shipmentの反映",
+          "line": 413,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 5110,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-5A1D80DFE26F",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Issue #91: 長いGuide／Search表示がViewport内で折り返される",
+          "line": 436,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4618,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-BW-1969BE1D1134",
+          "project": "chromium",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Issue #91: 最大長付近の住所Cardと削除Dialogが操作可能",
+          "line": 494,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4734,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        }
+      ],
+      "runner_aggregate": {
+        "startTime": "2026-12-18T07:22:03.300Z",
+        "duration": 165995.31300000002,
+        "expected": 13,
+        "skipped": 0,
+        "unexpected": 17,
+        "flaky": 0
+      },
+      "counts": {
+        "BLOCKED": 17,
+        "PASS": 13
+      }
+    },
+    {
+      "layer": "mobile",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "9d54ddb16d294a9c117e88a6fd3afc0ce2014d8b23b677b75cceba722709c955",
+      "raw_report_digest": "bfc3aefedd90e08e56804c59a26cd95712e7ba8f500c62f05969025e049de544",
+      "raw_ref": "customer-mobile.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-MW-1BAD6453FB10",
+          "project": "mobile-chromium",
+          "file": "mobile-boundary.spec.ts",
+          "title": "Mobile staff Logout boundary > operatorのStorefront Mobile Logout後は管理Routeへ入れない",
+          "line": 21,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 5041,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-ADF3C00D391A",
+          "project": "mobile-chromium",
+          "file": "mobile-boundary.spec.ts",
+          "title": "Mobile staff Logout boundary > adminのViewport Warning Logout後は管理Routeへ入れない",
+          "line": 37,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4513,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-4A41218969F1",
+          "project": "mobile-chromium",
+          "file": "mobile-boundary.spec.ts",
+          "title": "Catalog filter responsive boundary > keeps filter state synchronized when crossing the 900px breakpoint",
+          "line": 58,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2907,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-3ED597EFF989",
+          "project": "mobile-chromium",
+          "file": "mobile-boundary.spec.ts",
+          "title": "Catalog filter responsive boundary > 320px幅で主要な購入FlowとPage Endを隠さない",
+          "line": 89,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 5726,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "line": 37,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4126,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-655FFB6B495E",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Mouse操作でReviewへ移動する",
+          "line": 77,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2739,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-B5B5B03B41E7",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Keyboard操作でReviewへ移動する",
+          "line": 93,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3356,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-765313F6F49A",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のReview Anchorは直接#reviewsでも初期表示される",
+          "line": 113,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3518,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-5F5440009E1D",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "line": 122,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3441,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-38CCA2795C6F",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+          "line": 138,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4612,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-7DF863D41435",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+          "line": 149,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 5851,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-41777188C565",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+          "line": 166,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 6217,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-910BB0595E43",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+          "line": 181,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 5891,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-238AB425D862",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+          "line": 202,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4083,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-E2A4BF48C487",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 08 delivered商品のReview投稿・編集",
+          "line": 215,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4372,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-75790A6D2489",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 13 customer Logout後はSessionが消え保護Routeへ入れない",
+          "line": 400,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3747,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-641EB50EFD29",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 15 未知URLから安全なホームへ戻り、Guest/Session pointerを維持する",
+          "line": 431,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3439,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-MW-A5ACB8E6F135",
+          "project": "mobile-chromium",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 16 未検出の深いURLをアプリ境界で表示し、既知の拒否画面と区別する",
+          "line": 465,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2065,
+              "evidence_types": []
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        }
+      ],
+      "runner_aggregate": {
+        "startTime": "2026-12-18T07:24:49.847Z",
+        "duration": 76672.303,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "counts": {
+        "PASS": 18
+      }
+    },
+    {
+      "layer": "role",
+      "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observed_exit": 0,
+      "expected_digest": "18b18f90063aee2dfd3aa37c6aad94037fa301777d534a2b925929e18710e4d2",
+      "raw_report_digest": "c5385d0ea5d6f1fba6195437311b417729762419270402ff1701e2375dc2738d",
+      "raw_ref": "customer-role.json",
+      "cases": [
+        {
+          "tc_id": "QA-CUST-CR-6834E5461C1B",
+          "project": "cross-role-chromium",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > 在庫変更をGuest商品詳細へ正確に反映する",
+          "line": 4,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4685,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-4E6605440311",
+          "project": "cross-role-chromium",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > Review投稿後のAdmin非公開をCustomer注文詳細へ反映する",
+          "line": 28,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 7039,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-05B66BFA38C7",
+          "project": "cross-role-chromium",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > Admin発送準備をCustomer注文詳細へ反映する",
+          "line": 56,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4825,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-28A961A11D71",
+          "project": "cross-role-chromium",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > admin登録・customer購入・admin配送・customer Review",
+          "line": 68,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 15158,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-CCCA10BF4869",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: guest direct routes do not expose protected UI",
+          "line": 167,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3195,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-97D76A97D1DE",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI",
+          "line": 181,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2857,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-FB7FEF9E106E",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes",
+          "line": 197,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4044,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-80D2067F41F1",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout",
+          "line": 215,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3699,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-2B80839922CA",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > BR-AUTH-001: suspended-user cannot access customer checkout via direct URL",
+          "line": 230,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2162,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-7C26C88C913F",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > BR-AUTH-001: withdrawn-user cannot access customer checkout via direct URL",
+          "line": 230,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2144,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-95F841CE0EE5",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-AUTH-LOGIN-A02-01 suspended",
+          "line": 245,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2029,
+              "evidence_types": [
+                "pr219-suspended-login-denial-db-digests",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-E3EA10C4CCCD",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-AUTH-LOGIN-A02-01 withdrawn",
+          "line": 245,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2361,
+              "evidence_types": [
+                "pr219-withdrawn-login-denial-db-digests",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-1BB4884CA268",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > BR-AUTH-002: a different customer cannot see another user's order",
+          "line": 284,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 3154,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-0D769FB43721",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty result boundaries > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: unfiltered empty breadcrumb",
+          "line": 412,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 1858,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-187C02403F40",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty result boundaries > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: filtered zero has a reset action",
+          "line": 434,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 2006,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-0B5950AE38D7",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout confirm-ready stale Cart boundary > SCREEN-CHECKOUT-CONFIRM-S-stale-cart: recovery returns to Cart",
+          "line": 519,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4306,
+              "evidence_types": [
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-A13D49374BC7",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout confirm-ready stale Cart boundary > SCREEN-CHECKOUT-CONFIRM-S-stale-cart: rejected confirmation preserves DB transaction tables",
+          "line": 528,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4006,
+              "evidence_types": [
+                "pr219-stale-confirm-rejected-db-digests",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-90D8918B5CD8",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout confirm-ready stale Cart boundary > SCREEN-CHECKOUT-CONFIRM-S-stale-cart: conflict widths, axe and keyboard recovery",
+          "line": 567,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 6855,
+              "evidence_types": [
+                "pr219-checkout-stale-conflict-320",
+                "pr219-checkout-stale-conflict-axe-320",
+                "pr219-checkout-stale-conflict-390",
+                "pr219-checkout-stale-conflict-767",
+                "pr219-checkout-stale-conflict-768",
+                "pr219-checkout-stale-conflict-1023",
+                "pr219-checkout-stale-conflict-1024",
+                "pr219-checkout-stale-conflict-axe-1024",
+                "pr219-checkout-stale-conflict-1440",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-F05BF31FF76F",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty responsive and accessibility evidence > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: browser Loading stays accessible while an IndexedDB read is blocked",
+          "line": 697,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 9848,
+              "evidence_types": [
+                "pr219-catalog-loading-320",
+                "pr219-catalog-loading-390",
+                "pr219-catalog-loading-767",
+                "pr219-catalog-loading-768",
+                "pr219-catalog-loading-1023",
+                "pr219-catalog-loading-1024",
+                "pr219-catalog-loading-1440",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-1180E6BC741E",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty responsive and accessibility evidence > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: browser IndexedDB failure shows Error and Retry at responsive widths",
+          "line": 791,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 7490,
+              "evidence_types": [
+                "pr219-catalog-error-320",
+                "pr219-catalog-error-390",
+                "pr219-catalog-error-767",
+                "pr219-catalog-error-768",
+                "pr219-catalog-error-1023",
+                "pr219-catalog-error-1024",
+                "pr219-catalog-error-1440",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-63C840EB3778",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty responsive and accessibility evidence > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: empty-catalog at responsive widths",
+          "line": 881,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 8139,
+              "evidence_types": [
+                "pr219-empty-320",
+                "pr219-empty-axe-320",
+                "pr219-empty-390",
+                "pr219-empty-767",
+                "pr219-empty-768",
+                "pr219-empty-1023",
+                "pr219-empty-1024",
+                "pr219-empty-axe-1024",
+                "pr219-empty-1440",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-9297CF2AAC4D",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty responsive and accessibility evidence > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: zero-filter reset at responsive widths",
+          "line": 933,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 6286,
+              "evidence_types": [
+                "pr219-filter-empty-320",
+                "pr219-filter-empty-390",
+                "pr219-filter-empty-767",
+                "pr219-filter-empty-768",
+                "pr219-filter-empty-1023",
+                "pr219-filter-empty-1024",
+                "pr219-filter-empty-1440",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        },
+        {
+          "tc_id": "QA-CUST-CR-56D6EC54BD99",
+          "project": "cross-role-chromium",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout resume after authentication Session replacement > SCREEN-CHECKOUT-ADDRESS-S-resume-notice: new login retains the one-time notice boundary",
+          "line": 965,
+          "raw_outcome": "expected",
+          "raw_expected": "passed",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration_ms": 4219,
+              "evidence_types": [
+                "pr219-checkout-resume-new-auth-session",
+                "scenario-metadata-console"
+              ]
+            }
+          ],
+          "status": "PASS",
+          "classification": null
+        }
+      ],
+      "runner_aggregate": {
+        "startTime": "2026-12-18T07:26:07.081Z",
+        "duration": 113928.318,
+        "expected": 23,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "counts": {
+        "PASS": 23
+      }
+    }
+  ]
+}
