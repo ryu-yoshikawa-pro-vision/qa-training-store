@@ -1,0 +1,45 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skill_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "resolved_pool": 2,
+  "raw_pool": 2,
+  "identity_exact": true,
+  "exit_code": 0,
+  "cleanup": true,
+  "raw_sha256": "fb55d53151158c61b42b86faa0c80f60905a1f585fd72d622b7ef854f378bef8",
+  "expected_sha256": "210d98da228247d780284ae33275f087523957c553da33b870a18ef87c1165f2",
+  "testware_sha256": "2cc706b7423c44d275a660b7c23f8d829df13d2fcdf10561defe45ec8bdd1fa4",
+  "stats": {
+    "PASS": 2
+  },
+  "cases": [
+    {
+      "file": "e2e/web/admin-draft-cycle-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 合成draft補助仕様確認",
+        "ADM-TC-013 新規の未参照draftだけを確認後に削除し商品・SKUが消える"
+      ],
+      "case_id": "a5a7438d0b0018e59a87-b08cbb7cc68cd2e90394",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "e2e/web/admin-draft-cycle-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Scenario Shop 管理Web 合成draft補助仕様確認",
+        "ADM-TC-014 新規の合成draftを未保存の複製フォームへ展開し元商品は不変"
+      ],
+      "case_id": "a5a7438d0b0018e59a87-d56d4244bf7174420b27",
+      "runner_outcome": "expected",
+      "raw_attempt_status": [
+        "passed"
+      ],
+      "status": "PASS"
+    }
+  ]
+}
