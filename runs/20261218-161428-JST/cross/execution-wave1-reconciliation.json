@@ -1,0 +1,555 @@
+{
+  "first-existing-cross-browser": {
+    "expected_count": 10,
+    "result_count": 10,
+    "counts": {
+      "PASS": 8,
+      "FAIL_DOCS_TEST": 2
+    },
+    "plan_sha256": "b03413e46793f1f8b8be8ccb86ec8e62174f14bacd9ad545fd795d84187259df",
+    "raw_json_sha256": "5bbb37cd82983b431c125f9eea99257b4aade0042b3d0099e39dbf9fccab7ad6",
+    "rows": [
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "public storefront smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published docs smoke",
+        "status": "FAIL_DOCS_TEST",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published specification mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published curriculum mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published AI-assisted QA modules, quizzes, and curriculum review links smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "public storefront smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published docs smoke",
+        "status": "FAIL_DOCS_TEST",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published specification mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published curriculum mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published AI-assisted QA modules, quizzes, and curriculum review links smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      }
+    ]
+  },
+  "first-existing-chromium": {
+    "expected_count": 9,
+    "result_count": 9,
+    "counts": {
+      "BLOCKED_ENV": 9
+    },
+    "plan_sha256": "b03413e46793f1f8b8be8ccb86ec8e62174f14bacd9ad545fd795d84187259df",
+    "raw_json_sha256": "71c4d9959381a5c6672f8f5d287b132aaa0b7781907775d200dc9e35b90e8323",
+    "rows": [
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "Public／Guest代表画面",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "customer代表画面",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "admin代表画面",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "Breadcrumbのlabel・link・current・focus表示をdesktopとcompactで維持する",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "Keyboardで本文へ移動し、Dialogを閉じるとFocusが戻る",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "operatorのStorefront Mobile Logout後は管理Routeへ入れない",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "adminのViewport Warning Logout後は管理Routeへ入れない",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "keeps filter state synchronized when crossing the 900px breakpoint",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "320px幅で主要な購入FlowとPage Endを隠さない",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      }
+    ]
+  },
+  "first-extra-cross-browser": {
+    "expected_count": 8,
+    "result_count": 8,
+    "counts": {
+      "BLOCKED_ENV": 3,
+      "PASS": 4,
+      "FAIL_PRODUCT_CANDIDATE": 1
+    },
+    "plan_sha256": "7dbb7b36901490288a653c5ca0bddeaa9ef80323358a7bb4f033a1f05e286875",
+    "raw_json_sha256": "1169bce892b426232eafc2a47a7ed8f2a384325f182828baae2436546cf7f5e3",
+    "rows": [
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-admin: 管理の1023/1024境界と安全に戻る導線",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-operator: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-002: 顧客Webの767/768境界で商品一覧が操作できる",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-A11Y-001: キーボードで商品候補を選び、遷移後に主要見出しへ移動",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-admin: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-operator: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-002: 顧客Webの767/768境界で商品一覧が操作できる",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-A11Y-001: キーボードで商品候補を選び、遷移後に主要見出しへ移動",
+        "status": "FAIL_PRODUCT_CANDIDATE",
+        "raw_runner_status": "failed"
+      }
+    ]
+  },
+  "first-extra-chromium": {
+    "expected_count": 4,
+    "result_count": 4,
+    "counts": {
+      "BLOCKED_ENV": 4
+    },
+    "plan_sha256": "7dbb7b36901490288a653c5ca0bddeaa9ef80323358a7bb4f033a1f05e286875",
+    "raw_json_sha256": "97f9491eddd27132bfd8da46e002d42662df825899504c0e44643d2f6a9634c7",
+    "rows": [
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-admin: 管理の1023/1024境界と安全に戻る導線",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-operator: 管理の1023/1024境界と安全に戻る導線",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-002: 顧客Webの767/768境界で商品一覧が操作できる",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-A11Y-001: キーボードで商品候補を選び、遷移後に主要見出しへ移動",
+        "status": "BLOCKED_ENV",
+        "raw_runner_status": "failed"
+      }
+    ]
+  },
+  "retry-existing-cross-browser": {
+    "expected_count": 10,
+    "result_count": 10,
+    "counts": {
+      "PASS": 8,
+      "FAIL_DOCS_TEST": 2
+    },
+    "plan_sha256": "b03413e46793f1f8b8be8ccb86ec8e62174f14bacd9ad545fd795d84187259df",
+    "raw_json_sha256": "242dad80a2201dd93e210f4e78dcf4e56c3167541c5a694d6e1ae9754c1937d3",
+    "rows": [
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "public storefront smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published docs smoke",
+        "status": "FAIL_DOCS_TEST",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published specification mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published curriculum mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "firefox-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published AI-assisted QA modules, quizzes, and curriculum review links smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "public storefront smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published docs smoke",
+        "status": "FAIL_DOCS_TEST",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published specification mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published curriculum mobile navigation smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "webkit-smoke",
+        "file": "smoke.spec.ts",
+        "test_title": "published AI-assisted QA modules, quizzes, and curriculum review links smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      }
+    ]
+  },
+  "retry-existing-chromium": {
+    "expected_count": 9,
+    "result_count": 9,
+    "counts": {
+      "PASS": 9
+    },
+    "plan_sha256": "b03413e46793f1f8b8be8ccb86ec8e62174f14bacd9ad545fd795d84187259df",
+    "raw_json_sha256": "34cfb531256084f1214f953220039f896410cded12b012a2f736efe2216784cb",
+    "rows": [
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "Public／Guest代表画面",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "customer代表画面",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "admin代表画面",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "Breadcrumbのlabel・link・current・focus表示をdesktopとcompactで維持する",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "chromium",
+        "file": "accessibility.spec.ts",
+        "test_title": "Keyboardで本文へ移動し、Dialogを閉じるとFocusが戻る",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "operatorのStorefront Mobile Logout後は管理Routeへ入れない",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "adminのViewport Warning Logout後は管理Routeへ入れない",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "keeps filter state synchronized when crossing the 900px breakpoint",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "mobile-chromium",
+        "file": "mobile-boundary.spec.ts",
+        "test_title": "320px幅で主要な購入FlowとPage Endを隠さない",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      }
+    ]
+  },
+  "retry-extra-chromium": {
+    "expected_count": 4,
+    "result_count": 4,
+    "counts": {
+      "PASS": 3,
+      "FAIL_PRODUCT_CANDIDATE": 1
+    },
+    "plan_sha256": "7dbb7b36901490288a653c5ca0bddeaa9ef80323358a7bb4f033a1f05e286875",
+    "raw_json_sha256": "db8575743556cf43918517321c2247b9ebb1e9687ad0781e2da4b2b930535c5a",
+    "rows": [
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-admin: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-operator: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-002: 顧客Webの767/768境界で商品一覧が操作できる",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-chromium",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-A11Y-001: キーボードで商品候補を選び、遷移後に主要見出しへ移動",
+        "status": "FAIL_PRODUCT_CANDIDATE",
+        "raw_runner_status": "failed"
+      }
+    ]
+  },
+  "retry-extra-cross-browser": {
+    "expected_count": 8,
+    "result_count": 8,
+    "counts": {
+      "PASS": 6,
+      "FAIL_PRODUCT_CANDIDATE": 2
+    },
+    "plan_sha256": "7dbb7b36901490288a653c5ca0bddeaa9ef80323358a7bb4f033a1f05e286875",
+    "raw_json_sha256": "d6b14179dc3365e0e92b1adb04c0015d5f36d547b728cd6ef8c710d9cfe251fc",
+    "rows": [
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-admin: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-operator: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-002: 顧客Webの767/768境界で商品一覧が操作できる",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-firefox",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-A11Y-001: キーボードで商品候補を選び、遷移後に主要見出しへ移動",
+        "status": "FAIL_PRODUCT_CANDIDATE",
+        "raw_runner_status": "failed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-admin: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-001-operator: 管理の1023/1024境界と安全に戻る導線",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-BVA-002: 顧客Webの767/768境界で商品一覧が操作できる",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "audit-webkit",
+        "file": "boundary.spec.ts",
+        "test_title": "XF-A11Y-001: キーボードで商品候補を選び、遷移後に主要見出しへ移動",
+        "status": "FAIL_PRODUCT_CANDIDATE",
+        "raw_runner_status": "failed"
+      }
+    ]
+  },
+  "separate-docs-test-candidate": {
+    "expected_count": 2,
+    "result_count": 2,
+    "counts": {
+      "PASS": 2
+    },
+    "plan_sha256": "dd8969e408b7d23e40d67c8b6f6e86f2ab2d962a93ac7f398c98cc5e7a9792aa",
+    "raw_json_sha256": "b5e3f34a956865b94a309bae58a21713bfa668488ab00ca5b5083102e646e4e9",
+    "rows": [
+      {
+        "project": "candidate-firefox",
+        "file": "local-docs-smoke.spec.ts",
+        "test_title": "published docs smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      },
+      {
+        "project": "candidate-webkit",
+        "file": "local-docs-smoke.spec.ts",
+        "test_title": "published docs smoke",
+        "status": "PASS",
+        "raw_runner_status": "passed"
+      }
+    ]
+  }
+}
