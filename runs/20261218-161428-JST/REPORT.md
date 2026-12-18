@@ -37,3 +37,10 @@
 - 仕様／教材サイトでは遅延画像の初期可視性アサーションがFirefox/WebKitで各1件不合格。明示スクロールを足した試験候補は両方成功。製品障害や製品修正としては扱わない。
 - 測定確認した製品仕様差は、顧客の決済失敗理由、管理の注文状態、横断のフォーカス。[正式スキルの欠陥候補照合](artifacts/workflow/cross-defect-final-receipt.json)を保存し、製品本体は読み取り専用のため修正していない。
 - 顧客・管理の現行独立動作を再分類し、未検証と部分検証を対象に次波へ。視覚基準の新規撮影・比較およびモバイル正式実行、環境別管理計画の正式承認は未完了。
+
+## 2026-12-18 16:59 JST: 追加機能を実行し、Web視覚の残りへ
+
+- [顧客Web第3波](customer/customer-wave3-execution-results.json)は13件中12合格・1不合格。正式仕様は注文一覧にも履歴を表示するとしているが、同じ注文の詳細に2履歴が出ても一覧には現在の状態のみ。前提不成立の初回を除外し、[独立に照合](artifacts/workflow/customer-wave3-defect-report-receipt.json)。
+- [顧客Web第4波](customer/customer-wave4-execution-results.json)は未実行だった4件を正式ビルドで再試験し、4件とも最終合格。[独立動作110行](customer/customer-wave4-crosswalk-reviewed.json)は代表Web合格73、仕様差2、部分24、下位層の証拠のみ11、証拠なし0。条件単位の未確認は残る。
+- [管理の次波](admin/next-wave-result.json)5件は合格。製品Web母集団42は通常合格40、正式仕様差1、補助仕様・判断待ち1。[補助の合成draft試験2件](admin/supplemental-draft-result.json)は別集計で合格。[現行分類66行](admin/behavior-disposition-current.json)には残る条件を保持。
+- [Web視覚の優先10組](cross/visual-web-priority.md)を撮影・比較。既存参照画像も一部の正式仕様差を内包するため、画像の一致を動作合格にしない。残59組は事前固定し、現在実行中。Android実操作・iOS正式ビルドは未起動、正式管理承認も未取得。
