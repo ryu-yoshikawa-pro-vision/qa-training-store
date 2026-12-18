@@ -1,0 +1,275 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "eventual_case_scope": "supplemental desktop Chrome; not overall product acceptance",
+  "counts": {
+    "PASS": 20,
+    "FAIL": 2
+  },
+  "cases": [
+    {
+      "tc_id": "TC-WEB-ADDRESS-DELETE",
+      "first": {
+        "record_id": "QA-CUST-AX-7DD172707D4E",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-ADDRESS-EDIT",
+      "first": {
+        "record_id": "QA-CUST-AX-A5DB9F07AB55",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-ADDRESS-RESUME",
+      "first": {
+        "record_id": "QA-CUST-AX-4CC35658E624",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-CART-99-UI",
+      "first": {
+        "record_id": "QA-CUST-AX-3D67194F930D",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-37C082437172",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-CHECKOUT-24H",
+      "first": {
+        "record_id": "QA-CUST-AX-FE59D73A329C",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-CHECKOUT-BEGIN-CONFLICT",
+      "first": {
+        "record_id": "QA-CUST-AX-9A250736581D",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-14BACB4FABA0",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-INFO-commerce",
+      "first": {
+        "record_id": "QA-CUST-AX-5A1B5E687465",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-INFO-privacy",
+      "first": {
+        "record_id": "QA-CUST-AX-93BD9909353D",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-INFO-terms",
+      "first": {
+        "record_id": "QA-CUST-AX-2A12CC7A1E71",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-ORDER-STATES",
+      "first": {
+        "record_id": "QA-CUST-AX-843C2B4D8EE7",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-ORDERS-EMPTY",
+      "first": {
+        "record_id": "QA-CUST-AX-BC133BBE9C51",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-852A5A5DB9A2",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-AUTH-FAILED",
+      "first": {
+        "record_id": "QA-CUST-AX-34EA155A1CC1",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-34EA155A1CC1",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-DECLINED",
+      "first": {
+        "record_id": "QA-CUST-AX-6F08478830AB",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-6F08478830AB",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-FAIL-AUTH-FAILED",
+      "first": {
+        "record_id": "QA-CUST-AX-099F1C356C90",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-FAIL-DECLINED",
+      "first": {
+        "record_id": "QA-CUST-AX-A449ECB25ECC",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-FAIL-INSUFFICIENT",
+      "first": {
+        "record_id": "QA-CUST-AX-A986192288CC",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-INSUFFICIENT",
+      "first": {
+        "record_id": "QA-CUST-AX-DEA3BB3455F0",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-DEA3BB3455F0",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-REASON",
+      "first": {
+        "record_id": "QA-CUST-AX-94E51EF1D0FD",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-2CA893C20E8B",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "latest_conditional_scope_result": "FAIL",
+      "classification": "formal text vs displayed reason; reference image also lacks case-specific reason"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-REASON-BASELINE",
+      "retest": {
+        "record_id": "QA-CUST-AR-0256F7BD2A87",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "latest_conditional_scope_result": "FAIL",
+      "classification": "formal text vs displayed reason; reference image also lacks case-specific reason"
+    },
+    {
+      "tc_id": "TC-WEB-PAY-SUCCESS",
+      "first": {
+        "record_id": "QA-CUST-AX-868752892841",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-868752892841",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-SIGNUP-N",
+      "first": {
+        "record_id": "QA-CUST-AX-E666A208198E",
+        "observed_runner_status": "unexpected",
+        "disposition": "FAIL"
+      },
+      "retest": {
+        "record_id": "QA-CUST-AR-1F2A25F0D3C7",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "testware compared after correcting initial DOM selector or fixture precondition"
+    },
+    {
+      "tc_id": "TC-WEB-SIGNUP-V",
+      "first": {
+        "record_id": "QA-CUST-AX-07771BFE82E0",
+        "observed_runner_status": "expected",
+        "disposition": "PASS"
+      },
+      "latest_conditional_scope_result": "PASS",
+      "classification": "first run retained"
+    }
+  ]
+}
