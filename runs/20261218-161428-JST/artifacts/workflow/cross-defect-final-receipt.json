@@ -1,0 +1,171 @@
+{
+  "authoritative_owner_report_sha256": "ecac9617851f3887ded07dedc3eddb5d64a28f870fd57b483136cc519864b07c",
+  "cleanup_receipt_sha256": "fd5f97cd7cbddfc866af30f77e53645792f897f2580bff8ad092f083b9fc188a",
+  "closed_isolated_listener": {
+    "ipv4_and_ipv6_checked": true,
+    "loopback_test_server_shutdown_rechecked": true,
+    "other_processes_in_scope": false
+  },
+  "counts": {
+    "chromium_existing": {
+      "PASS": 9
+    },
+    "docs_test_failures_are_product_defects": false,
+    "firefox_docs_and_training": {
+      "FAIL": 1,
+      "PASS": 3
+    },
+    "firefox_product": {
+      "PASS": 1
+    },
+    "local_test_fix_trial": {
+      "PASS": 2,
+      "is_existing_product_run": false
+    },
+    "product_defects_from_three_a11y_assertions": 1,
+    "supplemental": {
+      "FAIL": 3,
+      "PASS": 9
+    },
+    "unchanged_docs_failures_preserved": 2,
+    "webkit_docs_and_training": {
+      "FAIL": 1,
+      "PASS": 3
+    },
+    "webkit_product": {
+      "PASS": 1
+    }
+  },
+  "defect_management": {
+    "ADM_F01": {
+      "candidate_ref": "DEFC-12cc5208f47be1612550ce79dba7ba00e414ca72",
+      "formal_defect": false,
+      "input_sha256": "35a460f6781d0fceb49f7542fecee7e0089ec5bde5177895db2b8eacd1ca388f",
+      "owner_state": "ready_for_external_handoff",
+      "prior": "ready_for_external_handoff",
+      "result_sha256": "1ac12b139007096356e2e026a7a05201b5e3903c5765ae8884dd5c380d3af253"
+    },
+    "XF_A11Y_001": {
+      "candidate_ref": "DEFC-c1fea4947486effc6481de45f4e5354c562660ad",
+      "formal_defect": false,
+      "input_sha256": "d10bb60c29fa8a6f4bc0d91a2d86e37870fc1b0974043dff8a343a8e4346e82d",
+      "owner_state": "ready_for_external_handoff",
+      "prior": "needs_owner_analysis",
+      "result_sha256": "e8b6f5381db47a9e136ffb7554fd6e61cb1f6ebf539cffa031a4f54b7d1fcc5d"
+    }
+  },
+  "docs_lazy_test_observations": [
+    {
+      "case_id": "4219922fea2e2bd3c691-2cd3b9b80692843a65fc",
+      "classification": "same docs lazy-image mismatch",
+      "project": "firefox-smoke"
+    },
+    {
+      "case_id": "4219922fea2e2bd3c691-bd2ded2debfd91d0386b",
+      "classification": "same docs lazy-image mismatch",
+      "project": "webkit-smoke"
+    }
+  ],
+  "exact_coverage_by_group": {
+    "retry-existing-chromium": {
+      "counts": {
+        "PASS": 9
+      },
+      "exact_raw_sha256": "34cfb531256084f1214f953220039f896410cded12b012a2f736efe2216784cb",
+      "expected": 9,
+      "plan_sha256": "b03413e46793f1f8b8be8ccb86ec8e62174f14bacd9ad545fd795d84187259df"
+    },
+    "retry-existing-cross-browser": {
+      "counts": {
+        "FAIL_DOCS_TEST": 2,
+        "PASS": 8
+      },
+      "exact_raw_sha256": "242dad80a2201dd93e210f4e78dcf4e56c3167541c5a694d6e1ae9754c1937d3",
+      "expected": 10,
+      "plan_sha256": "b03413e46793f1f8b8be8ccb86ec8e62174f14bacd9ad545fd795d84187259df"
+    },
+    "retry-extra-chromium": {
+      "counts": {
+        "FAIL_PRODUCT_CANDIDATE": 1,
+        "PASS": 3
+      },
+      "exact_raw_sha256": "db8575743556cf43918517321c2247b9ebb1e9687ad0781e2da4b2b930535c5a",
+      "expected": 4,
+      "plan_sha256": "7dbb7b36901490288a653c5ca0bddeaa9ef80323358a7bb4f033a1f05e286875"
+    },
+    "retry-extra-cross-browser": {
+      "counts": {
+        "FAIL_PRODUCT_CANDIDATE": 2,
+        "PASS": 6
+      },
+      "exact_raw_sha256": "d6b14179dc3365e0e92b1adb04c0015d5f36d547b728cd6ef8c710d9cfe251fc",
+      "expected": 8,
+      "plan_sha256": "7dbb7b36901490288a653c5ca0bddeaa9ef80323358a7bb4f033a1f05e286875"
+    },
+    "separate-docs-test-candidate": {
+      "counts": {
+        "PASS": 2
+      },
+      "exact_raw_sha256": "b5e3f34a956865b94a309bae58a21713bfa668488ab00ca5b5083102e646e4e9",
+      "expected": 2,
+      "plan_sha256": "dd8969e408b7d23e40d67c8b6f6e86f2ab2d962a93ac7f398c98cc5e7a9792aa"
+    }
+  },
+  "external_issue_created": false,
+  "fixed_bundle_manifest_sha256": "3d6590008daa3cbcf9f7bffc340c107350aa87addf19dae05a5e9f276f40623f",
+  "formal_product_exit": "undetermined",
+  "full_feature_coverage": false,
+  "independent_raw_role_plan_sha256": "73c2c0a1667dd859adc8473da03fb75294da43fdbf008d28d956a00c72dcde54",
+  "observations": {
+    "a11y": {
+      "audit-chromium": {
+        "attempt": 1,
+        "browser_metadata_build": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "observation": "h1 toBeFocused after normal keyboard transition",
+        "raw_sha256": "db8575743556cf43918517321c2247b9ebb1e9687ad0781e2da4b2b930535c5a",
+        "result": "failed",
+        "runner": "unexpected",
+        "spec_id": "27c88724c5d7e5a2516e-73c14baa8e221a6624ac",
+        "started_utc": "2026-12-18T07:46:25.664Z"
+      },
+      "audit-firefox": {
+        "attempt": 1,
+        "browser_metadata_build": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "observation": "h1 toBeFocused after normal keyboard transition",
+        "raw_sha256": "d6b14179dc3365e0e92b1adb04c0015d5f36d547b728cd6ef8c710d9cfe251fc",
+        "result": "failed",
+        "runner": "unexpected",
+        "spec_id": "27c88724c5d7e5a2516e-32823d4c9212109a5663",
+        "started_utc": "2026-12-18T07:47:42.112Z"
+      },
+      "audit-webkit": {
+        "attempt": 1,
+        "browser_metadata_build": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "observation": "h1 toBeFocused after normal keyboard transition",
+        "raw_sha256": "d6b14179dc3365e0e92b1adb04c0015d5f36d547b728cd6ef8c710d9cfe251fc",
+        "result": "failed",
+        "runner": "unexpected",
+        "spec_id": "27c88724c5d7e5a2516e-95cac0405a455ffef000",
+        "started_utc": "2026-12-18T07:48:05.052Z"
+      }
+    },
+    "admin_independent": {
+      "attempt": 1,
+      "browser_metadata_build": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "observation": "independently distinguishing payment and shipment states in order list",
+      "raw_sha256": "8b9ae774ada545a8e485949e115f814fb82729ea4fec91f796357b833a692be0",
+      "result": "failed",
+      "runner": "unexpected",
+      "spec_id": "f6cd05cd61d9178e868b-dcc59630b2d44646ed04",
+      "started_utc": "2026-12-18T07:48:28.884Z"
+    }
+  },
+  "observed_runtime_identity_count": 22,
+  "product_fix_verified": false,
+  "product_revision": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "readback_time_utc": "2026-12-18T07:51:21.870336+00:00",
+  "reconciled_manifest_sha256": "56610eabc5d8ab0f8a7416e1166a932435d70ee903ede906cb61134b49071225",
+  "runtime_identity_receipt_sha256": "6d85166fe6694f9d2099bab2410d2d45585ee88d8a8ac7bf2a1ae466d86583a4",
+  "skills_revision": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "working_tree_unchanged": true
+}
