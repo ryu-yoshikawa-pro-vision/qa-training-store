@@ -1,0 +1,5272 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "notes": [
+    "Wave coverage by legacy action ID. Representative outcomes apply only to the cited observed condition. Existing adjacent cases are candidates, not acceptance. Full role/data/state/platform coverage requires separate adjudication; an omitted cell is never PASS."
+  ],
+  "summary": {
+    "action_count": 117,
+    "representative": {
+      "NOT RUN": 85,
+      "PASS": 31,
+      "FAIL": 1
+    },
+    "full_scope": {
+      "NOT RUN": 117
+    }
+  },
+  "rows": [
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-01",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "公開商品を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-02",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "主要カテゴリーを案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-03",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "新着商品を案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-04",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "セールを案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-05",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "会員ランク特典を案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A02-01",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "ゲスト用の導線を提供",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A02-02",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "顧客用の導線を提供",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "公開候補集合とランク、期限前後、およびロール別CTAを個別照合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "公開商品の一覧を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "条件AND・ソート・ページリセット・1/2/末尾を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "ページネーション",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "条件AND・ソート・ページリセット・1/2/末尾を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-03",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "ファセットによる絞り込み",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "条件AND・ソート・ページリセット・1/2/末尾を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-04",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "ソート",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "条件AND・ソート・ページリセット・1/2/末尾を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "商品詳細へ遷移",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "条件AND・ソート・ページリセット・1/2/末尾を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "購入導線を提示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "条件AND・ソート・ページリセット・1/2/末尾を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "画像を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "価格・セールを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-03",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "レビューサマリーを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-04",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "バリエーションを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-05",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "在庫・購入上限を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "有効なバリエーションを選択",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "カートに追加",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-03",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "選択不能・在庫切れの追加を拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "バリエーション選択・選択不能・ランク・在庫の分岐",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-6834E5461C1B",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-01",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "商品名・商品コードで検索",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "商品名/コード/候補/選択/該当なし・検索継続",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-02",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "検索サジェスト",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "商品名/コード/候補/選択/該当なし・検索継続",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-03",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "検索ファセット",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "商品名/コード/候補/選択/該当なし・検索継続",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A02-01",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "検索結果なしを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "商品名/コード/候補/選択/該当なし・検索継続",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A02-02",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "条件見直し導線",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "商品名/コード/候補/選択/該当なし・検索継続",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY-A01-01",
+      "screen": "SCREEN-STOREFRONT-CATEGORY",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "指定カテゴリーの公開商品一覧を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "指定カテゴリ内の全公開候補とランク除外",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY-A02-01",
+      "screen": "SCREEN-STOREFRONT-CATEGORY",
+      "current_authority": "docs/spec/features/storefront.md",
+      "description": "閲覧権限を満たさない商品を除外",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "指定カテゴリ内の全公開候補とランク除外",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-525DCFFBFB6D",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-0D3A4BF8EBF4",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A01-01",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "資格情報でログイン",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功・停止・退会・入力エラーと消費する内部遷移",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-C0149B34F872",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-38CCA2795C6F",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-2B80839922CA",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-7C26C88C913F",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-95F841CE0EE5",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-E3EA10C4CCCD",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A01-02",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "アカウント状態・ロールを確認",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功・停止・退会・入力エラーと消費する内部遷移",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-C0149B34F872",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-38CCA2795C6F",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-2B80839922CA",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-7C26C88C913F",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-95F841CE0EE5",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-E3EA10C4CCCD",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-01",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "ログイン拒否理由の表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功・停止・退会・入力エラーと消費する内部遷移",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-C0149B34F872",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-38CCA2795C6F",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-2B80839922CA",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-7C26C88C913F",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-95F841CE0EE5",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-E3EA10C4CCCD",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-02",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "安全な内部リダイレクト",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功・停止・退会・入力エラーと消費する内部遷移",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-C0149B34F872",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-38CCA2795C6F",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-2B80839922CA",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-7C26C88C913F",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-95F841CE0EE5",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-E3EA10C4CCCD",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A01-01",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "新規顧客登録",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "正常/未入力/重複/正規化・境界を分離",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-07771BFE82E0",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-01",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "入力バリデーション",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "正常/未入力/重複/正規化・境界を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-07771BFE82E0",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-02",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "重複アカウント拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "正常/未入力/重複/正規化・境界を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-07771BFE82E0",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-03",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "登録成功後の遷移",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "正常/未入力/重複/正規化・境界を分離",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-07771BFE82E0",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-01",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "本人プロフィールを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "プロフィールの本人情報・ランク3区分・状態・権限表示",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-02",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "会員ランクを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "プロフィールの本人情報・ランク3区分・状態・権限表示",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-03",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "アカウント状態を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "プロフィールの本人情報・ランク3区分・状態・権限表示",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A02-01",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "current_authority": "docs/spec/features/authentication.md",
+      "description": "他ロールの機能・内部IDを表示しない",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "プロフィールの本人情報・ランク3区分・状態・権限表示",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-1F2A25F0D3C7",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-01",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "current_authority": "docs/spec/features/cart.md",
+      "description": "ゲスト・顧客のカート明細",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "数量/価格/在庫/公開/ランクごとの明細状態と合計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BVA-2C093013702D",
+          "layer": "cart99",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-5F5440009E1D",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-02",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "current_authority": "docs/spec/features/cart.md",
+      "description": "数量と合計金額",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "数量/価格/在庫/公開/ランクごとの明細状態と合計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BVA-2C093013702D",
+          "layer": "cart99",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-5F5440009E1D",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-03",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "current_authority": "docs/spec/features/cart.md",
+      "description": "現在価格・問題の理由",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "数量/価格/在庫/公開/ランクごとの明細状態と合計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BVA-2C093013702D",
+          "layer": "cart99",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-5F5440009E1D",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-01",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "current_authority": "docs/spec/features/cart.md",
+      "description": "商品状態を再検証",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "数量/価格/在庫/公開/ランクごとの明細状態と合計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BVA-2C093013702D",
+          "layer": "cart99",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-5F5440009E1D",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-02",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "current_authority": "docs/spec/features/cart.md",
+      "description": "数量更新・不正明細修正",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "数量/価格/在庫/公開/ランクごとの明細状態と合計",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BVA-2C093013702D",
+          "layer": "cart99",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-5F5440009E1D",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-03",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "current_authority": "docs/spec/features/cart.md",
+      "description": "明細を削除",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "数量/価格/在庫/公開/ランクごとの明細状態と合計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BVA-2C093013702D",
+          "layer": "cart99",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-5F5440009E1D",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-37C082437172",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "本人配送先一覧",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "住所追加・一覧・編集・既定・0件・最大",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-1969BE1D1134",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-02",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "配送先を追加",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "住所追加・一覧・編集・既定・0件・最大",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-1969BE1D1134",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-03",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "配送先を編集",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "住所追加・一覧・編集・既定・0件・最大",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-1969BE1D1134",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-04",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "既定の配送先に設定する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "住所追加・一覧・編集・既定・0件・最大",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-1969BE1D1134",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A02-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "配送先未登録の案内・追加導線",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "住所追加・一覧・編集・既定・0件・最大",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-1969BE1D1134",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A01-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "注文配送先を選択",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "新規/再開/置換、再選択、権限、24h",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-339864AFE043",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-56D6EC54BD99",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A01-02",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "次の決済ステップに遷移",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "新規/再開/置換、再選択、権限、24h",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-339864AFE043",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-56D6EC54BD99",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "セッション再開を通知",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "新規/再開/置換、再選択、権限、24h",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-339864AFE043",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-56D6EC54BD99",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-02",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "古いセッションを通知",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "新規/再開/置換、再選択、権限、24h",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-339864AFE043",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-56D6EC54BD99",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-03",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "セッション置換を通知",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "新規/再開/置換、再選択、権限、24h",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-339864AFE043",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-56D6EC54BD99",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A01-01",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "決済方法を選択",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "4コード保存・戻って再選択/未完了/失効/競合",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A01-02",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "確認画面へ遷移",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "4コード保存・戻って再選択/未完了/失効/競合",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-01",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "不完全セッションを拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "4コード保存・戻って再選択/未完了/失効/競合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-02",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "古いカートバージョンを拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "4コード保存・戻って再選択/未完了/失効/競合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-01",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "最終注文内容を確認",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-02",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "配送先を確認",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-03",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "価格を確認",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-04",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "決済方法を確認",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-01",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "古いカートを拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-02",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "価格不一致を拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-03",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "修正導線を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "初回表示時/確定時の版と価格競合・DB不変",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-CR-0B5950AE38D7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-A13D49374BC7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-90D8918B5CD8",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-FE59D73A329C",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-868752892841",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-6F08478830AB",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-DEA3BB3455F0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-34EA155A1CC1",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-14BACB4FABA0",
+          "layer": "additional-retest",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A01-01",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "決済処理中を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "処理中の再読込・再開・再試行や二重確定のガード",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-2F5679DFE374",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-9372105BAA87",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-2F5679DFE374",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A01-02",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "再読み込み・再開の案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "処理中の再読込・再開・再試行や二重確定のガード",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-9372105BAA87",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-2F5679DFE374",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-01",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "二重確定を拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "処理中の再読込・再開・再試行や二重確定のガード",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-9372105BAA87",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-2F5679DFE374",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-02",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "処理中の再試行を拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "処理中の再読込・再開・再試行や二重確定のガード",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-9372105BAA87",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-2F5679DFE374",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-03",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "処理中キャンセルを拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "処理中の再読込・再開・再試行や二重確定のガード",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-9372105BAA87",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-2F5679DFE374",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-01",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "決済完了を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功結果・注文番号・履歴と在庫整合",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D4BEE699EB01",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-02",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "注文番号を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功結果・注文番号・履歴と在庫整合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D4BEE699EB01",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-03",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "注文履歴へ遷移",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "成功結果・注文番号・履歴と在庫整合",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-D4BEE699EB01",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-7DF863D41435",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-01",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "決済拒否を通知",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "FAIL",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "拒否3種・失敗理由・再試行・成功と在庫処理を分離",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-02",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "許可された再試行",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "拒否3種・失敗理由・再試行・成功と在庫処理を分離",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-03",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "カート・確認へ戻る",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "拒否3種・失敗理由・再試行・成功と在庫処理を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-01",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "決済失敗時の在庫維持",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "拒否3種・失敗理由・再試行・成功と在庫処理を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-02",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "description": "失敗注文を成功扱いしない",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "拒否3種・失敗理由・再試行・成功と在庫処理を分離",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-D72089E42E56",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-41777188C565",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A449ECB25ECC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A986192288CC",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-099F1C356C90",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-2CA893C20E8B",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        },
+        {
+          "id": "QA-CUST-AR-0256F7BD2A87",
+          "layer": "additional-retest",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A01-01",
+      "screen": "SCREEN-ORDERS-LIST",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "本人の注文一覧",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "空・失敗・処理中・配送状態とタイムライン",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-852A5A5DB9A2",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A01-02",
+      "screen": "SCREEN-ORDERS-LIST",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "支払・配送状況とタイムライン",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "空・失敗・処理中・配送状態とタイムライン",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-852A5A5DB9A2",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-01",
+      "screen": "SCREEN-ORDERS-LIST",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "空状態",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "空・失敗・処理中・配送状態とタイムライン",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AR-852A5A5DB9A2",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-852A5A5DB9A2",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-02",
+      "screen": "SCREEN-ORDERS-LIST",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "処理中",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "空・失敗・処理中・配送状態とタイムライン",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-852A5A5DB9A2",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-03",
+      "screen": "SCREEN-ORDERS-LIST",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "失敗状態",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "空・失敗・処理中・配送状態とタイムライン",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-843C2B4D8EE7",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AR-852A5A5DB9A2",
+          "layer": "additional-retest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-01",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "注文スナップショットを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人詳細・購入スナップショット・配送・レビューの資格",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-05B66BFA38C7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-02",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "支払い・配送・タイムラインを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人詳細・購入スナップショット・配送・レビューの資格",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-05B66BFA38C7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-03",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "レビュー投稿可否を示す",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人詳細・購入スナップショット・配送・レビューの資格",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-05B66BFA38C7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-01",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "他人の注文を拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人詳細・購入スナップショット・配送・レビューの資格",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-05B66BFA38C7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-02",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "current_authority": "docs/spec/features/orders.md",
+      "description": "過去注文スナップショットを維持",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人詳細・購入スナップショット・配送・レビューの資格",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-16AF7F6EA97E",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-238AB425D862",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-05B66BFA38C7",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-1BB4884CA268",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A01-01",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "current_authority": "docs/spec/features/reviews.md",
+      "description": "配達完了注文のレビューを作成",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人配達済・重複・編集/削除/非公開・公開集計",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A01-02",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "current_authority": "docs/spec/features/reviews.md",
+      "description": "本人レビューを編集",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人配達済・重複・編集/削除/非公開・公開集計",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A02-01",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "current_authority": "docs/spec/features/reviews.md",
+      "description": "レビュー状態を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人配達済・重複・編集/削除/非公開・公開集計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A02-02",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "current_authority": "docs/spec/features/reviews.md",
+      "description": "削除済レビューの再投稿を拒否",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人配達済・重複・編集/削除/非公開・公開集計",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-A468A04C84E1",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-E2A4BF48C487",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-4E6605440311",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A01-01",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "利用方法・固定アカウント情報",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "導線ごとにロール、仕様への入口、安全に戻すreset",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-8B9C0021C419",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A01-02",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "ロールとランク特典を案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "導線ごとにロール、仕様への入口、安全に戻すreset",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-8B9C0021C419",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-01",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "仕様の確認方法",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "導線ごとにロール、仕様への入口、安全に戻すreset",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-8B9C0021C419",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-02",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "リセットへの導線",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "導線ごとにロール、仕様への入口、安全に戻すreset",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-F2B20F5876E2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-8B9C0021C419",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-5A1D80DFE26F",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS-A01-01",
+      "screen": "SCREEN-SUPPORTING-TERMS",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "利用規約を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本文とストアフロントへの戻り",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-2A12CC7A1E71",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-2A12CC7A1E71",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS-A02-01",
+      "screen": "SCREEN-SUPPORTING-TERMS",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "ストアフロントに戻る",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本文とストアフロントへの戻り",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-2A12CC7A1E71",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-2A12CC7A1E71",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY-A01-01",
+      "screen": "SCREEN-SUPPORTING-PRIVACY",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "プライバシーポリシーを表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本文とストアフロントへの戻り",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-93BD9909353D",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-93BD9909353D",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY-A02-01",
+      "screen": "SCREEN-SUPPORTING-PRIVACY",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "ストアフロントに戻る",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本文とストアフロントへの戻り",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-93BD9909353D",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-93BD9909353D",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE-A01-01",
+      "screen": "SCREEN-SUPPORTING-COMMERCE",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "模擬取引・外部決済配送の対象外を案内",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "模擬取引・外部決済配送なし・戻り",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-5A1B5E687465",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-5A1B5E687465",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE-A02-01",
+      "screen": "SCREEN-SUPPORTING-COMMERCE",
+      "current_authority": "docs/spec/product-scope.md",
+      "description": "ストアフロントに戻る",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "模擬取引・外部決済配送なし・戻り",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-AX-5A1B5E687465",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-AX-5A1B5E687465",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN-A01-01",
+      "screen": "SCREEN-BOUNDARY-FORBIDDEN",
+      "current_authority": "docs/spec/roles-and-permissions.md",
+      "description": "アクセス権限不足を示す",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "通常の4ロール拒否、安全な戻り先、他状態と区別",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-71DA29457BC3",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-A5ACB8E6F135",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-CCCA10BF4869",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-97D76A97D1DE",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-FB7FEF9E106E",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-80D2067F41F1",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN-A02-01",
+      "screen": "SCREEN-BOUNDARY-FORBIDDEN",
+      "current_authority": "docs/spec/roles-and-permissions.md",
+      "description": "安全な画面へ戻る",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "通常の4ロール拒否、安全な戻り先、他状態と区別",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-71DA29457BC3",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-A5ACB8E6F135",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-CCCA10BF4869",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-97D76A97D1DE",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-FB7FEF9E106E",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-80D2067F41F1",
+          "layer": "role",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A01-01",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "description": "未検出画面を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "浅/深未知URL・戻り・本人セッションやゲスト状態の維持",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-17C742B75E45",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-641EB50EFD29",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-17C742B75E45",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-71DA29457BC3",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-641EB50EFD29",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-A5ACB8E6F135",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A01-02",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "description": "安全な画面に戻る",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "浅/深未知URL・戻り・本人セッションやゲスト状態の維持",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-17C742B75E45",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-641EB50EFD29",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-17C742B75E45",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-71DA29457BC3",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-641EB50EFD29",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-A5ACB8E6F135",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A02-01",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "description": "アプリ境界として未検出を表示",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "浅/深未知URL・戻り・本人セッションやゲスト状態の維持",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-71DA29457BC3",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-A5ACB8E6F135",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-17C742B75E45",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-71DA29457BC3",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-641EB50EFD29",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-A5ACB8E6F135",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-ACCOUNT-UPDATE-PROFILE",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "本人のプロフィールを更新する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "本人プロフィール更新・再読込、入力境界",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-IT-12E1A9F56D5D",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-E52FC0990C79",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-093F40FEFFCF",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-3E13AB414499",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-E09ED8C40DA9",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-9A795BCD18B2",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-F167895AEC32",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-B761B0EFB5B5",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-C0CD9A5715AA",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-87B61DE9CF9A",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-581EB60B82EB",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-BA9DC970CFB4",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-A26AB47967C8",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-F3D4145DA770",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-CCBA4B9DB27B",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-F27FE734F23C",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-D1ED9D8DA7F8",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-C90EEC5765BA",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-5869BB2CC9FD",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-E64150614CCC",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-5B641F7F4F17",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-ED6DCF0D0BCB",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-330301C1EA9B",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-0FDABB0099A3",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-6CE21E56B533",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-3E296706EE04",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-BDD71180D4E9",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-4C848B31D31B",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-24C01AF192D4",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-4F9DE7DD27DD",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-0D5821188D00",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-FD8CD1CE251E",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-AE6C33EA1B5B",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-142D79A07DAB",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-16C28E6CAE54",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-8FAD35692714",
+          "layer": "component",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-ACCOUNT-DELETE-ADDRESS",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "本人の配送先を削除する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "削除の実動作、既定・最後の切り分け",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-IT-BA9DC970CFB4",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-A26AB47967C8",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-F3D4145DA770",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-CCBA4B9DB27B",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-F27FE734F23C",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-D1ED9D8DA7F8",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-851C31CE4067",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-79CC516F3974",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-0C16DF3EBEC6",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-1B4DB4166218",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-14D66B7C615B",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-2BB51C58D573",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-FEBF49C21C3F",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-CA44AB15B685",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-A13C72C94335",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-6F305189C70D",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-8952154668CA",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-428BA87B12D1",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-ED6DCF0D0BCB",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-330301C1EA9B",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-0FDABB0099A3",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-6CE21E56B533",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-FD8CD1CE251E",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-AE6C33EA1B5B",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CP-8FAD35692714",
+          "layer": "component",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UG-34ECBD6245B0",
+          "layer": "unit-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-1969BE1D1134",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CR-56D6EC54BD99",
+          "layer": "role",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-4CC35658E624",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-A5DB9F07AB55",
+          "layer": "additional",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-AX-7DD172707D4E",
+          "layer": "additional",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-ACCOUNT-SUGGEST-ADDRESS",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "郵便番号から配送先候補を提示する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "郵便番号候補・手入力番地保持・該当なし",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-IT-BA9DC970CFB4",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-RP-FE1B2A7A23E5",
+          "layer": "repository",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UG-34ECBD6245B0",
+          "layer": "unit-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IG-CBEA443BA5A1",
+          "layer": "integration-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-CE200C0C25D4",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-6006DD704045",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-C6D55D22D4F4",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-E60411D54394",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-4F4B6A53172F",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-97FE131F22CB",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-CG-BF6CD6792D63",
+          "layer": "component-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-97A0948465B4",
+          "layer": "desktop",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-AUTH-LOGOUT",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "ログアウトしてセッションを破棄する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "PASS",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "明示ログアウトと保持/破棄状態",
+      "evidence_for_representative": [
+        {
+          "id": "QA-CUST-BW-B2AE1EC62136",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-75790A6D2489",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-B2AE1EC62136",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-75790A6D2489",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-CART-ACCEPT-PRICES",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "変更されたカート価格を確認・承諾する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "価格受諾と他blocking issueの残り",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-A218977F99F9",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-910BB0595E43",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-CATALOG-LIST-REVIEWS",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "商品の公開レビューを一覧表示する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "商品レビューのソート・ページ・公開状態",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-BW-FE3FE4F858AD",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-A0A0E8AA9BF2",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-655FFB6B495E",
+          "layer": "mobile",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-B5B5B03B41E7",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-REVIEW-DELETE",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "本人レビューを削除する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "削除・再投稿不可・公開集計の変化",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-UT-A9933DF06A31",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UT-B4C72E2F666C",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UT-DC9A5A8E096C",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UT-1FD4EEAB1E50",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UT-8A5823D98E58",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-UT-01DE71CC0AE2",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-E9FC9D1E89BE",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-6282500ADF83",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-217B4BFFE86B",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IG-8398DD0130D0",
+          "layer": "integration-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IG-870040B86C36",
+          "layer": "integration-gap",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0A1641A50C46",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-765313F6F49A",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "UC-CART-MERGE",
+      "screen": null,
+      "current_authority": "see independent_use_case_authorities",
+      "description": "ログイン時にゲストカートと会員カートを統合する",
+      "coverage": "PARTIAL",
+      "representative_acceptance": "NOT RUN",
+      "full_conditions_acceptance": "NOT RUN",
+      "unclosed_conditions": "合算・上限・不適格・旧カート廃棄",
+      "evidence_for_representative": [],
+      "related_cases_not_acceptance_proof": [
+        {
+          "id": "QA-CUST-UT-3F583C8692F9",
+          "layer": "unit",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-IT-F167895AEC32",
+          "layer": "integration",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-C0149B34F872",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-BW-0C690E0C73D4",
+          "layer": "desktop",
+          "status": "PASS"
+        },
+        {
+          "id": "QA-CUST-MW-38CCA2795C6F",
+          "layer": "mobile",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}
