@@ -1,0 +1,930 @@
+{
+  "frozen_utc": "2026-12-18T07:20:25.775320+00:00",
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skills_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "android_route_references": {
+    "SCREEN-STOREFRONT-HOME": "app/index.native.tsx",
+    "SCREEN-STOREFRONT-PRODUCT-LIST": "app/products/index.native.tsx",
+    "SCREEN-STOREFRONT-PRODUCT-DETAIL": "app/products/[productId].native.tsx",
+    "SCREEN-STOREFRONT-SEARCH": "app/search.native.tsx",
+    "SCREEN-STOREFRONT-CATEGORY": "app/categories/[categoryId].native.tsx",
+    "SCREEN-STOREFRONT-CART": "app/cart.native.tsx",
+    "SCREEN-AUTH-LOGIN": "app/login.native.tsx",
+    "SCREEN-AUTH-SIGNUP": "app/signup.native.tsx",
+    "SCREEN-AUTH-ACCOUNT-PROFILE": "app/account/profile.native.tsx",
+    "SCREEN-CHECKOUT-ADDRESSES": "app/account/addresses.native.tsx",
+    "SCREEN-CHECKOUT-ADDRESS": "app/checkout/address.native.tsx",
+    "SCREEN-CHECKOUT-PAYMENT": "app/checkout/payment.native.tsx",
+    "SCREEN-CHECKOUT-CONFIRM": "app/checkout/confirm.native.tsx",
+    "SCREEN-CHECKOUT-PROCESSING": "app/checkout/processing.native.tsx",
+    "SCREEN-CHECKOUT-COMPLETE": "app/checkout/complete.native.tsx",
+    "SCREEN-CHECKOUT-FAILED": "app/checkout/failed.native.tsx",
+    "SCREEN-ORDERS-LIST": "app/orders/index.native.tsx",
+    "SCREEN-ORDERS-DETAIL": "app/orders/[orderId].native.tsx",
+    "SCREEN-REVIEWS-EDITOR": "app/reviews/[orderItemId].native.tsx",
+    "SCREEN-SUPPORTING-GUIDE": "app/guide.native.tsx",
+    "SCREEN-SUPPORTING-TERMS": "app/legal/terms.native.tsx",
+    "SCREEN-SUPPORTING-PRIVACY": "app/legal/privacy.native.tsx",
+    "SCREEN-SUPPORTING-COMMERCE": "app/legal/commerce.native.tsx",
+    "SCREEN-BOUNDARY-FORBIDDEN": "app/forbidden.native.tsx",
+    "SCREEN-BOUNDARY-NOT-FOUND": "app/+not-found.native.tsx"
+  },
+  "current_screen_feature_authority_rows": [
+    {
+      "tc_id": "NAT-S-01-A01",
+      "screen_id": "SCREEN-STOREFRONT-HOME",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 31,
+      "requirement_source": "公開商品、主要カテゴリー、新着商品、セール、会員ランク案内への導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-01-A02",
+      "screen_id": "SCREEN-STOREFRONT-HOME",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 32,
+      "requirement_source": "既存のロール規約に従い、ゲストと顧客それぞれに利用可能な導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-02-A01",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 65,
+      "requirement_source": "公開条件を満たす商品を一覧表示し、ページネーション、フィルター、ソート機能によって探索できるようにする。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-02-A02",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 66,
+      "requirement_source": "各商品カードから商品詳細画面や購入への導線を提供する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-03-A01",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 106,
+      "requirement_source": "商品画像、価格、セール情報、レビューサマリー、バリエーション、在庫状況、購入上限数を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-03-A02",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 107,
+      "requirement_source": "選択可能なバリエーションのみ、カートへの追加操作を可能にする。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-04-A01",
+      "screen_id": "SCREEN-STOREFRONT-SEARCH",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 147,
+      "requirement_source": "商品名、商品コード、検索サジェスト、フィルターを用いて公開商品を検索する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-04-A02",
+      "screen_id": "SCREEN-STOREFRONT-SEARCH",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 148,
+      "requirement_source": "該当する検索結果がない場合、検索条件を見直すための導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-05-A01",
+      "screen_id": "SCREEN-STOREFRONT-CATEGORY",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 181,
+      "requirement_source": "指定したカテゴリーに属する公開商品を一覧表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-05-A02",
+      "screen_id": "SCREEN-STOREFRONT-CATEGORY",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 182,
+      "requirement_source": "閲覧者条件に合致しない商品を表示結果に含めない。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-06-A01",
+      "screen_id": "SCREEN-STOREFRONT-CART",
+      "authority": "docs/spec/features/cart.md",
+      "line": 31,
+      "requirement_source": "ゲストおよび会員カートの明細、数量、現在価格、問題が発生している理由、合計金額を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-06-A02",
+      "screen_id": "SCREEN-STOREFRONT-CART",
+      "authority": "docs/spec/features/cart.md",
+      "line": 32,
+      "requirement_source": "在庫数、購入上限数、公開状態、価格を再検証し、問題がある明細の修正や削除を行えるようにする。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-07-A01",
+      "screen_id": "SCREEN-AUTH-LOGIN",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 27,
+      "requirement_source": "メールアドレスとパスワードを受け取り、許可されたアカウント状態およびロールであることを検証する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-07-A02",
+      "screen_id": "SCREEN-AUTH-LOGIN",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 28,
+      "requirement_source": "ログインの拒否理由は利用者向け文言で表示し、安全な内部リダイレクト先のみを採用して遷移する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-08-A01",
+      "screen_id": "SCREEN-AUTH-SIGNUP",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 61,
+      "requirement_source": "新規顧客の表示名、メールアドレス、パスワードを受け付ける。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-08-A02",
+      "screen_id": "SCREEN-AUTH-SIGNUP",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 62,
+      "requirement_source": "入力バリデーション結果やアカウントの重複状況を明示し、登録成功時は安全な購入導線の入口へ遷移する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-09-A01",
+      "screen_id": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 91,
+      "requirement_source": "顧客本人のプロフィール、会員ランク、アカウント状態を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-09-A02",
+      "screen_id": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 92,
+      "requirement_source": "顧客権限以外の機能や内部IDは表示しない。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-10-A01",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESSES",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 31,
+      "requirement_source": "顧客自身の配送先を一覧表示し、追加・編集・既定の配送先設定を行う。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-10-A02",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESSES",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 32,
+      "requirement_source": "未登録時にチェックアウトへ進むための登録導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-11-A01",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESS",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 65,
+      "requirement_source": "チェックアウトセッションで使用する配送先を選択し、決済画面へ進める。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-11-A02",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESS",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 66,
+      "requirement_source": "再開、置換、古い状態に関する通知と、次に行うアクションを表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-12-A01",
+      "screen_id": "SCREEN-CHECKOUT-PAYMENT",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 99,
+      "requirement_source": "モック決済オプションを選択し、確認画面へ進める。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-12-A02",
+      "screen_id": "SCREEN-CHECKOUT-PAYMENT",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 100,
+      "requirement_source": "不完全なセッションやカートバージョンの不一致を安全に処理する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-13-A01",
+      "screen_id": "SCREEN-CHECKOUT-CONFIRM",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 126,
+      "requirement_source": "注文内容、配送先、価格、決済方法を最終確認する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-13-A02",
+      "screen_id": "SCREEN-CHECKOUT-CONFIRM",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 127,
+      "requirement_source": "カート情報が古い場合や価格の不一致が発生している場合は注文を確定せず、修正のための導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-14-A01",
+      "screen_id": "SCREEN-CHECKOUT-PROCESSING",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 160,
+      "requirement_source": "決済処理中の状態を表示し、再読み込みや再開の導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-14-A02",
+      "screen_id": "SCREEN-CHECKOUT-PROCESSING",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 161,
+      "requirement_source": "処理中の二重確定、再試行、キャンセルを禁止する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-15-A01",
+      "screen_id": "SCREEN-CHECKOUT-COMPLETE",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 187,
+      "requirement_source": "決済完了、注文番号、および注文履歴への導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-16-A01",
+      "screen_id": "SCREEN-CHECKOUT-FAILED",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 213,
+      "requirement_source": "決済拒否の通知、再試行、カート画面や注文内容確認への導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-16-A02",
+      "screen_id": "SCREEN-CHECKOUT-FAILED",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 214,
+      "requirement_source": "決済失敗時に、在庫や注文を完了・成功状態へ変更しない。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-17-A01",
+      "screen_id": "SCREEN-ORDERS-LIST",
+      "authority": "docs/spec/features/orders.md",
+      "line": 27,
+      "requirement_source": "カスタマー自身の注文番号、合計金額、支払い、配送、タイムラインを一覧表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-17-A02",
+      "screen_id": "SCREEN-ORDERS-LIST",
+      "authority": "docs/spec/features/orders.md",
+      "line": 28,
+      "requirement_source": "空状態、処理中、失敗をそれぞれ個別のステータス表示として扱う。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-18-A01",
+      "screen_id": "SCREEN-ORDERS-DETAIL",
+      "authority": "docs/spec/features/orders.md",
+      "line": 61,
+      "requirement_source": "注文スナップショット、支払い、配送、タイムライン、レビュー投稿可否を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-18-A02",
+      "screen_id": "SCREEN-ORDERS-DETAIL",
+      "authority": "docs/spec/features/orders.md",
+      "line": 62,
+      "requirement_source": "カスタマー本人の注文のみを表示し、その後に商品情報が変更されてもスナップショットの内容は変更しない。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-19-A01",
+      "screen_id": "SCREEN-REVIEWS-EDITOR",
+      "authority": "docs/spec/features/reviews.md",
+      "line": 27,
+      "requirement_source": "配達完了かつ本人の注文明細に対してレビューを作成・編集する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-19-A02",
+      "screen_id": "SCREEN-REVIEWS-EDITOR",
+      "authority": "docs/spec/features/reviews.md",
+      "line": 28,
+      "requirement_source": "published、hidden、deletedの状態を表示し、deletedのレビューを再投稿可能に見せない。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-20-A01",
+      "screen_id": "SCREEN-SUPPORTING-GUIDE",
+      "authority": "docs/spec/product-scope.md",
+      "line": 42,
+      "requirement_source": "ゲスト、カスタマー、オペレーター、管理者が、Scenario Shopの利用方法、固定アカウント、ロール、会員ランク特典を確認できる。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-20-A02",
+      "screen_id": "SCREEN-SUPPORTING-GUIDE",
+      "authority": "docs/spec/product-scope.md",
+      "line": 43,
+      "requirement_source": "仕様の読み方と、安全に初期状態へ戻すリセット機能への導線を表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-21-A01",
+      "screen_id": "SCREEN-SUPPORTING-TERMS",
+      "authority": "docs/spec/product-scope.md",
+      "line": 69,
+      "requirement_source": "利用規約を閲覧できる。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-21-A02",
+      "screen_id": "SCREEN-SUPPORTING-TERMS",
+      "authority": "docs/spec/product-scope.md",
+      "line": 70,
+      "requirement_source": "ストアフロントへ戻るナビゲーションを提供する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-22-A01",
+      "screen_id": "SCREEN-SUPPORTING-PRIVACY",
+      "authority": "docs/spec/product-scope.md",
+      "line": 96,
+      "requirement_source": "プライバシーポリシーを閲覧できる。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-22-A02",
+      "screen_id": "SCREEN-SUPPORTING-PRIVACY",
+      "authority": "docs/spec/product-scope.md",
+      "line": 97,
+      "requirement_source": "ストアフロントへ戻るナビゲーションを提供する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-23-A01",
+      "screen_id": "SCREEN-SUPPORTING-COMMERCE",
+      "authority": "docs/spec/product-scope.md",
+      "line": 123,
+      "requirement_source": "模擬取引の表示と、外部決済・配送を行わない対象範囲を閲覧できる。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-23-A02",
+      "screen_id": "SCREEN-SUPPORTING-COMMERCE",
+      "authority": "docs/spec/product-scope.md",
+      "line": 124,
+      "requirement_source": "ストアフロントへ戻るナビゲーションを提供する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-24-A01",
+      "screen_id": "SCREEN-BOUNDARY-FORBIDDEN",
+      "authority": "docs/spec/roles-and-permissions.md",
+      "line": 37,
+      "requirement_source": "ロールまたは権限の不足によりアクセスできないルートであることを説明する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-24-A02",
+      "screen_id": "SCREEN-BOUNDARY-FORBIDDEN",
+      "authority": "docs/spec/roles-and-permissions.md",
+      "line": 39,
+      "requirement_source": "利用者が安全にストアフロントやアクセス可能な導線へ戻れるアクションを表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-25-A01",
+      "screen_id": "SCREEN-BOUNDARY-NOT-FOUND",
+      "authority": "docs/spec/ui-ux-contract.md",
+      "line": 31,
+      "requirement_source": "存在しないルートであることを明示し、利用者がストアフロントへ戻るためのアクションを表示する。",
+      "android_result": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-25-A02",
+      "screen_id": "SCREEN-BOUNDARY-NOT-FOUND",
+      "authority": "docs/spec/ui-ux-contract.md",
+      "line": 32,
+      "requirement_source": "フレームワーク内部のエントリではなく、ユーザーが直接観測できる境界サーフェスとして扱う。",
+      "android_result": "BLOCKED"
+    }
+  ],
+  "current_screen_state_authority_rows": [
+    {
+      "tc_id": "NAT-S-01-S-default",
+      "screen_id": "SCREEN-STOREFRONT-HOME",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 38,
+      "state": "default",
+      "scenario": "default",
+      "expected": "公開商品と主要導線を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-01-S-empty-catalog",
+      "screen_id": "SCREEN-STOREFRONT-HOME",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 39,
+      "state": "empty-catalog",
+      "scenario": "empty-catalog",
+      "expected": "公開商品が存在しない旨を単一のエンプティ状態として表示・説明する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-02-S-default",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 72,
+      "state": "default",
+      "scenario": "default",
+      "expected": "商品一覧とファセット（絞り込み条件）を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-02-S-empty",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 73,
+      "state": "empty",
+      "scenario": "empty-catalog",
+      "expected": "表示可能な商品がない理由と元の画面に戻る導線を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-02-S-many-products",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 74,
+      "state": "many-products",
+      "scenario": "many-products",
+      "expected": "多数の商品が存在する場合に、ページネーションによって閲覧・移動できる。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-03-S-default",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 113,
+      "state": "default",
+      "scenario": "default",
+      "expected": "商品情報とバリエーション選択UIを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-03-S-out-of-stock",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 114,
+      "state": "out-of-stock",
+      "scenario": "out-of-stock",
+      "expected": "在庫切れである旨と、カートに追加できない理由を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-03-S-low-stock",
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 115,
+      "state": "low-stock",
+      "scenario": "low-stock",
+      "expected": "残り在庫数と購入上限数を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-04-S-default",
+      "screen_id": "SCREEN-STOREFRONT-SEARCH",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 154,
+      "state": "default",
+      "scenario": "default",
+      "expected": "検索入力フォームと検索結果を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-04-S-no-results",
+      "screen_id": "SCREEN-STOREFRONT-SEARCH",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 155,
+      "state": "no-results",
+      "scenario": "search-empty",
+      "expected": "条件に一致する商品がない旨を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-05-S-default",
+      "screen_id": "SCREEN-STOREFRONT-CATEGORY",
+      "authority": "docs/spec/features/storefront.md",
+      "line": 188,
+      "state": "default",
+      "scenario": "default",
+      "expected": "カテゴリー名と対象商品の一覧を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-06-S-default",
+      "screen_id": "SCREEN-STOREFRONT-CART",
+      "authority": "docs/spec/features/cart.md",
+      "line": 38,
+      "state": "default",
+      "scenario": "default",
+      "expected": "カート明細と数量の変更操作を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-06-S-empty",
+      "screen_id": "SCREEN-STOREFRONT-CART",
+      "authority": "docs/spec/features/cart.md",
+      "line": 39,
+      "state": "empty",
+      "scenario": "default",
+      "expected": "カートが空である旨と商品を探すための導線を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-06-S-invalid-items",
+      "screen_id": "SCREEN-STOREFRONT-CART",
+      "authority": "docs/spec/features/cart.md",
+      "line": 40,
+      "state": "invalid-items",
+      "scenario": "cart-with-invalid-items",
+      "expected": "購入できない理由と修正用のアクションを表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-07-S-default",
+      "screen_id": "SCREEN-AUTH-LOGIN",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 34,
+      "state": "default",
+      "scenario": "default",
+      "expected": "ログインフォームとサインアップへの導線を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-07-S-validation-error",
+      "screen_id": "SCREEN-AUTH-LOGIN",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 35,
+      "state": "validation-error",
+      "scenario": "default",
+      "expected": "必須入力項目の不足をサマリー表示で説明する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-08-S-default",
+      "screen_id": "SCREEN-AUTH-SIGNUP",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 68,
+      "state": "default",
+      "scenario": "default",
+      "expected": "サインアップフォームを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-08-S-validation-error",
+      "screen_id": "SCREEN-AUTH-SIGNUP",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 69,
+      "state": "validation-error",
+      "scenario": "default",
+      "expected": "入力エラーと修正方法を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-09-S-default",
+      "screen_id": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "authority": "docs/spec/features/authentication.md",
+      "line": 98,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "プロフィール情報と会員ランク特典を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-10-S-default",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESSES",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 38,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "配送先一覧と管理アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-10-S-empty",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESSES",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 39,
+      "state": "empty",
+      "scenario": "default",
+      "expected": "未登録状態の案内と追加フォームへの導線を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-11-S-default",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESS",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 72,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "配送先選択と次ステップへのアクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-11-S-resume-notice",
+      "screen_id": "SCREEN-CHECKOUT-ADDRESS",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 73,
+      "state": "resume-notice",
+      "scenario": "checkout-resume",
+      "expected": "再開されたチェックアウトセッションであることを一度だけ通知する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-12-S-default",
+      "screen_id": "SCREEN-CHECKOUT-PAYMENT",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 106,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "決済オプションと確認アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-13-S-default",
+      "screen_id": "SCREEN-CHECKOUT-CONFIRM",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 133,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "注文内容と確定アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-13-S-stale-cart",
+      "screen_id": "SCREEN-CHECKOUT-CONFIRM",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 134,
+      "state": "stale-cart",
+      "scenario": "cart-version-invalidates-checkout",
+      "expected": "不一致の内容を説明し、カートまたは該当するステップへ戻す。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-14-S-default",
+      "screen_id": "SCREEN-CHECKOUT-PROCESSING",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 167,
+      "state": "default",
+      "scenario": "payment-processing",
+      "expected": "決済処理中の状態と待機アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-15-S-default",
+      "screen_id": "SCREEN-CHECKOUT-COMPLETE",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 193,
+      "state": "default",
+      "scenario": "default",
+      "expected": "注文完了と注文確認アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-16-S-default",
+      "screen_id": "SCREEN-CHECKOUT-FAILED",
+      "authority": "docs/spec/features/checkout-and-payment.md",
+      "line": 220,
+      "state": "default",
+      "scenario": "payment-declined",
+      "expected": "失敗理由と再試行アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-17-S-default",
+      "screen_id": "SCREEN-ORDERS-LIST",
+      "authority": "docs/spec/features/orders.md",
+      "line": 34,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "注文一覧とステータスを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-17-S-empty",
+      "screen_id": "SCREEN-ORDERS-LIST",
+      "authority": "docs/spec/features/orders.md",
+      "line": 35,
+      "state": "empty",
+      "scenario": "orders-empty",
+      "expected": "注文が存在しない旨とストアフロントへの導線を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-18-S-default",
+      "screen_id": "SCREEN-ORDERS-DETAIL",
+      "authority": "docs/spec/features/orders.md",
+      "line": 68,
+      "state": "default",
+      "scenario": "regular-member",
+      "expected": "注文スナップショットと配送状態を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-18-S-reviewable",
+      "screen_id": "SCREEN-ORDERS-DETAIL",
+      "authority": "docs/spec/features/orders.md",
+      "line": 69,
+      "state": "reviewable",
+      "scenario": "reviewable-orders",
+      "expected": "配達完了となった商品のレビュー投稿導線を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-19-S-default",
+      "screen_id": "SCREEN-REVIEWS-EDITOR",
+      "authority": "docs/spec/features/reviews.md",
+      "line": 34,
+      "state": "default",
+      "scenario": "reviewable-orders",
+      "expected": "評価、タイトル、本文、保存アクションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-19-S-published",
+      "screen_id": "SCREEN-REVIEWS-EDITOR",
+      "authority": "docs/spec/features/reviews.md",
+      "line": 35,
+      "state": "published",
+      "scenario": "reviewable-orders",
+      "expected": "既存レビューの編集状態を表示する。",
+      "android_visual_required": false,
+      "android_functional_status": "NOT_RUN_PENDING_STATE_APPLICABILITY"
+    },
+    {
+      "tc_id": "NAT-S-20-S-default",
+      "screen_id": "SCREEN-SUPPORTING-GUIDE",
+      "authority": "docs/spec/product-scope.md",
+      "line": 49,
+      "state": "default",
+      "scenario": "default",
+      "expected": "ガイド本文とロール別の導線を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-21-S-default",
+      "screen_id": "SCREEN-SUPPORTING-TERMS",
+      "authority": "docs/spec/product-scope.md",
+      "line": 76,
+      "state": "default",
+      "scenario": "default",
+      "expected": "利用規約本文の入口とナビゲーションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-22-S-default",
+      "screen_id": "SCREEN-SUPPORTING-PRIVACY",
+      "authority": "docs/spec/product-scope.md",
+      "line": 103,
+      "state": "default",
+      "scenario": "default",
+      "expected": "プライバシーポリシー本文の入口とナビゲーションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-23-S-default",
+      "screen_id": "SCREEN-SUPPORTING-COMMERCE",
+      "authority": "docs/spec/product-scope.md",
+      "line": 130,
+      "state": "default",
+      "scenario": "default",
+      "expected": "模擬取引の説明とナビゲーションを表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-24-S-default",
+      "screen_id": "SCREEN-BOUNDARY-FORBIDDEN",
+      "authority": "docs/spec/roles-and-permissions.md",
+      "line": 45,
+      "state": "default",
+      "scenario": "default",
+      "expected": "権限不足の説明と安全な戻り先を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    },
+    {
+      "tc_id": "NAT-S-25-S-default",
+      "screen_id": "SCREEN-BOUNDARY-NOT-FOUND",
+      "authority": "docs/spec/ui-ux-contract.md",
+      "line": 38,
+      "state": "default",
+      "scenario": "missing-route",
+      "expected": "ページが見つからない旨と戻り先の導線を表示する。",
+      "android_visual_required": true,
+      "android_functional_status": "BLOCKED",
+      "static_reference_exists": true,
+      "actual_visual_render_status": "BLOCKED"
+    }
+  ],
+  "comment": "機能一覧の段落は仕様の抽出単位（複数動作を含む）。旧109 actionsと同一分母ではない。not Android visual-required は機能の対象外を意味しないため未判定を保持。Android runtimeなしでは全動作完了なし。"
+}
