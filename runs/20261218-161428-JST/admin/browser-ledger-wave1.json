@@ -1,0 +1,2388 @@
+{
+  "product_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skills_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "browser": "Chrome for Testing headless 151.0.7922.34",
+  "runner": "Playwright 1.62.0",
+  "waves": [
+    {
+      "wave": "initial-local-metadata",
+      "cases_by_project": [
+        {
+          "phase": "chromium",
+          "start_time": "2026-12-18T07:21:51.150Z",
+          "selection_sha256": "83d1d3a4d4a5f4adbde2e0b8a08e8e02ec90b5311e02c5f5b304d54d2804bbf1",
+          "raw_sha256": "d32e966a1c470693230a63a0ba6b9b0dff2ad7b1b40588e1b9c0a76902c188f6",
+          "resolved_pool": 11,
+          "raw_pool": 11,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 6,
+            "unexpected": 5,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 6,
+            "BLOCKED": 5,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-0014e552d50c3c7d046d",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 233,
+              "title": "Admin Side Navigationの正式名称が対応幅に収まる",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4777,
+                  "startTime": "2026-12-18T07:21:52.131Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-d0b8246c82f370bf2861",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 318,
+              "title": "09 管理者の商品Aggregate登録・Preview・公開",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5211,
+                  "startTime": "2026-12-18T07:21:58.177Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-dde4525439d968921d59",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 342,
+              "title": "10 商品編集・SKU画像変更・非公開・draft削除制約",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 4749,
+                  "startTime": "2026-12-18T07:22:03.401Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-3f9fbbae0279e3b92476",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 362,
+              "title": "11 在庫調整・Order準備開始・発送・配送完了",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 5415,
+                  "startTime": "2026-12-18T07:22:09.340Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-8cf5a54ad500b439a1fa",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 382,
+              "title": "12 User停止・Login拒否・最後のadmin保護",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 7571,
+                  "startTime": "2026-12-18T07:22:15.833Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-af0eca601951303cd093",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 413,
+              "title": "14 admin Logout後は管理Routeへ入れない",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5353,
+                  "startTime": "2026-12-18T07:22:23.568Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-a784823cb980e9f6a322",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 229,
+              "title": "Flow F: 商品編集Dirty、Navigation再開、DB在庫とPreview",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 4208,
+                  "startTime": "2026-12-18T07:22:28.992Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-b5a7eeec0c631c51632d",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 259,
+              "title": "Flow F-2: 全既存SKU無効PreviewとDB不変",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5549,
+                  "startTime": "2026-12-18T07:22:33.967Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-4fc9e3beb466c95386ac",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 286,
+              "title": "Flow F-3: Dirty NavigationのFocus trapとBrowser Back",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5296,
+                  "startTime": "2026-12-18T07:22:39.714Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-d54cf83e7b383b44b955",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 318,
+              "title": "Flow G: Shipment同期とUser操作不可理由",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 4029,
+                  "startTime": "2026-12-18T07:22:45.029Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-755ec29568a64ea04cd7",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 413,
+              "title": "Flow J: Cross-role inventory、Review、Shipmentの反映",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 4228,
+                  "startTime": "2026-12-18T07:22:50.354Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            }
+          ],
+          "missing": []
+        },
+        {
+          "phase": "cross-role",
+          "start_time": "2026-12-18T07:22:56.854Z",
+          "selection_sha256": "f6d413d028276e4eb22b7c8852be3707c36b2202793d96dbb796280a6cc48f1c",
+          "raw_sha256": "359336057ca6ff721e595061ec138a476f6784dc2189c1897d077131126c59fe",
+          "resolved_pool": 24,
+          "raw_pool": 24,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 11,
+            "unexpected": 13,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "BLOCKED": 13,
+            "PASS": 10,
+            "XFAIL": 1,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "6751046a25876bf62ae9-4e9d0ded41f27e95d1e7",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 5,
+              "title": "ADM-TC-001 adminの管理境界 320/390/1023/1024 と論理ナビ",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 1750,
+                  "startTime": "2026-12-18T07:22:57.596Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-63309fca923f84de7e80",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 5,
+              "title": "ADM-TC-001 operatorの管理境界 320/390/1023/1024 と論理ナビ",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 3077,
+                  "startTime": "2026-12-18T07:23:00.237Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-19f17ddd583d6089f4ed",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 49,
+              "title": "ADM-TC-002 カテゴリ作成・空欄拒否・重複拒否・改名・順序・状態と再読込",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 5652,
+                  "startTime": "2026-12-18T07:23:04.844Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-cf90797c017bac69132a",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 92,
+              "title": "ADM-TC-003 ブランド作成・空欄拒否・重複拒否・改名と状態保存",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 1846,
+                  "startTime": "2026-12-18T07:23:12.246Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-f55e17902060f6951156",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 127,
+              "title": "ADM-TC-004 注文一覧の決済状態と配送状態が一覧で判別できる",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 2748,
+                  "startTime": "2026-12-18T07:23:14.905Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-55644ddbc5b5b79747df",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 149,
+              "title": "ADM-TC-005 ブラウザで単一SKUの排他的分類 0/1/5/6 と履歴を確認",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 1950,
+                  "startTime": "2026-12-18T07:23:19.459Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 3,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-b74d7a4d5740715d4b30",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 202,
+              "title": "ADM-TC-006 レビューの再公開・履歴・一括非公開と公開面反映",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 3104,
+                  "startTime": "2026-12-18T07:23:23.161Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-791a89fea3d49a8ae383",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 235,
+              "title": "ADM-TC-007 販売終了取消と確定・終端状態",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 1030,
+                  "startTime": "2026-12-18T07:23:28.049Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-57e33ea2d63ae8a8a36f",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 4,
+              "title": "在庫変更をGuest商品詳細へ正確に反映する",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 689,
+                  "startTime": "2026-12-18T07:23:30.560Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-ee999a47d84cce1c9474",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 28,
+              "title": "Review投稿後のAdmin非公開をCustomer注文詳細へ反映する",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 2502,
+                  "startTime": "2026-12-18T07:23:32.205Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-727bc04360b4b2f7176e",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 56,
+              "title": "Admin発送準備をCustomer注文詳細へ反映する",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 886,
+                  "startTime": "2026-12-18T07:23:35.952Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 3,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-a61c9e0199adc0e06a7b",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 68,
+              "title": "admin登録・customer購入・admin配送・customer Review",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 5223,
+                  "startTime": "2026-12-18T07:23:38.620Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 4,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-8de4fc0e658e0098772e",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 167,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: guest direct routes do not expose protected UI",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 1825,
+                  "startTime": "2026-12-18T07:23:45.175Z"
+                }
+              ],
+              "failure_class": "browser_crashed",
+              "private_attachment_count": 3,
+              "disposition": "BLOCKED"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-5a4397d31dccdf80afef",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 181,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5426,
+                  "startTime": "2026-12-18T07:23:48.686Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-55be684639ffab0a73a6",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 197,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 6311,
+                  "startTime": "2026-12-18T07:23:54.361Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-cab0e0ed9e013a8de015",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 215,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5193,
+                  "startTime": "2026-12-18T07:24:00.708Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-2b8f90772862eb8c6132",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 295,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A01-02: role update invalidates the old operator session",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 6885,
+                  "startTime": "2026-12-18T07:24:05.919Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-d4054a9bc738f1830d4d",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 324,
+              "title": "SCREEN-ADMIN-USERS-A01-02: keyword, role and account status filters combine",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4027,
+                  "startTime": "2026-12-18T07:24:12.835Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-7c1b3a8a1e17468f231e",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 342,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A01-03: rank update persists after a new page load",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4705,
+                  "startTime": "2026-12-18T07:24:16.883Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-8a84acef05076b0cee33",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 357,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A02-01: self role and status edits are disabled",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4214,
+                  "startTime": "2026-12-18T07:24:21.613Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-ac00be0843e4520645e8",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 372,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A02-02: withdrawn customer is read only",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3453,
+                  "startTime": "2026-12-18T07:24:25.850Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-2337bbb60ac069f4cd09",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 388,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A01-04: suspension is confirmed and login is rejected",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4305,
+                  "startTime": "2026-12-18T07:24:29.313Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-da2903178c2aee9e69ac",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 454,
+              "title": "SCREEN-ADMIN-PRODUCTS-A01-02: product code, stock and status are AND-filtered",
+              "suite_path": [
+                "PR #219: admin product list and selected-filter boundary"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3032,
+                  "startTime": "2026-12-18T07:24:33.631Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-52951b06a73fec33c097",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 469,
+              "title": "SCREEN-ADMIN-PRODUCTS-A01-02: selection is cleared if no selected row remains",
+              "suite_path": [
+                "PR #219: admin product list and selected-filter boundary"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "failed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 10781,
+                  "startTime": "2026-12-18T07:24:36.683Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 2,
+              "disposition": "XFAIL"
+            }
+          ],
+          "missing": []
+        },
+        {
+          "phase": "mobile",
+          "start_time": "2026-12-18T07:24:49.182Z",
+          "selection_sha256": "021360d7324744e94f3b858c9661325a2665fea2e984894dfd643a0e004fb67c",
+          "raw_sha256": "1a4feab708e3e675c3fcaa598873e8ad9e424aeb176e784b718dd61618863c52",
+          "resolved_pool": 2,
+          "raw_pool": 2,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 2,
+            "unexpected": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 2,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "16359b463735fa7a063c-bde17fac0aa1f9b467f9",
+              "source_file": "mobile-boundary.spec.ts",
+              "source_line": 21,
+              "title": "operatorのStorefront Mobile Logout後は管理Routeへ入れない",
+              "suite_path": [
+                "Mobile staff Logout boundary"
+              ],
+              "project": "mobile-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4974,
+                  "startTime": "2026-12-18T07:24:49.683Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "16359b463735fa7a063c-2cbd0b928b18e7fdc041",
+              "source_file": "mobile-boundary.spec.ts",
+              "source_line": 37,
+              "title": "adminのViewport Warning Logout後は管理Routeへ入れない",
+              "suite_path": [
+                "Mobile staff Logout boundary"
+              ],
+              "project": "mobile-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4699,
+                  "startTime": "2026-12-18T07:24:54.800Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            }
+          ],
+          "missing": []
+        }
+      ],
+      "runner_dispositions": {
+        "PASS": 18,
+        "BLOCKED": 18,
+        "NOT RUN": 0,
+        "XFAIL": 1
+      },
+      "note": "REVIEW is not a product finding until independent failure analysis; BLOCKED is not a product oracle result."
+    },
+    {
+      "wave": "exact-bundle-serial",
+      "cases_by_project": [
+        {
+          "phase": "chromium",
+          "start_time": "2026-12-18T07:33:09.294Z",
+          "selection_sha256": "83d1d3a4d4a5f4adbde2e0b8a08e8e02ec90b5311e02c5f5b304d54d2804bbf1",
+          "raw_sha256": "e32fea7ac3d6b0d1e71f8c25ab3ca7f3bfbdc0a24750955f23e605c6a8f5434d",
+          "resolved_pool": 11,
+          "raw_pool": 11,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 11,
+            "unexpected": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 11,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-0014e552d50c3c7d046d",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 233,
+              "title": "Admin Side Navigationの正式名称が対応幅に収まる",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3148,
+                  "startTime": "2026-12-18T07:33:09.793Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-d0b8246c82f370bf2861",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 318,
+              "title": "09 管理者の商品Aggregate登録・Preview・公開",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3813,
+                  "startTime": "2026-12-18T07:33:13.103Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-dde4525439d968921d59",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 342,
+              "title": "10 商品編集・SKU画像変更・非公開・draft削除制約",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5884,
+                  "startTime": "2026-12-18T07:33:16.931Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-3f9fbbae0279e3b92476",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 362,
+              "title": "11 在庫調整・Order準備開始・発送・配送完了",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3779,
+                  "startTime": "2026-12-18T07:33:22.827Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-8cf5a54ad500b439a1fa",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 382,
+              "title": "12 User停止・Login拒否・最後のadmin保護",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4059,
+                  "startTime": "2026-12-18T07:33:26.618Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "f2a0c0e7b0adab1bf2bc-af0eca601951303cd093",
+              "source_file": "phase1-required.spec.ts",
+              "source_line": 413,
+              "title": "14 admin Logout後は管理Routeへ入れない",
+              "suite_path": [
+                "Phase 1 required E2E"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3327,
+                  "startTime": "2026-12-18T07:33:30.689Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-a784823cb980e9f6a322",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 229,
+              "title": "Flow F: 商品編集Dirty、Navigation再開、DB在庫とPreview",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3210,
+                  "startTime": "2026-12-18T07:33:34.041Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-b5a7eeec0c631c51632d",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 259,
+              "title": "Flow F-2: 全既存SKU無効PreviewとDB不変",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3311,
+                  "startTime": "2026-12-18T07:33:37.262Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-4fc9e3beb466c95386ac",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 286,
+              "title": "Flow F-3: Dirty NavigationのFocus trapとBrowser Back",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2998,
+                  "startTime": "2026-12-18T07:33:40.583Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-d54cf83e7b383b44b955",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 318,
+              "title": "Flow G: Shipment同期とUser操作不可理由",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4952,
+                  "startTime": "2026-12-18T07:33:43.593Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "2becd17cb3b618bc04ce-755ec29568a64ea04cd7",
+              "source_file": "ui-ux-improvements.spec.ts",
+              "source_line": 413,
+              "title": "Flow J: Cross-role inventory、Review、Shipmentの反映",
+              "suite_path": [
+                "UI/UX improvement flows A-J"
+              ],
+              "project": "chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4355,
+                  "startTime": "2026-12-18T07:33:48.556Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            }
+          ],
+          "missing": []
+        },
+        {
+          "phase": "cross-role",
+          "start_time": "2026-12-18T07:28:18.495Z",
+          "selection_sha256": "f6d413d028276e4eb22b7c8852be3707c36b2202793d96dbb796280a6cc48f1c",
+          "raw_sha256": "7f66167d6c3ba9d5563a9e701e686a91ae317dd2bb952258b2b308fdbca8b932",
+          "resolved_pool": 24,
+          "raw_pool": 24,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 19,
+            "unexpected": 5,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 18,
+            "REVIEW": 5,
+            "XFAIL": 1,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "6751046a25876bf62ae9-4e9d0ded41f27e95d1e7",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 5,
+              "title": "ADM-TC-001 adminの管理境界 320/390/1023/1024 と論理ナビ",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4232,
+                  "startTime": "2026-12-18T07:28:19.178Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-63309fca923f84de7e80",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 5,
+              "title": "ADM-TC-001 operatorの管理境界 320/390/1023/1024 と論理ナビ",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3086,
+                  "startTime": "2026-12-18T07:28:23.588Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-19f17ddd583d6089f4ed",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 49,
+              "title": "ADM-TC-002 カテゴリ作成・空欄拒否・重複拒否・改名・順序・状態と再読込",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 3887,
+                  "startTime": "2026-12-18T07:28:26.694Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 5,
+              "disposition": "REVIEW"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-cf90797c017bac69132a",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 92,
+              "title": "ADM-TC-003 ブランド作成・空欄拒否・重複拒否・改名と状態保存",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 4379,
+                  "startTime": "2026-12-18T07:28:31.586Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 5,
+              "disposition": "REVIEW"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-f55e17902060f6951156",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 127,
+              "title": "ADM-TC-004 注文一覧の決済状態と配送状態が一覧で判別できる",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 6952,
+                  "startTime": "2026-12-18T07:28:36.811Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 6,
+              "disposition": "REVIEW"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-55644ddbc5b5b79747df",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 149,
+              "title": "ADM-TC-005 ブラウザで単一SKUの排他的分類 0/1/5/6 と履歴を確認",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "timedOut",
+                  "duration": 90890,
+                  "startTime": "2026-12-18T07:28:44.818Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 5,
+              "disposition": "REVIEW"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-b74d7a4d5740715d4b30",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 202,
+              "title": "ADM-TC-006 レビューの再公開・履歴・一括非公開と公開面反映",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "timedOut",
+                  "duration": 94260,
+                  "startTime": "2026-12-18T07:30:16.995Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 5,
+              "disposition": "REVIEW"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-791a89fea3d49a8ae383",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 235,
+              "title": "ADM-TC-007 販売終了取消と確定・終端状態",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4080,
+                  "startTime": "2026-12-18T07:31:52.561Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-57e33ea2d63ae8a8a36f",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 4,
+              "title": "在庫変更をGuest商品詳細へ正確に反映する",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3911,
+                  "startTime": "2026-12-18T07:31:56.811Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-ee999a47d84cce1c9474",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 28,
+              "title": "Review投稿後のAdmin非公開をCustomer注文詳細へ反映する",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5319,
+                  "startTime": "2026-12-18T07:32:00.735Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-727bc04360b4b2f7176e",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 56,
+              "title": "Admin発送準備をCustomer注文詳細へ反映する",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4462,
+                  "startTime": "2026-12-18T07:32:06.067Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "9d0201387f88189c2e76-a61c9e0199adc0e06a7b",
+              "source_file": "cross-role-lifecycle.spec.ts",
+              "source_line": 68,
+              "title": "admin登録・customer購入・admin配送・customer Review",
+              "suite_path": [
+                "Cross-role weekly lifecycle"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 13146,
+                  "startTime": "2026-12-18T07:32:10.539Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-8de4fc0e658e0098772e",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 167,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: guest direct routes do not expose protected UI",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2761,
+                  "startTime": "2026-12-18T07:32:23.770Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-5a4397d31dccdf80afef",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 181,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2728,
+                  "startTime": "2026-12-18T07:32:26.547Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-55be684639ffab0a73a6",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 197,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3771,
+                  "startTime": "2026-12-18T07:32:29.284Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-cab0e0ed9e013a8de015",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 215,
+              "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2952,
+                  "startTime": "2026-12-18T07:32:33.064Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-2b8f90772862eb8c6132",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 295,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A01-02: role update invalidates the old operator session",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4370,
+                  "startTime": "2026-12-18T07:32:36.026Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-d4054a9bc738f1830d4d",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 324,
+              "title": "SCREEN-ADMIN-USERS-A01-02: keyword, role and account status filters combine",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2717,
+                  "startTime": "2026-12-18T07:32:40.414Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-7c1b3a8a1e17468f231e",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 342,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A01-03: rank update persists after a new page load",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3237,
+                  "startTime": "2026-12-18T07:32:43.141Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-8a84acef05076b0cee33",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 357,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A02-01: self role and status edits are disabled",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2590,
+                  "startTime": "2026-12-18T07:32:46.387Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-ac00be0843e4520645e8",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 372,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A02-02: withdrawn customer is read only",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 2465,
+                  "startTime": "2026-12-18T07:32:48.988Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-2337bbb60ac069f4cd09",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 388,
+              "title": "SCREEN-ADMIN-USER-DETAIL-A01-04: suspension is confirmed and login is rejected",
+              "suite_path": [
+                "PR #219: WEB Role and direct-route acceptance"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3156,
+                  "startTime": "2026-12-18T07:32:51.463Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-da2903178c2aee9e69ac",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 454,
+              "title": "SCREEN-ADMIN-PRODUCTS-A01-02: product code, stock and status are AND-filtered",
+              "suite_path": [
+                "PR #219: admin product list and selected-filter boundary"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3074,
+                  "startTime": "2026-12-18T07:32:54.632Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "aee3701918afea7ba645-52951b06a73fec33c097",
+              "source_file": "pr219-cross-role-lifecycle.spec.ts",
+              "source_line": 469,
+              "title": "SCREEN-ADMIN-PRODUCTS-A01-02: selection is cleared if no selected row remains",
+              "suite_path": [
+                "PR #219: admin product list and selected-filter boundary"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "failed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 10473,
+                  "startTime": "2026-12-18T07:32:57.722Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 2,
+              "disposition": "XFAIL"
+            }
+          ],
+          "missing": []
+        },
+        {
+          "phase": "mobile",
+          "start_time": "2026-12-18T07:33:54.574Z",
+          "selection_sha256": "021360d7324744e94f3b858c9661325a2665fea2e984894dfd643a0e004fb67c",
+          "raw_sha256": "b052de8082b5abb83c4ad1a37636025bffbcc90768c0ac1b5acf65a0c0a2ebda",
+          "resolved_pool": 2,
+          "raw_pool": 2,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 2,
+            "unexpected": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 2,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "16359b463735fa7a063c-bde17fac0aa1f9b467f9",
+              "source_file": "mobile-boundary.spec.ts",
+              "source_line": 21,
+              "title": "operatorのStorefront Mobile Logout後は管理Routeへ入れない",
+              "suite_path": [
+                "Mobile staff Logout boundary"
+              ],
+              "project": "mobile-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3779,
+                  "startTime": "2026-12-18T07:33:55.080Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "16359b463735fa7a063c-2cbd0b928b18e7fdc041",
+              "source_file": "mobile-boundary.spec.ts",
+              "source_line": 37,
+              "title": "adminのViewport Warning Logout後は管理Routeへ入れない",
+              "suite_path": [
+                "Mobile staff Logout boundary"
+              ],
+              "project": "mobile-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 3730,
+                  "startTime": "2026-12-18T07:33:58.985Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            }
+          ],
+          "missing": []
+        }
+      ],
+      "runner_dispositions": {
+        "PASS": 31,
+        "NOT RUN": 0,
+        "REVIEW": 5,
+        "XFAIL": 1
+      },
+      "note": "REVIEW is not a product finding until independent failure analysis; BLOCKED is not a product oracle result."
+    },
+    {
+      "wave": "testware-repair-subset",
+      "cases_by_project": [
+        {
+          "phase": "oracle-repair",
+          "start_time": "2026-12-18T07:34:06.178Z",
+          "selection_sha256": "93eff69f3fa798fa0817d3b75cf5e5723f23a53867a84e9b5c3bba5eaff28a8b",
+          "raw_sha256": "7990a70a03b90d5d9b0716d6365b778fe486f59156e9c8281d750f95c222b04e",
+          "resolved_pool": 4,
+          "raw_pool": 4,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 3,
+            "unexpected": 1,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 3,
+            "REVIEW": 1,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "6751046a25876bf62ae9-19f17ddd583d6089f4ed",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 49,
+              "title": "ADM-TC-002 カテゴリ作成・空欄拒否・重複拒否・改名・順序・状態と再読込",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4455,
+                  "startTime": "2026-12-18T07:34:06.687Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-cf90797c017bac69132a",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 98,
+              "title": "ADM-TC-003 ブランド作成・空欄拒否・重複拒否・改名と状態保存",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 4292,
+                  "startTime": "2026-12-18T07:34:11.251Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-55644ddbc5b5b79747df",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 159,
+              "title": "ADM-TC-005 ブラウザで単一SKUの排他的分類 0/1/5/6 と履歴を確認",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "duration": 10582,
+                  "startTime": "2026-12-18T07:34:15.553Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 5,
+              "disposition": "REVIEW"
+            },
+            {
+              "case_id": "6751046a25876bf62ae9-b74d7a4d5740715d4b30",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 222,
+              "title": "ADM-TC-006 レビューの再公開・履歴・一括非公開と公開面反映",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 6192,
+                  "startTime": "2026-12-18T07:34:27.002Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            }
+          ],
+          "missing": []
+        }
+      ],
+      "runner_dispositions": {
+        "PASS": 3,
+        "REVIEW": 1,
+        "NOT RUN": 0
+      },
+      "note": "Independent subset; same source/build, new testware revision."
+    },
+    {
+      "wave": "inventory-testware-repair",
+      "cases_by_project": [
+        {
+          "phase": "inventory-oracle-repair",
+          "start_time": "2026-12-18T07:49:08.536Z",
+          "selection_sha256": "64c4d6a8258ecb8a6506b065894178191897e087fb789e3c40834b2135412246",
+          "raw_sha256": "86416ccfd43156cfb64a9844fc6862fd4f05443eb05bfa452cf0d30664d8f66e",
+          "resolved_pool": 1,
+          "raw_pool": 1,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 0,
+            "unexpected": 1,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "REVIEW": 1,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "6751046a25876bf62ae9-55644ddbc5b5b79747df",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 167,
+              "title": "ADM-TC-005 ブラウザで単一SKUの排他的分類 0/1/5/6 と履歴を確認",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "unexpected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "timedOut",
+                  "duration": 93414,
+                  "startTime": "2026-12-18T07:49:09.491Z"
+                }
+              ],
+              "failure_class": "test_or_oracle",
+              "private_attachment_count": 5,
+              "disposition": "REVIEW"
+            }
+          ],
+          "missing": []
+        }
+      ],
+      "runner_dispositions": {
+        "REVIEW": 1,
+        "NOT RUN": 0
+      },
+      "note": "Single prepared case with header-to-cell oracle correction; same fixed source/build."
+    },
+    {
+      "wave": "inventory-testware-repair",
+      "cases_by_project": [
+        {
+          "phase": "inventory-final",
+          "start_time": "2026-12-18T07:50:48.506Z",
+          "selection_sha256": "79361367e8ae3af0428ba562f1ebdea65e4d96b941e81ffcc30b279414fb1150",
+          "raw_sha256": "c3554351bf5ff1f527f20e6ff6dddd9f517992eba45a33f679af5882518ee996",
+          "resolved_pool": 1,
+          "raw_pool": 1,
+          "identity_exact": true,
+          "run_error_count": 0,
+          "runner_counts": {
+            "expected": 1,
+            "unexpected": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "dispositions": {
+            "PASS": 1,
+            "NOT RUN": 0
+          },
+          "cases": [
+            {
+              "case_id": "6751046a25876bf62ae9-55644ddbc5b5b79747df",
+              "source_file": "admin-full-qa-cross-role-lifecycle.spec.ts",
+              "source_line": 167,
+              "title": "ADM-TC-005 ブラウザで単一SKUの排他的分類 0/1/5/6 と履歴を確認",
+              "suite_path": [
+                "Scenario Shop 管理Web全機能QA 追加"
+              ],
+              "project": "cross-role-chromium",
+              "expected_status": "passed",
+              "outcome": "expected",
+              "attempts": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "duration": 5168,
+                  "startTime": "2026-12-18T07:50:49.018Z"
+                }
+              ],
+              "failure_class": null,
+              "private_attachment_count": 1,
+              "disposition": "PASS"
+            }
+          ],
+          "missing": []
+        }
+      ],
+      "runner_dispositions": {
+        "PASS": 1,
+        "NOT RUN": 0
+      },
+      "note": "Final single-case retry using the inspected Reason combobox; same fixed SUT/build."
+    }
+  ],
+  "final_resolved_case_count": 37,
+  "final_provisional_dispositions": {
+    "PASS": 35,
+    "FAIL": 2
+  },
+  "final_cases": [
+    {
+      "case_id": "f2a0c0e7b0adab1bf2bc-0014e552d50c3c7d046d",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Admin Side Navigationの正式名称が対応幅に収まる"
+    },
+    {
+      "case_id": "f2a0c0e7b0adab1bf2bc-d0b8246c82f370bf2861",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "09 管理者の商品Aggregate登録・Preview・公開"
+    },
+    {
+      "case_id": "f2a0c0e7b0adab1bf2bc-dde4525439d968921d59",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "10 商品編集・SKU画像変更・非公開・draft削除制約"
+    },
+    {
+      "case_id": "f2a0c0e7b0adab1bf2bc-3f9fbbae0279e3b92476",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "11 在庫調整・Order準備開始・発送・配送完了"
+    },
+    {
+      "case_id": "f2a0c0e7b0adab1bf2bc-8cf5a54ad500b439a1fa",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "12 User停止・Login拒否・最後のadmin保護"
+    },
+    {
+      "case_id": "f2a0c0e7b0adab1bf2bc-af0eca601951303cd093",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "14 admin Logout後は管理Routeへ入れない"
+    },
+    {
+      "case_id": "2becd17cb3b618bc04ce-a784823cb980e9f6a322",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Flow F: 商品編集Dirty、Navigation再開、DB在庫とPreview"
+    },
+    {
+      "case_id": "2becd17cb3b618bc04ce-b5a7eeec0c631c51632d",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Flow F-2: 全既存SKU無効PreviewとDB不変"
+    },
+    {
+      "case_id": "2becd17cb3b618bc04ce-4fc9e3beb466c95386ac",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Flow F-3: Dirty NavigationのFocus trapとBrowser Back"
+    },
+    {
+      "case_id": "2becd17cb3b618bc04ce-d54cf83e7b383b44b955",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Flow G: Shipment同期とUser操作不可理由"
+    },
+    {
+      "case_id": "2becd17cb3b618bc04ce-755ec29568a64ea04cd7",
+      "project": "chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Flow J: Cross-role inventory、Review、Shipmentの反映"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-4e9d0ded41f27e95d1e7",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "ADM-TC-001 adminの管理境界 320/390/1023/1024 と論理ナビ"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-63309fca923f84de7e80",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "ADM-TC-001 operatorの管理境界 320/390/1023/1024 と論理ナビ"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-19f17ddd583d6089f4ed",
+      "project": "cross-role-chromium",
+      "wave": "testware-repair-subset",
+      "result": "PASS",
+      "title": "ADM-TC-002 カテゴリ作成・空欄拒否・重複拒否・改名・順序・状態と再読込"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-cf90797c017bac69132a",
+      "project": "cross-role-chromium",
+      "wave": "testware-repair-subset",
+      "result": "PASS",
+      "title": "ADM-TC-003 ブランド作成・空欄拒否・重複拒否・改名と状態保存"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-f55e17902060f6951156",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "FAIL",
+      "title": "ADM-TC-004 注文一覧の決済状態と配送状態が一覧で判別できる",
+      "finding": "ADM-F01",
+      "quality_status": "observed_requirements_gap_confirm_display_granularity"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-55644ddbc5b5b79747df",
+      "project": "cross-role-chromium",
+      "wave": "inventory-testware-repair",
+      "result": "PASS",
+      "title": "ADM-TC-005 ブラウザで単一SKUの排他的分類 0/1/5/6 と履歴を確認"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-b74d7a4d5740715d4b30",
+      "project": "cross-role-chromium",
+      "wave": "testware-repair-subset",
+      "result": "PASS",
+      "title": "ADM-TC-006 レビューの再公開・履歴・一括非公開と公開面反映"
+    },
+    {
+      "case_id": "6751046a25876bf62ae9-791a89fea3d49a8ae383",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "ADM-TC-007 販売終了取消と確定・終端状態"
+    },
+    {
+      "case_id": "9d0201387f88189c2e76-57e33ea2d63ae8a8a36f",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "在庫変更をGuest商品詳細へ正確に反映する"
+    },
+    {
+      "case_id": "9d0201387f88189c2e76-ee999a47d84cce1c9474",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Review投稿後のAdmin非公開をCustomer注文詳細へ反映する"
+    },
+    {
+      "case_id": "9d0201387f88189c2e76-727bc04360b4b2f7176e",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "Admin発送準備をCustomer注文詳細へ反映する"
+    },
+    {
+      "case_id": "9d0201387f88189c2e76-a61c9e0199adc0e06a7b",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "admin登録・customer購入・admin配送・customer Review"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-8de4fc0e658e0098772e",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: guest direct routes do not expose protected UI"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-5a4397d31dccdf80afef",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-55be684639ffab0a73a6",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-cab0e0ed9e013a8de015",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-2b8f90772862eb8c6132",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-USER-DETAIL-A01-02: role update invalidates the old operator session"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-d4054a9bc738f1830d4d",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-USERS-A01-02: keyword, role and account status filters combine"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-7c1b3a8a1e17468f231e",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-USER-DETAIL-A01-03: rank update persists after a new page load"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-8a84acef05076b0cee33",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-USER-DETAIL-A02-01: self role and status edits are disabled"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-ac00be0843e4520645e8",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-USER-DETAIL-A02-02: withdrawn customer is read only"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-2337bbb60ac069f4cd09",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-USER-DETAIL-A01-04: suspension is confirmed and login is rejected"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-da2903178c2aee9e69ac",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "SCREEN-ADMIN-PRODUCTS-A01-02: product code, stock and status are AND-filtered"
+    },
+    {
+      "case_id": "aee3701918afea7ba645-52951b06a73fec33c097",
+      "project": "cross-role-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "FAIL",
+      "title": "SCREEN-ADMIN-PRODUCTS-A01-02: selection is cleared if no selected row remains",
+      "finding": "ADM-F02",
+      "runner_disposition": "XFAIL",
+      "quality_status": "known_acceptance_gap_confirm_formal_contract"
+    },
+    {
+      "case_id": "16359b463735fa7a063c-bde17fac0aa1f9b467f9",
+      "project": "mobile-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "operatorのStorefront Mobile Logout後は管理Routeへ入れない"
+    },
+    {
+      "case_id": "16359b463735fa7a063c-2cbd0b928b18e7fdc041",
+      "project": "mobile-chromium",
+      "wave": "exact-bundle-serial",
+      "result": "PASS",
+      "title": "adminのViewport Warning Logout後は管理Routeへ入れない"
+    }
+  ],
+  "final_evidence_limit": "Scoped test assertions only. Does not adjudicate full product coverage or formal management approval."
+}
