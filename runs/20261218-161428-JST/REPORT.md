@@ -44,3 +44,9 @@
 - [顧客Web第4波](customer/customer-wave4-execution-results.json)は未実行だった4件を正式ビルドで再試験し、4件とも最終合格。[独立動作110行](customer/customer-wave4-crosswalk-reviewed.json)は代表Web合格73、仕様差2、部分24、下位層の証拠のみ11、証拠なし0。条件単位の未確認は残る。
 - [管理の次波](admin/next-wave-result.json)5件は合格。製品Web母集団42は通常合格40、正式仕様差1、補助仕様・判断待ち1。[補助の合成draft試験2件](admin/supplemental-draft-result.json)は別集計で合格。[現行分類66行](admin/behavior-disposition-current.json)には残る条件を保持。
 - [Web視覚の優先10組](cross/visual-web-priority.md)を撮影・比較。既存参照画像も一部の正式仕様差を内包するため、画像の一致を動作合格にしない。残59組は事前固定し、現在実行中。Android実操作・iOS正式ビルドは未起動、正式管理承認も未取得。
+
+## 2026-12-18 17:06 JST: ローカルWeb工程をまとめ、正式環境待ち
+
+- [統合判定](INTEGRATED-STATUS.md)を保存。Webの計画済み試験・再検証、視覚69組の新規撮影・比較を終えた。製品の正式仕様差4件、補助仕様判断待ち1件、試験側候補は分離。
+- [全工程の証跡](artifacts/workflow/integration-status-receipt.json)と固定SHAを再照合。個別環境の結果・設計構造と、全体の完了・品質判断を分ける。全体は未完了。
+- Mobile App CIの起動はまだ確認できていない。GitHub権限者による対象ブランチでの起動を待ち、Android実動作・APK・iOS正式ビルドはジョブごとの証拠で評価する。正式管理承認の確認も未完了。製品変更・マージ・デプロイは実施していない。
