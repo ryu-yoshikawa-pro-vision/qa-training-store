@@ -351,6 +351,16 @@ function addIssue(issues: Issue[], kind: IssueKind, message: string): void {
   issues.push({ kind, message });
 }
 
+function isUnavailableFileError(error: unknown): boolean {
+  return (
+    isRecord(error) &&
+    typeof error.code === "string" &&
+    ["ENOENT", "ENOTDIR", "EISDIR", "EACCES", "EPERM", "ELOOP", "ENAMETOOLONG", "EIO"].includes(
+      error.code,
+    )
+  );
+}
+
 function readRegularFile(
   root: string,
   relativePath: string,
@@ -383,7 +393,13 @@ function readRegularFile(
     addIssue(issues, "failure", `Cannot resolve file path: ${relativePath}`);
     return undefined;
   }
-  return fs.readFileSync(candidate, "utf8");
+  try {
+    return fs.readFileSync(candidate, "utf8");
+  } catch (error) {
+    if (!isUnavailableFileError(error)) throw error;
+    addIssue(issues, missingKind, `Required file is unreadable: ${relativePath}`);
+    return undefined;
+  }
 }
 
 function listFiles(root: string, relativeDirectory: string, issues: Issue[]): string[] {
@@ -693,8 +709,17 @@ function validateWorkbook(root: string, issues: Issue[]): WorkbookData {
   };
 }
 
-function sha256(filePath: string): string {
-  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+function learnerCodeDigest(root: string, repositoryPath: string): string | undefined {
+  if (!safeRelativePath(repositoryPath)) return undefined;
+  const codeRoot = path.resolve(root, "code");
+  try {
+    const file = fs.realpathSync(path.resolve(codeRoot, normalizedRepositoryPath(repositoryPath)));
+    if (!isWithin(codeRoot, file) || !fs.statSync(file).isFile()) return undefined;
+    return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  } catch (error) {
+    if (!isUnavailableFileError(error)) throw error;
+    return undefined;
+  }
 }
 
 function validateShaFields(record: Record<string, unknown>, issues: Issue[], prefix: string): void {
@@ -1567,16 +1592,15 @@ function validateLatestLearnerCodeDigests(
     });
     const latest = contextMatches.at(-1);
     if (!latest || !latest.executionCase.implementation_path) continue;
-    const codePath = path.resolve(root, "code", latest.executionCase.implementation_path);
-    if (!isWithin(root, codePath) || !fs.existsSync(codePath)) continue;
-    let isRegularFile = false;
-    try {
-      isRegularFile = fs.statSync(codePath).isFile() && isSafeFileReference(root, codePath);
-    } catch {
-      isRegularFile = false;
+    const expectedDigest = learnerCodeDigest(root, latest.executionCase.implementation_path);
+    if (expectedDigest === undefined) {
+      addIssue(
+        issues,
+        "incomplete",
+        `Learner code is missing or unreadable: ${latest.executionCase.implementation_path}`,
+      );
+      continue;
     }
-    if (!isRegularFile) continue;
-    const expectedDigest = sha256(codePath);
     if (latest.executionCase.code_digest === expectedDigest) continue;
     const caseId = contextKey.split("::", 1)[0] ?? "";
     const laterCurrentReceipt = (allMatchesByCase.get(caseId) ?? []).some(
@@ -1704,6 +1728,39 @@ function validatePart2CiReferences(
   if (learnerCiCaseIds.length !== workbook.playwrightLearnerCaseIds.length) {
     addIssue(issues, "incomplete", "Part 2 CI Receipt does not contain every learner Case");
     complete = false;
+  }
+
+  // A later local/mobile run may supersede historical runs, but cannot vouch
+  // for the submitted code in the selected CI run. Each Case repeats the
+  // learner source manifest, so read each submitted file at most once here.
+  const currentDigests = new Map<string, string | undefined>();
+  for (const [index, entry] of receipt.cases.entries()) {
+    if (!entry.case_id || !learnerCiCaseIds.includes(entry.case_id)) continue;
+    if (!entry.implementation_path || !entry.code_digest) {
+      // validateReceipt already reports missing required Case fields.
+      complete = false;
+      continue;
+    }
+    const checkDigest = (file: string, recorded: string, field: string): void => {
+      if (!currentDigests.has(file)) currentDigests.set(file, learnerCodeDigest(root, file));
+      const current = currentDigests.get(file);
+      if (current === recorded) return;
+      if (current === undefined) {
+        addIssue(issues, "incomplete", `Part 2 CI learner code is missing or unreadable: ${file}`);
+      } else {
+        addIssue(
+          issues,
+          "failure",
+          `${receiptLabel}.cases[${index}].${field} does not match learner code: ${file}`,
+        );
+      }
+      complete = false;
+    };
+    checkDigest(entry.implementation_path, entry.code_digest, "code_digest");
+    // sync-handoff only copies learner JS/TS sources, not generated reports.
+    for (const [file, digest] of Object.entries(entry.code_digests ?? {})) {
+      if (/\.(?:[cm]?tsx?|[cm]?jsx?)$/i.test(file)) checkDigest(file, digest, "code_digests");
+    }
   }
 
   for (const caseId of learnerCiCaseIds) {
@@ -1951,8 +2008,13 @@ function validateC10Improvement(
 ): boolean {
   const learnerCaseIds = new Set(workbook.playwrightLearnerCaseIds);
   const eligibleCaseIds = new Set([...learnerCaseIds, PROVIDED_C10_CASE_ID]);
+  // Non-passing rows are already checked against their Receipt by Workbook binding.
+  // Only successful claims can demonstrate C10; every submitted Pass must be supported.
   const rows = workbook.executionRows.filter(
-    (row) => eligibleCaseIds.has(row.test_case_id ?? "") && isC10Context(row.run_context ?? ""),
+    (row) =>
+      eligibleCaseIds.has(row.test_case_id ?? "") &&
+      isC10Context(row.run_context ?? "") &&
+      (row.result ?? "").trim() === "Pass",
   );
   if (rows.length === 0) {
     addIssue(
@@ -1963,18 +2025,15 @@ function validateC10Improvement(
     return false;
   }
 
+  let complete = true;
   for (const row of rows) {
     const caseId = row.test_case_id ?? "";
-    const result = (row.result ?? "").trim();
     const missingFields = ["cause", "action", "improvement"].filter(
       (field) => !(row[field] ?? "").trim(),
     );
     const evidence = canonicalEvidenceReference(root, (row.evidence ?? "").trim());
-    const match =
-      result === "Pass"
-        ? latestReceiptCaseMatch(receipts, caseId, row.run_context ?? "")
-        : undefined;
-    let valid = result === "Pass" && missingFields.length === 0 && evidence !== null;
+    const match = latestReceiptCaseMatch(receipts, caseId, row.run_context ?? "");
+    let valid = missingFields.length === 0 && evidence !== null;
     if (missingFields.length > 0) {
       addIssue(
         issues,
@@ -1987,6 +2046,7 @@ function validateC10Improvement(
       valid = false;
     }
     const improvementRecord = parseC10ImprovementRecord(row.improvement ?? "");
+    let currentTargetDigest: string | undefined;
     if (!improvementRecord) {
       addIssue(
         issues,
@@ -2000,22 +2060,17 @@ function validateC10Improvement(
     ) {
       addIssue(issues, "failure", `C10 improvement target metadata is unsafe: ${caseId}`);
       valid = false;
+    } else if (isProvidedImplementationPath(improvementRecord.targetPath)) {
+      addIssue(
+        issues,
+        "failure",
+        `C10 improvement target must be learner-owned code: ${improvementRecord.targetPath}`,
+      );
+      valid = false;
     } else {
-      const targetPath = path.resolve(root, "code", improvementRecord.targetPath);
-      if (
-        !isWithin(root, targetPath) ||
-        !fs.existsSync(targetPath) ||
-        !fs.statSync(targetPath).isFile() ||
-        !isSafeFileReference(root, targetPath)
-      ) {
+      currentTargetDigest = learnerCodeDigest(root, improvementRecord.targetPath);
+      if (currentTargetDigest === undefined) {
         addIssue(issues, "incomplete", `C10 improvement target file is missing: ${caseId}`);
-        valid = false;
-      } else if (isProvidedImplementationPath(improvementRecord.targetPath)) {
-        addIssue(
-          issues,
-          "failure",
-          `C10 improvement target must be learner-owned code: ${improvementRecord.targetPath}`,
-        );
         valid = false;
       }
     }
@@ -2056,10 +2111,7 @@ function validateC10Improvement(
           `C10 improved Receipt has no machine digest for the target: ${caseId}`,
         );
         valid = false;
-      } else if (
-        improvementRecord &&
-        sha256(path.resolve(root, "code", improvementRecord.targetPath)) !== afterDigest
-      ) {
+      } else if (currentTargetDigest !== undefined && currentTargetDigest !== afterDigest) {
         addIssue(
           issues,
           "failure",
@@ -2177,9 +2229,9 @@ function validateC10Improvement(
         }
       }
     }
-    if (valid) return true;
+    if (!valid) complete = false;
   }
-  return false;
+  return complete;
 }
 
 function hasC11Record(content: string): boolean {
@@ -2289,6 +2341,21 @@ function classifyExecution(
     }
   }
 
+  // A learner run can fail overall while other Cases pass. Keep run, retry and
+  // Evidence checks for those Cases, but only diagnose actual learner failures.
+  const isPassingCompanion = ({ receipt, executionCase }: ReceiptCaseMatch): boolean =>
+    executionCase.status === "passed" &&
+    executionCase.case_id !== null &&
+    learnerCaseIds.has(executionCase.case_id) &&
+    isNaturalC09FailureContext(valueString(receipt.run.run_context) ?? "") &&
+    receipt.cases.some(
+      (other) =>
+        other.status === "failed" &&
+        other.case_id !== null &&
+        other.case_id !== executionCase.case_id &&
+        learnerCaseIds.has(other.case_id),
+    );
+
   for (const match of latestExecutions.values()) {
     const { receipt, executionCase } = match;
     const runContext = valueString(receipt.run.run_context) ?? "";
@@ -2325,7 +2392,7 @@ function classifyExecution(
         `Retry Failure requires a separate clean run: ${executionCase.case_id}/${runContext}`,
       );
     }
-    if (isC09Initial && executionCase.status !== "failed")
+    if (isC09Initial && executionCase.status !== "failed" && !isPassingCompanion(match))
       addIssue(
         issues,
         "incomplete",
@@ -2358,6 +2425,7 @@ function classifyExecution(
   ): boolean => {
     let validPair = false;
     for (const [caseId, initialMatch] of initial) {
+      if (isPassingCompanion(initialMatch)) continue;
       const repairedMatch = repaired.get(caseId);
       if (!repairedMatch) {
         addIssue(issues, "not-run", `${label} repaired run is missing: ${caseId}`);
@@ -2437,8 +2505,27 @@ function classifyExecution(
   };
   const diagnosticPair = validatePairs(diagnosticInitial, diagnosticRepaired, "Diagnostic", true);
   const naturalPair = validatePairs(naturalFailure, naturalRepaired, "Learner C09", false);
-  const c09Complete = diagnosticPair || naturalPair;
-  if (!c09Complete)
+  let passingCompanionsComplete = true;
+  for (const [caseId, initialMatch] of naturalFailure) {
+    if (!isPassingCompanion(initialMatch)) continue;
+    const row = executionRowForReceipt(workbook, caseId, initialMatch.receipt);
+    if (!row) {
+      addIssue(issues, "incomplete", `Learner C09 initial Pass Workbook row is missing: ${caseId}`);
+      passingCompanionsComplete = false;
+    } else if (
+      (row.result ?? "").trim() !== "Pass" ||
+      !receiptContainsEvidence(root, initialMatch.executionCase, (row.evidence ?? "").trim())
+    ) {
+      addIssue(
+        issues,
+        "failure",
+        `Learner C09 initial Pass Workbook row must match its Receipt result and Evidence: ${caseId}`,
+      );
+      passingCompanionsComplete = false;
+    }
+  }
+  const c09Complete = diagnosticPair || (naturalPair && passingCompanionsComplete);
+  if (!diagnosticPair && !naturalPair)
     addIssue(
       issues,
       "not-run",

@@ -19,6 +19,16 @@ async function chooseCorrectAnswers(
   }
 }
 
+async function completeQuiz(
+  page: import("@playwright/test").Page,
+  moduleId: string,
+): Promise<void> {
+  await page.goto(`/docs/curriculum/ai-assisted-qa/quizzes/${moduleId}.html`);
+  await page.getByRole("button", { name: "回答を始める" }).click();
+  await chooseCorrectAnswers(page, readQuiz(moduleId));
+  await page.getByRole("button", { name: "結果を確認" }).click();
+}
+
 function readQuiz(moduleId: string): { questions: { correct_value: string }[] } {
   return JSON.parse(
     fs.readFileSync(
@@ -166,6 +176,35 @@ test.describe("AI協働QAの公開クイズ画面", () => {
     await expect(restored).toContainText("本人確認済み");
   });
 
+  test("同じ理解ノードの本人確認をすべての学習項目に反映する", async ({ page }) => {
+    await page.goto("/docs/curriculum/ai-assisted-qa/objectives.html");
+    for (const id of ["M00-01", "M00-04"]) {
+      await page.locator(`[data-objective-id="${id}"] summary`).click();
+    }
+    const buttons = page.locator('[data-knowledge-id="K-M00-01"]');
+    await expect(buttons).toHaveCount(2);
+    await buttons.first().click();
+    await expect(buttons.last()).toHaveAttribute("aria-pressed", "true");
+    await expect(buttons.last()).toContainText("本人確認済み");
+    await buttons.last().click();
+    await expect(buttons.first()).toHaveAttribute("aria-pressed", "false");
+    await expect(buttons.first()).toContainText("未確認");
+  });
+
+  test("学習マップの演習手順から各モジュールのWeb演習へ移動する", async ({ page }) => {
+    for (const moduleId of moduleIds) {
+      await page.goto("/docs/curriculum/ai-assisted-qa/objectives.html");
+      const section = page.locator(`section#${moduleId}`);
+      await section.locator("summary").first().click();
+      const link = section.getByRole("link", { name: "演習手順" }).first();
+      const target = `/docs/curriculum/ai-assisted-qa/modules/${moduleId}/exercise.html`;
+      await expect(link).toHaveAttribute("href", target);
+      await link.click();
+      await expect(page).toHaveURL(target);
+      await expect(page.locator(".module-sections [aria-current='page']")).toHaveText("演習");
+    }
+  });
+
   test("M00/M01/M03/M05の教材とクイズをdesktop/mobileで撮影する", async ({ page }) => {
     const screenshotDirectory = path.join(repositoryRoot, "output", "playwright", "ai-assisted-qa");
     fs.mkdirSync(screenshotDirectory, { recursive: true });
@@ -261,15 +300,100 @@ test.describe("AI協働QAの公開クイズ画面", () => {
     await expect(page.locator('input[type="radio"]:checked')).toHaveCount(0);
   });
 
+  test("再挑戦で対象モジュールの回答と学習マップの得点だけをリセットする", async ({ page }) => {
+    await completeQuiz(page, "M00");
+    const map = "/docs/curriculum/ai-assisted-qa/objectives.html";
+    const score = page.locator("#M00 [data-knowledge-quiz]").filter({ hasText: "問正解" });
+    await page.goto(map);
+    expect(await score.count()).toBeGreaterThan(0);
+    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M00.html");
+    await page.getByRole("button", { name: "このクイズを最初からやり直す" }).click();
+    expect(await page.evaluate(() => localStorage.getItem("ai-assisted-qa-quiz:M00"))).toBeNull();
+    expect(
+      await page.evaluate(() => localStorage.getItem("ai-assisted-qa-quiz-history:M00")),
+    ).not.toBeNull();
+    await page.goto(map);
+    await expect(score).toHaveCount(0);
+  });
+
+  test("学習マップだけ保存できない場合も再挑戦の回答は再開できる", async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key === "ai-assisted-qa-knowledge-quiz:M05") {
+          throw new DOMException("Storage quota exceeded", "QuotaExceededError");
+        }
+        return original.call(this, key, value);
+      };
+    });
+    await completeQuiz(page, "M05");
+    await page.getByRole("button", { name: "このクイズを最初からやり直す" }).click();
+    await page.getByRole("button", { name: "回答を始める" }).click();
+    await page.getByRole("radio").first().check();
+    await page.reload();
+    const resume = page.getByRole("button", { name: "続きから再開（第1問）" });
+    await expect(resume).toBeVisible();
+    await resume.click();
+    await expect(page.getByRole("radio").first()).toBeChecked();
+  });
+
+  test("学習マップの得点が壊れていても途中からやり直した回答を再開できる", async ({ page }) => {
+    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M05.html");
+    await page.getByRole("button", { name: "回答を始める" }).click();
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "次へ" }).click();
+    await page.evaluate(() => localStorage.setItem("ai-assisted-qa-knowledge-quiz:M05", "{"));
+    await page.reload();
+    await page.getByRole("button", { name: "最初からやり直す", exact: true }).click();
+    await page.getByRole("radio").nth(1).check();
+    await page.reload();
+    await page.getByRole("button", { name: "続きから再開（第1問）" }).click();
+    await expect(page.getByRole("radio").nth(1)).toBeChecked();
+  });
+
+  test("再挑戦の直前に別版で保存された回答を上書きしない", async ({ page }) => {
+    await completeQuiz(page, "M05");
+    const other = JSON.stringify({
+      revision: "another-version",
+      answers: { "M05-Q01": "C" },
+      currentIndex: 1,
+      resultStatus: "in_progress",
+    });
+    await page.evaluate((value) => localStorage.setItem("ai-assisted-qa-quiz:M05", value), other);
+    await page.getByRole("button", { name: "このクイズを最初からやり直す" }).click();
+    await page.getByRole("button", { name: "回答を始める" }).click();
+    await page.getByRole("radio").first().check();
+    expect(await page.evaluate(() => localStorage.getItem("ai-assisted-qa-quiz:M05"))).toBe(other);
+  });
+
+  test("クイズデータの読込中は開始できず、検証後の最初の操作で開始する", async ({ page }) => {
+    const start = page.getByRole("button", { name: "回答を始める" });
+    let disabledDuringLoad = false;
+    await page.route("**/M03.json", async (route) => {
+      disabledDuringLoad = await start.isDisabled();
+      await route.continue();
+    });
+    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M03.html");
+    await start.click();
+    await expect(page.getByRole("radio").first()).toBeVisible();
+    expect(disabledDuringLoad).toBe(true);
+  });
+
   test("未回答の問題を飛ばせない", async ({ page }) => {
     const quiz = readQuiz("M03");
     await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M03.html");
     await page.getByRole("button", { name: "回答を始める" }).click();
     await page.getByRole("button", { name: "次へ" }).click();
-    await expect(
-      page.getByRole("alert").filter({ hasText: "回答を1つ選んでから進んでください" }),
-    ).toBeVisible();
+    const error = page.getByRole("alert").filter({ hasText: "回答を1つ選んでから進んでください" });
+    await expect(error).toBeVisible();
     await expect(page.getByText(`第1問 / 全${quiz.questions.length}問`)).toBeVisible();
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "次へ" }).click();
+    await page.getByRole("button", { name: "次へ" }).click();
+    await expect(error).toBeVisible();
+    await page.getByRole("button", { name: "前へ" }).click();
+    await expect(page.getByRole("radio").first()).toBeChecked();
+    await expect(error).toBeHidden();
   });
 
   test("クイズのJSON版が変わると保存回答を引き継がない", async ({ page }) => {
@@ -294,7 +418,7 @@ test.describe("AI協働QAの公開クイズ画面", () => {
   });
 
   test("旧版の回答を退避してからのみ、新版の保存を始める", async ({ page }) => {
-    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M05.html");
+    await page.goto("/docs/curriculum/ai-assisted-qa/objectives.html");
     const oldAnswer = JSON.stringify({
       revision: "outdated-version",
       answers: { "M05-Q01": "A" },
@@ -305,7 +429,7 @@ test.describe("AI協働QAの公開クイズ画面", () => {
       (value) => localStorage.setItem("ai-assisted-qa-quiz:M05", value),
       oldAnswer,
     );
-    await page.reload();
+    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M05.html");
     await expect(
       page.getByRole("status").filter({ hasText: "旧版の履歴は同じブラウザ内に保存" }),
     ).toBeVisible();
@@ -322,7 +446,7 @@ test.describe("AI協働QAの公開クイズ画面", () => {
   });
 
   test("旧回答の退避に失敗すると旧回答を維持し、新版で上書きしない", async ({ page }) => {
-    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M05.html");
+    await page.goto("/docs/curriculum/ai-assisted-qa/objectives.html");
     const oldAnswer = JSON.stringify({
       revision: "outdated-version",
       answers: { "M05-Q01": "C" },
@@ -335,14 +459,16 @@ test.describe("AI協働QAの公開クイズ画面", () => {
     );
     await page.addInitScript(() => {
       const originalSetItem = Storage.prototype.setItem;
+      let failArchive = true;
       Storage.prototype.setItem = function (key, value) {
-        if (key === "ai-assisted-qa-quiz-history:M05") {
+        if (failArchive && key === "ai-assisted-qa-quiz-history:M05") {
+          failArchive = false;
           throw new DOMException("Storage quota exceeded", "QuotaExceededError");
         }
         return originalSetItem.call(this, key, value);
       };
     });
-    await page.reload();
+    await page.goto("/docs/curriculum/ai-assisted-qa/quizzes/M05.html");
     await expect(
       page.getByRole("status").filter({ hasText: "旧版の回答を退避できないため" }),
     ).toBeVisible();
@@ -351,6 +477,14 @@ test.describe("AI協働QAの公開クイズ画面", () => {
     );
     await page.getByRole("button", { name: "回答を始める" }).click();
     await page.locator('input[type="radio"]').first().check();
+    expect(await page.evaluate(() => localStorage.getItem("ai-assisted-qa-quiz:M05"))).toBe(
+      oldAnswer,
+    );
+    await chooseCorrectAnswers(page, readQuiz("M05"));
+    await page.getByRole("button", { name: "結果を確認" }).click();
+    await page.getByRole("button", { name: "このクイズを最初からやり直す" }).click();
+    await page.getByRole("button", { name: "回答を始める" }).click();
+    await expect(page.getByRole("radio").first()).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("ai-assisted-qa-quiz:M05"))).toBe(
       oldAnswer,
     );

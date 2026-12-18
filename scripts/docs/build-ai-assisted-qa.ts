@@ -364,7 +364,7 @@ function loadPublicLearningObjectives(rootDir: string): LearningObjective[] {
 }
 
 const OBJECTIVE_MAP_CSS = "\n.knowledge-list{margin:.7rem 0 1.25rem;padding-left:1.1rem}.knowledge-list li{margin:.7rem 0;padding:.7rem .85rem;border:1px solid #cbd5e1;border-radius:.5rem;list-style:none}.knowledge-list p{margin:.35rem 0}.knowledge-self-check{font:inherit;font-size:.85rem;cursor:pointer;padding:.35rem .6rem;border:1px solid #526b85;border-radius:.4rem;background:transparent;color:inherit}.knowledge-self-check[aria-pressed=\"true\"]{border-color:#167446}.knowledge-links a{margin-right:.85rem}.knowledge-summary{color:#445469;font-size:.85rem}.objective-module details{margin-top:.5rem}.objective-module summary{cursor:pointer;font-weight:600}.knowledge-status{display:block;margin:.4rem 0;font-size:.85rem}@media(max-width:36rem){.knowledge-list{padding-left:0}.knowledge-list li{padding:.6rem}.knowledge-self-check{max-width:100%;white-space:normal}}\n";
-const OBJECTIVE_MAP_JS = "(()=>{\nconst model=JSON.parse(document.getElementById(\"knowledge-map-data\").textContent);\nconst byId=new Map(model.nodes.map(node=>[node.id,node]));\nconst statusMessage=document.getElementById(\"knowledge-storage-status\");\nconst getSaved=(key)=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null;}catch{return null;}};\nconst refresh=(button)=>{\n  const node=byId.get(button.dataset.knowledgeId);\n  if(!node)return;\n  const entry=getSaved(\"ai-assisted-qa-knowledge:\"+node.id);\n  const current=entry&&entry.revision===node.revision&&entry.checked===true;\n  const stale=entry&&entry.revision!==node.revision;\n  button.setAttribute(\"aria-pressed\",current?\"true\":\"false\");\n  button.textContent=current?\"本人確認済み（正式評価ではありません）\":stale?\"定義が変更されました：再確認\":\"本人確認：未確認\";\n};\nfor(const button of document.querySelectorAll(\"button[data-knowledge-id]\")){\n  refresh(button);\n  button.addEventListener(\"click\",()=>{\n    const node=byId.get(button.dataset.knowledgeId);\n    if(!node)return;\n    const current=getSaved(\"ai-assisted-qa-knowledge:\"+node.id);\n    const checked=!(current&&current.revision===node.revision&&current.checked===true);\n    try{localStorage.setItem(\"ai-assisted-qa-knowledge:\"+node.id,JSON.stringify({revision:node.revision,checked,updated_at:new Date().toISOString()}));statusMessage.textContent=\"本人の確認状況をこのブラウザに保存しました。正式評価には影響しません。\";refresh(button);}\n    catch{statusMessage.textContent=\"このブラウザでは学習状況を保存できません。設定と空き容量を確認してください。\";}\n  });\n}\nconst scores=new Map();\nfor(const quiz of model.quizzes){\n const stored=getSaved(\"ai-assisted-qa-knowledge-quiz:\"+quiz.module);\n if(!stored||stored.revision!==quiz.revision||!stored.results)continue;\n for(const [id,value] of Object.entries(stored.results)){\n   if(!value||!Number.isInteger(value.correct)||!Number.isInteger(value.total)||value.correct<0||value.correct>value.total)continue;\n   const previous=scores.get(id)||{correct:0,total:0};\n   scores.set(id,{correct:previous.correct+value.correct,total:previous.total+value.total});\n }\n}\nfor(const node of model.nodes){\n for(const label of document.querySelectorAll('[data-knowledge-quiz=\"'+node.id+'\"]')){\n   const score=scores.get(node.id);\n   label.textContent=score?\"このブラウザのクイズ確認：\"+score.correct+\" / \"+score.total+\"問正解\":\"クイズ結果：未確認\";\n }\n}\n})();";
+const OBJECTIVE_MAP_JS = "(()=>{\nconst model=JSON.parse(document.getElementById(\"knowledge-map-data\").textContent);\nconst byId=new Map(model.nodes.map(node=>[node.id,node]));\nconst statusMessage=document.getElementById(\"knowledge-storage-status\");\nconst getSaved=(key)=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null;}catch{return null;}};\nconst refresh=(button)=>{\n  const node=byId.get(button.dataset.knowledgeId);\n  if(!node)return;\n  const entry=getSaved(\"ai-assisted-qa-knowledge:\"+node.id);\n  const current=entry&&entry.revision===node.revision&&entry.checked===true;\n  const stale=entry&&entry.revision!==node.revision;\n  button.setAttribute(\"aria-pressed\",current?\"true\":\"false\");\n  button.textContent=current?\"本人確認済み（正式評価ではありません）\":stale?\"定義が変更されました：再確認\":\"本人確認：未確認\";\n};\nconst buttons=document.querySelectorAll(\"button[data-knowledge-id]\");\nfor(const button of buttons){\n  refresh(button);\n  button.addEventListener(\"click\",()=>{\n    const node=byId.get(button.dataset.knowledgeId);\n    if(!node)return;\n    const current=getSaved(\"ai-assisted-qa-knowledge:\"+node.id);\n    const checked=!(current&&current.revision===node.revision&&current.checked===true);\n    try{localStorage.setItem(\"ai-assisted-qa-knowledge:\"+node.id,JSON.stringify({revision:node.revision,checked,updated_at:new Date().toISOString()}));statusMessage.textContent=\"本人の確認状況をこのブラウザに保存しました。正式評価には影響しません。\";for(const peer of buttons)if(peer.dataset.knowledgeId===node.id)refresh(peer);}\n    catch{statusMessage.textContent=\"このブラウザでは学習状況を保存できません。設定と空き容量を確認してください。\";}\n  });\n}\nconst scores=new Map();\nfor(const quiz of model.quizzes){\n const stored=getSaved(\"ai-assisted-qa-knowledge-quiz:\"+quiz.module);\n if(!stored||stored.revision!==quiz.revision||!stored.results)continue;\n for(const [id,value] of Object.entries(stored.results)){\n   if(!value||!Number.isInteger(value.correct)||!Number.isInteger(value.total)||value.correct<0||value.correct>value.total)continue;\n   const previous=scores.get(id)||{correct:0,total:0};\n   scores.set(id,{correct:previous.correct+value.correct,total:previous.total+value.total});\n }\n}\nfor(const node of model.nodes){\n for(const label of document.querySelectorAll('[data-knowledge-quiz=\"'+node.id+'\"]')){\n   const score=scores.get(node.id);\n   label.textContent=score?\"このブラウザのクイズ確認：\"+score.correct+\" / \"+score.total+\"問正解\":\"クイズ結果：未確認\";\n }\n}\n})();";
 
 function renderObjectiveMap(
   rootDir: string,
@@ -410,7 +410,7 @@ function renderObjectiveMap(
                 const fragment = node.review_path?.split("#")[1];
                 const lessonHref = `${COURSE_URL}/modules/${moduleId}/${fragment ? `#${encodeURIComponent(fragment)}` : ""}`;
                 const quizLinks = (questionIndex.get(node.id) ?? []).map((question) => `<a href="${COURSE_URL}/quizzes/${question.module}.html">${escapeHtml(question.id)}の確認クイズ</a>`).join("");
-                return `<li data-knowledge-node="${id}"><strong>${id}：${escapeHtml(node.title)}</strong><p>${escapeHtml(node.can_do ?? "")}</p><p class="knowledge-links"><a href="${escapeHtml(lessonHref)}">教材と復習先</a><a href="${COURSE_URL}/resources/training/ai-assisted-qa-course/exercises/${moduleId}/exercise.md">演習手順</a>${quizLinks}</p><small class="knowledge-status" data-knowledge-quiz="${id}">クイズ結果：未確認</small><button type="button" class="knowledge-self-check" data-knowledge-id="${id}" data-revision="${revision}" aria-pressed="false">本人確認：未確認</button></li>`;
+                return `<li data-knowledge-node="${id}"><strong>${id}：${escapeHtml(node.title)}</strong><p>${escapeHtml(node.can_do ?? "")}</p><p class="knowledge-links"><a href="${escapeHtml(lessonHref)}">教材と復習先</a><a href="${escapeHtml(exercisePageUrl(moduleId))}">演習手順</a>${quizLinks}</p><small class="knowledge-status" data-knowledge-quiz="${id}">クイズ結果：未確認</small><button type="button" class="knowledge-self-check" data-knowledge-id="${id}" data-revision="${revision}" aria-pressed="false">本人確認：未確認</button></li>`;
               }).join("");
               return `<li data-objective-id="${escapeHtml(objective.id)}"><strong>${escapeHtml(objective.id)} · ${escapeHtml(objective.level)}</strong><p>${escapeHtml(objective.summary)}</p><details><summary>理解ノード（${nodes.length}件）</summary><ul class="knowledge-list">${details}</ul></details></li>`;
             })
@@ -522,7 +522,7 @@ function quizHtml(
   const progress = moduleProgressHtml(moduleId, navigation);
   const pager = modulePagerHtml(moduleId, navigation, "quiz");
   const contentsNavigation = `<nav class="toc" aria-label="このページの項目" tabindex="0"><strong>このページ</strong><ul><li><a href="#start-title">取り組み方</a></li><li><a href="#question-title">問題に回答</a></li><li><a href="#result-title">結果と復習</a></li><li><a href="${COURSE_URL}/modules/${escapedModuleId}/">教材本文</a></li><li><a href="${COURSE_URL}/objectives.html">学習項目マップ</a></li></ul></nav>`;
-  const documentBody = `<div class="document-body">${progress}${moduleTabsHtml(moduleId, "quiz")}<h1>${escapedModuleId}の確認クイズ</h1><p>${escapedTitle}</p><p>全${questionCount}問です。各問で最も適切な答えを1つ選び、「次へ」で進みます。前の問題に戻って回答を見直せます。全問に回答すると、正誤・選択肢ごとの理由・教材の復習先が表示されます。</p><p id="storage-message" role="status" aria-live="polite"></p><div id="quiz-error" role="alert" hidden></div><section id="start-panel" aria-labelledby="start-title"><h2 id="start-title">取り組み方</h2><p>まず本文の例を思い出し、選択肢を比べてください。途中でページを閉じても、同じブラウザーで同じ教材版を開けば回答を再開できます。</p><button id="start-button" type="button">回答を始める</button><button id="resume-button" type="button" hidden>続きから再開</button><button id="restart-start-button" type="button" hidden>最初からやり直す</button></section><section id="question-panel" aria-labelledby="question-title" hidden><p id="progress" role="status" aria-live="polite"></p><form id="answer-form"><fieldset><legend id="question-title"></legend><div id="choices"></div></fieldset><p id="answer-error" role="alert" hidden>回答を1つ選んでから進んでください。</p><div class="quiz-controls"><button id="previous-button" type="button">前へ</button><button id="next-button" type="button">次へ</button><button id="finish-button" type="button" disabled>結果を確認</button></div></form></section><section id="result-panel" aria-labelledby="result-title" hidden><h2 id="result-title">結果</h2><p id="score" role="status" aria-live="polite"></p><div id="results"></div><p>クイズの得点だけで正式な修了を判定しません。間違えた項目は教材を読み直し、別条件の演習でも説明できるか確かめてください。</p><button id="retry-button" type="button">このクイズを最初からやり直す</button></section>${pager}</div>`;
+  const documentBody = `<div class="document-body">${progress}${moduleTabsHtml(moduleId, "quiz")}<h1>${escapedModuleId}の確認クイズ</h1><p>${escapedTitle}</p><p>全${questionCount}問です。各問で最も適切な答えを1つ選び、「次へ」で進みます。前の問題に戻って回答を見直せます。全問に回答すると、正誤・選択肢ごとの理由・教材の復習先が表示されます。</p><p id="storage-message" role="status" aria-live="polite"></p><div id="quiz-error" role="alert" hidden></div><section id="start-panel" aria-labelledby="start-title"><h2 id="start-title">取り組み方</h2><p>まず本文の例を思い出し、選択肢を比べてください。途中でページを閉じても、同じブラウザーで同じ教材版を開けば回答を再開できます。</p><button id="start-button" type="button" disabled>回答を始める</button><button id="resume-button" type="button" hidden>続きから再開</button><button id="restart-start-button" type="button" hidden>最初からやり直す</button></section><section id="question-panel" aria-labelledby="question-title" hidden><p id="progress" role="status" aria-live="polite"></p><form id="answer-form"><fieldset><legend id="question-title"></legend><div id="choices"></div></fieldset><p id="answer-error" role="alert" hidden>回答を1つ選んでから進んでください。</p><div class="quiz-controls"><button id="previous-button" type="button">前へ</button><button id="next-button" type="button">次へ</button><button id="finish-button" type="button" disabled>結果を確認</button></div></form></section><section id="result-panel" aria-labelledby="result-title" hidden><h2 id="result-title">結果</h2><p id="score" role="status" aria-live="polite"></p><div id="results"></div><p>クイズの得点だけで正式な修了を判定しません。間違えた項目は教材を読み直し、別条件の演習でも説明できるか確かめてください。</p><button id="retry-button" type="button">このクイズを最初からやり直す</button></section>${pager}</div>`;
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="quiz-revision" content="${escapedRevision}"><title>${escapedModuleId}の確認クイズ — AI協働テスト自動化カリキュラム</title><link rel="stylesheet" href="quiz.css"><script src="quiz.js" defer></script></head><body data-module-id="${escapedModuleId}" data-quiz-file="${escapedModuleId}.json" data-revision="${escapedRevision}"><header><div class="brand"><a href="${COURSE_URL}/">AI協働テスト自動化カリキュラム</a> · <a href="${COURSE_URL}/objectives.html">学習項目マップ</a> · <a href="/docs/curriculum/">旧カリキュラム</a></div></header><main>${pageNavigation}${mobileNavigation}<article>${contentsNavigation}${documentBody}</article></main></body></html>\n`;
 }
 
@@ -541,6 +541,7 @@ const QUIZ_JS = `(async()=>{
   const quizFile=body.dataset.quizFile;
   const revision=body.dataset.revision;
   const storageKey="ai-assisted-qa-quiz:"+moduleId;
+  const scoreKey="ai-assisted-qa-knowledge-quiz:"+moduleId;
   const byId=(id)=>document.getElementById(id);
   const startPanel=byId("start-panel"),questionPanel=byId("question-panel"),resultPanel=byId("result-panel");
   const errorBox=byId("quiz-error"),storageMessage=byId("storage-message");
@@ -549,7 +550,22 @@ const QUIZ_JS = `(async()=>{
   const showError=(message)=>{setText(errorBox,message);errorBox.hidden=false;};
   const clearError=()=>{errorBox.hidden=true;errorBox.textContent="";};
   const allAnswered=()=>quiz.questions.every((question)=>["A","B","C","D"].includes(state.answers[question.id]));
-  const saveState=()=>{if(!storageAvailable)return;try{localStorage.setItem(storageKey,JSON.stringify({revision,answers:state.answers,currentIndex:state.currentIndex,resultStatus:state.resultStatus}));}catch{storageAvailable=false;setText(storageMessage,"このブラウザでは回答を保存できません。ページを閉じると回答を再開できない場合があります。");}};
+  const readSaved=(key)=>JSON.parse(localStorage.getItem(key)||"null");
+  const saveState=()=>{
+    if(!storageAvailable)return;
+    try{
+      const saved=readSaved(storageKey);
+      if(saved&&saved.revision!==revision){
+        storageAvailable=false;
+        setText(storageMessage,"別の版で保存された回答を保持するため、今回の回答は保存しません。");
+        return;
+      }
+      localStorage.setItem(storageKey,JSON.stringify({revision,answers:state.answers,currentIndex:state.currentIndex,resultStatus:state.resultStatus}));
+    }catch{
+      storageAvailable=false;
+      setText(storageMessage,"このブラウザでは回答を保存できません。ページを閉じると回答を再開できない場合があります。");
+    }
+  };
   const setPanel=(name)=>{startPanel.hidden=name!=="start";questionPanel.hidden=name!=="question";resultPanel.hidden=name!=="result";};
   const safeHref=(reference)=>{
     if(reference.startsWith("https://"))return reference;
@@ -582,6 +598,7 @@ const QUIZ_JS = `(async()=>{
   };
   const renderQuestion=()=>{
     clearError();
+    byId("answer-error").hidden=true;
     const question=quiz.questions[state.currentIndex];
     setText(byId("progress"),"第"+(state.currentIndex+1)+"問 / 全"+quiz.questions.length+"問");
     setText(byId("question-title"),question.question);
@@ -619,11 +636,20 @@ const QUIZ_JS = `(async()=>{
       const review=document.createElement("p");const reviewLink=document.createElement("a");reviewLink.href=safeHref(question.review_path);reviewLink.textContent="教材の復習先";review.append(reviewLink);section.append(review);
       results.append(section);
     }
-    if(storageAvailable){try{localStorage.setItem("ai-assisted-qa-knowledge-quiz:"+moduleId,JSON.stringify({revision,results:knowledgeScores}));}catch{storageAvailable=false;}}
+    if(storageAvailable){
+      try{localStorage.setItem(scoreKey,JSON.stringify({revision,results:knowledgeScores}));}
+      catch{setText(storageMessage,"学習マップにクイズ結果を保存できませんでした。");}
+    }
     const percentage=Math.round(score/quiz.questions.length*100);
     setText(byId("score"),score+" / "+quiz.questions.length+"問正解（"+percentage+"%）");setPanel("result");
   };
   const begin=()=>{state.resultStatus="in_progress";saveState();renderQuestion();};
+  const resetQuiz=()=>{
+    state={answers:{},currentIndex:0,resultStatus:"in_progress"};
+    if(!storageAvailable)return;
+    try{if(readSaved(scoreKey)?.revision===revision)localStorage.removeItem(scoreKey);}
+    catch{setText(storageMessage,"学習マップのクイズ結果をリセットできませんでした。");}
+  };
   try{
     const response=await fetch(quizFile);
     if(!response.ok)throw new Error("クイズデータを読み込めませんでした。ページを再読み込みしてください。");
@@ -633,7 +659,7 @@ const QUIZ_JS = `(async()=>{
     for(const question of quiz.questions){if(!Array.isArray(question.options)||question.options.length!==4||!question.options.some((option)=>option.value===question.correct_value))throw new Error("問題または選択肢に不整合があります。");}
     const actualRevision=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",quizBytes)),(byte)=>byte.toString(16).padStart(2,"0")).join("");
     if(actualRevision!==revision)throw new Error("教材とクイズデータの版が一致しません。ページを再読み込みしてください。");
-    let saved=null;try{const raw=localStorage.getItem(storageKey);if(raw)saved=JSON.parse(raw);}catch{storageAvailable=false;}
+    let saved=null;try{saved=readSaved(storageKey);}catch{storageAvailable=false;}
     if(saved&&saved.revision!==revision){
       let archived=false;
       try{
@@ -661,11 +687,37 @@ const QUIZ_JS = `(async()=>{
     if(!storageAvailable&&!storageMessage.textContent)setText(storageMessage,"このブラウザでは再開用の保存ができません。回答・結果は表示できますが、ページを閉じると回答は保持されません。");
     byId("start-button").addEventListener("click",begin);
     byId("resume-button").addEventListener("click",renderQuestion);
-    byId("restart-start-button").addEventListener("click",()=>{state={answers:{},currentIndex:0,resultStatus:"in_progress"};begin();});
+    byId("restart-start-button").addEventListener("click",()=>{resetQuiz();begin();});
     byId("previous-button").addEventListener("click",()=>{if(state.currentIndex>0){state.currentIndex--;saveState();renderQuestion();}});
     byId("next-button").addEventListener("click",()=>{const question=quiz.questions[state.currentIndex];if(!state.answers[question.id]){byId("answer-error").hidden=false;byId("choices").querySelector("input")?.focus();return;}state.currentIndex++;saveState();renderQuestion();});
-    byId("finish-button").addEventListener("click",()=>{if(!allAnswered()){byId("answer-error").hidden=false;return;}state.resultStatus="completed";saveState();try{const archiveKey="ai-assisted-qa-quiz-history:"+moduleId;const history=JSON.parse(localStorage.getItem(archiveKey)||"[]");if(Array.isArray(history)){history.push({revision,answers:{...state.answers},resultStatus:"completed",completed_at:new Date().toISOString()});localStorage.setItem(archiveKey,JSON.stringify(history));}}catch{}renderResults();});
-    byId("retry-button").addEventListener("click",()=>{state={answers:{},currentIndex:0,resultStatus:"in_progress"};try{localStorage.removeItem(storageKey);}catch{}byId("start-button").hidden=false;byId("resume-button").hidden=true;byId("restart-start-button").hidden=true;setPanel("start");byId("start-button").focus();});
+    byId("finish-button").addEventListener("click",()=>{
+      if(!allAnswered()){byId("answer-error").hidden=false;return;}
+      state.resultStatus="completed";saveState();
+      if(storageAvailable){
+        try{
+          const archiveKey="ai-assisted-qa-quiz-history:"+moduleId;
+          const history=JSON.parse(localStorage.getItem(archiveKey)||"[]");
+          if(Array.isArray(history)){
+            history.push({revision,answers:{...state.answers},resultStatus:"completed",completed_at:new Date().toISOString()});
+            localStorage.setItem(archiveKey,JSON.stringify(history));
+          }
+        }catch{}
+      }
+      renderResults();
+    });
+    byId("retry-button").addEventListener("click",()=>{
+      if(storageAvailable){
+        try{if(readSaved(storageKey)?.revision===revision)localStorage.removeItem(storageKey);}
+        catch{
+          storageAvailable=false;
+          setText(storageMessage,"保存した回答をリセットできませんでした。今回の回答は保存しません。");
+        }
+      }
+      resetQuiz();
+      byId("start-button").hidden=false;byId("resume-button").hidden=true;byId("restart-start-button").hidden=true;
+      setPanel("start");byId("start-button").focus();
+    });
+    byId("start-button").disabled=false;
     if(state.resultStatus==="completed"&&allAnswered())renderResults();
   }catch(error){showError(error instanceof Error?error.message:"クイズを表示できませんでした。");startPanel.hidden=true;questionPanel.hidden=true;resultPanel.hidden=true;}
 })();`;
