@@ -1,0 +1,114 @@
+{
+  "admin_order_formal_case": {
+    "authority": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-orders.md#L23",
+    "observed": {
+      "headers": [
+        "注文番号",
+        "顧客",
+        "状態",
+        "商品数",
+        "合計",
+        "作成日時"
+      ],
+      "rowCount": 5
+    },
+    "platform": "管理WebのChromiumデスクトップ。タブレット実観測への転用なし",
+    "scope_of_cause": "固定版管理一覧DTOと表示が注文状態だけ。別フィールド追加の是非や「配送なし」表現は未決定。",
+    "source": [
+      "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/src/application/contracts/orders.ts#L119-L132",
+      "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/src/infrastructure/database/dexie/order-review-repositories.ts#L192-L211",
+      "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/src/presentation/pages/admin-operations-pages.tsx#L423-L445"
+    ],
+    "visual_convention": "参照画像も共通状態列を示すが、本文要求の情報欠落を上書きしない"
+  },
+  "admin_selection_aux_case": {
+    "authoritative_scope": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L63-L67",
+    "auxiliary_source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/05_ui/ui_specifications.md#L186",
+    "hidden_product_mutation": "未試験。一括実行の対象は表示中state.value.itemsとの交差に絞る実装なので、非表示行を誤更新したという主張はしない。",
+    "interpretation": "正式本文はフィルター後の状態と一括操作表示を要求するが、表示外選択の解除や無効化を明示しない。補助仕様と既存XFAILを正式基準に昇格しない。",
+    "source": [
+      "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/src/presentation/pages/admin-product-pages.tsx#L67-L92",
+      "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/src/presentation/pages/admin-product-pages.tsx#L199-L214"
+    ]
+  },
+  "customer_case": {
+    "authority": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L220",
+    "quality_state": "独立再試行およびowner最終照合待ち。通常のChrome一次失敗は保持。Android合否は未確認。"
+  },
+  "defect_cli_sha256": "f5aea1213e8fca4fb5234be14e0cc8a95c4791f4a4cf6a9836b9c3ecd1fb0ca5",
+  "external_issue_created": false,
+  "fix_verified": false,
+  "overall_gate_completed": false,
+  "product_revision": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "results": [
+    {
+      "candidate_id": "ADM-F01",
+      "candidate_ref": "DEFC-12cc5208f47be1612550ce79dba7ba00e414ca72",
+      "candidate_state": "ready_for_external_handoff",
+      "input_sha256": "1c3c7ed5bb971ae6622a4b5439c638766c2f1d5803839ce55c156c2c9054f369",
+      "owner_gate": "ready",
+      "raw_test": {
+        "attempt": 1,
+        "case_id": "6751046a25876bf62ae9-f55e17902060f6951156",
+        "owner_final_outcome": "unexpected",
+        "project": "cross-role-chromium",
+        "runner_result": "failed",
+        "started_utc": "2026-12-18T07:28:36.811Z"
+      },
+      "reasons": [],
+      "result_sha256": "158f25a197e8511c2331d24abfac7c7bd5cd3961e17416788a5ec796c25db258"
+    },
+    {
+      "candidate_id": "ADM-F02",
+      "candidate_ref": "DEFC-325a5e3cf3b87c8279741c0a6e17e01d8e238dec",
+      "candidate_state": "needs_spec_basis",
+      "input_sha256": "61286bfcfdd0eb15ea99899aa3cef60292a33d7cbb5429288a747e639638317b",
+      "owner_gate": "returned",
+      "raw_test": {
+        "attempt": 1,
+        "case_id": "aee3701918afea7ba645-52951b06a73fec33c097",
+        "owner_final_outcome": "expected",
+        "project": "cross-role-chromium",
+        "runner_result": "failed",
+        "started_utc": "2026-12-18T07:32:57.722Z"
+      },
+      "reasons": [
+        "expected_result_basis_missing"
+      ],
+      "result_sha256": "aa3f8b5dd9a290253fcdc5ed85009db0415be0461c16da4fca3e1064f88fbb93"
+    },
+    {
+      "candidate_id": "CUST-FIND-001",
+      "candidate_ref": "DEFC-eab5dac3416401dc7c37d4cb2cd04bf62056e22b",
+      "candidate_state": "needs_owner_analysis",
+      "input_sha256": "a88332f71c39a025678f0471dea79456a1918b31959a4319868a198e87b57bd4",
+      "owner_gate": "returned",
+      "raw_test": {
+        "attempt": 1,
+        "case_id": "a47e7b5d353475863a75-a74a5ed2325d360daa0f",
+        "owner_final_outcome": "unexpected",
+        "project": "customer-supplemental-chromium",
+        "runner_result": "failed",
+        "started_utc": "2026-12-18T07:38:13.205Z"
+      },
+      "reasons": [
+        "source_result_not_finalized",
+        "cause_unconfirmed"
+      ],
+      "result_sha256": "ce1ce9e09e707b70b98d7a4067b70a8dfb54d931a524ba90f5bdba2e4ee0f196"
+    }
+  ],
+  "skills_revision": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "verified_readbacks": {
+    "admin_browser_report_sha256": "7f66167d6c3ba9d5563a9e701e686a91ae317dd2bb952258b2b308fdbca8b932",
+    "admin_bundle_manifest_sha256": "ed93942a658814d884d6aa26fc3d11ea0c5b73cf70840278869b365f854d3c28",
+    "admin_case_ledger_sha256": "0f78d0c9bed01d8b95003d19ed0bd5c033b5312533d3f1e5b437fb8790bd9328",
+    "admin_entry_js_sha256": "137918a59f080645e95e1b6b7a7ae0774ba81b5272a4eb6a2a000a47dd95e518",
+    "admin_index_sha256": "abdf1fd2b00c2460cf3638bf1f4858753a874e889c6939b1328c4517fb337022",
+    "admin_owned_test_server_cleanup_verified": true,
+    "admin_result_brief_sha256": "2a818952d6eb0c6ab5aec540f11ef297f613fd883c0e4b2b49999f0131883ee0",
+    "customer_browser_build_proof_sha256": "aac45422a62d74fb9072b1d9c6a28248d63779cc70410e6cf4d8b33660e32cc9",
+    "customer_first_browser_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+    "customer_followup_results_verified": false
+  }
+}
