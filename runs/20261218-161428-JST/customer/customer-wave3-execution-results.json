@@ -1,0 +1,306 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "runs": {
+    "wave3": {
+      "planned_collection_sha256": "27d0472145b1440132915b8291d784a82e60ab730591c8405863bb5796cb21a4",
+      "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+      "browser_proof": {
+        "buildSha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "browserVersion": "151.0.7922.34",
+        "mode": "automation",
+        "target": "loopback"
+      },
+      "raw_stats": {
+        "startTime": "2026-12-18T07:51:41.015Z",
+        "duration": 55750.020000000004,
+        "expected": 11,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "exit": 1,
+      "cleanup": "PASS: owned server stopped, fixture contexts per test, isolated endpoint unreachable"
+    },
+    "wave3-retest": {
+      "planned_collection_sha256": "af0989e59ae349deb0b9639c24288145c090a5e8a8e3780de4cc16468b4cf10d",
+      "raw_report_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+      "browser_proof": {
+        "buildSha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "browserVersion": "151.0.7922.34",
+        "mode": "automation",
+        "target": "loopback"
+      },
+      "raw_stats": {
+        "startTime": "2026-12-18T07:52:57.918Z",
+        "duration": 16277.936000000002,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "exit": 1,
+      "cleanup": "PASS: owned server stopped, fixture contexts per test, isolated endpoint unreachable"
+    }
+  },
+  "first_and_retest_history": {
+    "TC-CUST-W3-004": [
+      {
+        "tc_id": "TC-CUST-W3-004",
+        "title": "TC-CUST-W3-004: 大規模商品一覧の先頭・次・最終ページ",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 7,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-008-QUERY": [
+      {
+        "tc_id": "TC-CUST-W3-008-QUERY",
+        "title": "TC-CUST-W3-008-QUERY: 商品コード検索・未一致・条件見直し",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 32,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-008-SUGGEST": [
+      {
+        "tc_id": "TC-CUST-W3-008-SUGGEST",
+        "title": "TC-CUST-W3-008-SUGGEST: 1文字と2文字のサジェスト・選択遷移",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 44,
+        "phase": "wave3",
+        "outcome": "unexpected",
+        "reporter_attempt_status": "failed",
+        "status": "FAIL",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      },
+      {
+        "tc_id": "TC-CUST-W3-008-SUGGEST",
+        "title": "TC-CUST-W3-008-SUGGEST: 1文字と2文字のサジェスト・選択遷移",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 44,
+        "phase": "wave3-retest",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-009": [
+      {
+        "tc_id": "TC-CUST-W3-009",
+        "title": "TC-CUST-W3-009: カテゴリ絞り込みと通常会員ランクによる集合差",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 60,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-011": [
+      {
+        "tc_id": "TC-CUST-W3-011",
+        "title": "TC-CUST-W3-011: 同じ合成メールの通常登録を拒否",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 76,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-012-regular-member": [
+      {
+        "tc_id": "TC-CUST-W3-012-regular-member",
+        "title": "TC-CUST-W3-012-regular-member: 本人のアカウント状態・会員ランク・送料",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 95,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-012-gold-member": [
+      {
+        "tc_id": "TC-CUST-W3-012-gold-member",
+        "title": "TC-CUST-W3-012-gold-member: 本人のアカウント状態・会員ランク・送料",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 95,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-012-platinum-member": [
+      {
+        "tc_id": "TC-CUST-W3-012-platinum-member",
+        "title": "TC-CUST-W3-012-platinum-member: 本人のアカウント状態・会員ランク・送料",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 95,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-023-LIST": [
+      {
+        "tc_id": "TC-CUST-W3-023-LIST",
+        "title": "TC-CUST-W3-023-LIST: 注文番号と表示合計が本人詳細に一致",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 107,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-023-TIMELINE": [
+      {
+        "tc_id": "TC-CUST-W3-023-TIMELINE",
+        "title": "TC-CUST-W3-023-TIMELINE: 一覧で配送の複数時点の進捗を確認できる",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 120,
+        "phase": "wave3",
+        "outcome": "unexpected",
+        "reporter_attempt_status": "failed",
+        "status": "FAIL",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      },
+      {
+        "tc_id": "TC-CUST-W3-023-TIMELINE",
+        "title": "TC-CUST-W3-023-TIMELINE: 一覧で配送の複数時点の進捗を確認できる",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 120,
+        "phase": "wave3-retest",
+        "outcome": "unexpected",
+        "reporter_attempt_status": "failed",
+        "status": "FAIL",
+        "raw_report_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-026": [
+      {
+        "tc_id": "TC-CUST-W3-026",
+        "title": "TC-CUST-W3-026: 本人の合成レビューを削除し同じ明細へ再投稿不可",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 132,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-027": [
+      {
+        "tc_id": "TC-CUST-W3-027",
+        "title": "TC-CUST-W3-027: Guideの会員特典と主要フローの説明",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 151,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ],
+    "TC-CUST-W3-028": [
+      {
+        "tc_id": "TC-CUST-W3-028",
+        "title": "TC-CUST-W3-028: 通常拒否画面から安全なホームに実移動",
+        "raw_project": "customer-supplemental-chromium",
+        "raw_file": "customer.spec.ts",
+        "test_definition_line": 161,
+        "phase": "wave3",
+        "outcome": "expected",
+        "reporter_attempt_status": "passed",
+        "status": "PASS",
+        "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+        "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      }
+    ]
+  },
+  "logical_case_latest_counts": {
+    "PASS": 12,
+    "FAIL": 1
+  },
+  "source_comparison": {
+    "passed": true,
+    "additional_source_diff_count": 0,
+    "sha256": "a9b476d4578946b7237ef366ba45d2c7415e0835730004c6e0595d139cf9c204"
+  },
+  "promoted_or_failed_independent_rows": [
+    "SCREEN-STOREFRONT-PRODUCT-LIST-A01-02",
+    "SCREEN-STOREFRONT-SEARCH-A01-01",
+    "SCREEN-STOREFRONT-SEARCH-A01-02",
+    "SCREEN-STOREFRONT-SEARCH-A02-01",
+    "SCREEN-STOREFRONT-SEARCH-A02-02",
+    "SCREEN-STOREFRONT-CATEGORY-A01-01",
+    "SCREEN-AUTH-SIGNUP-A02-02",
+    "SCREEN-AUTH-ACCOUNT-PROFILE-A01-02",
+    "SCREEN-AUTH-ACCOUNT-PROFILE-A01-03",
+    "SCREEN-ORDERS-LIST-A01-01",
+    "SCREEN-ORDERS-LIST-A01-02",
+    "SCREEN-REVIEWS-EDITOR-A02-01",
+    "SCREEN-REVIEWS-EDITOR-A02-02",
+    "SCREEN-SUPPORTING-GUIDE-A01-02",
+    "SCREEN-BOUNDARY-FORBIDDEN-A02-01",
+    "UC-REVIEW-DELETE"
+  ],
+  "independent_product_condition_states": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 24,
+    "NOT_RUN": 4,
+    "LOWER_LAYER_ONLY": 11,
+    "OBSERVED_WEB_REPRESENTATIVE": 69,
+    "OBSERVED_WEB_FAIL": 2
+  },
+  "product_discrepancies": [
+    "CUST-FIND-002"
+  ],
+  "completion": "limited_to_executed_conditions"
+}
