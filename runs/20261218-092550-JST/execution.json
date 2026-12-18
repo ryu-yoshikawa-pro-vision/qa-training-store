@@ -1,0 +1,281 @@
+{
+  "trainingSHA": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+  "skillsSHA": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+  "target": "Scenario Shop purchase path",
+  "inventory": {
+    "sourceFileCount": 3000,
+    "sourceScope": "all tracked paths at HEAD; purchase semantic scope only",
+    "selectedSources": [
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "6342cbc95f72947b988044c7e86a3d39bdeac2eb",
+        "path": "docs/spec/features/cart.md"
+      },
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "ed1b6426e143120e4cd8d092af923d94a2750525",
+        "path": "docs/spec/features/checkout-and-payment.md"
+      },
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "38488f2f8580a38a792fefd342acee58eb913fcb",
+        "path": "docs/spec/features/orders.md"
+      },
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "12e0810ea22deb36d6258448b1e21939edbf41bd",
+        "path": "docs/spec/features/storefront.md"
+      },
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "0381f639ba5e63e37badc34b68c47175ed416f15",
+        "path": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "af1b74dee350bf763ca6bbdea4d58cebe9c36d8c",
+        "path": "src/seeds/default-dataset.ts"
+      },
+      {
+        "kind": "blob",
+        "mode": "100644",
+        "object_sha": "d75566c2de54bdde4ca62f49693af3d22a897136",
+        "path": "src/seeds/scenarios.ts"
+      }
+    ]
+  },
+  "e2e": {
+    "status": "passed",
+    "processExitCode": 0,
+    "globalErrorCount": 0,
+    "logicalPrimaryCount": 9,
+    "resolvedPrimaryCount": 9,
+    "startedPrimaryCount": 9,
+    "attemptCount": 9,
+    "actualRetryCount": 0,
+    "planFrozenUTC": "2026-12-18T00:28:37Z",
+    "startUTC": "2026-12-18T00:30:05Z",
+    "endUTC": "2026-12-18T00:30:34Z",
+    "loopback": "http://127.0.0.1:18218",
+    "cleanup": "success",
+    "trackedSourceChanges": 0,
+    "nativeReporterSHA256": "e307ef5fa7dbdbd6934a372c855953a06ee98a47318bd04cdee5c9b2e67f26a8",
+    "supplementSourceSHA256": "583a436ecc5da5a818d9328899a191cbe16d42c3db159ecd9b5ec6dd47d2ba16",
+    "cases": [
+      {
+        "title": "01 Guestの商品検索・Filter・商品詳細・Cart追加",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 2080,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-01",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "02 Guest Cartの数量変更・削除・上限拒否",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 2868,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-02",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "03 LoginとGuest Cart統合結果",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 2067,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-03",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "04 customerのCheckout・TEST-SUCCESS購入",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 2837,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-04",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "05 明確なPayment失敗・Order詳細から再試行",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 3917,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-05",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "06 価格・在庫・Rank変更でCheckout再確認",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 2612,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-06",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "07 Order一覧・詳細・処理中Route再読込",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 1733,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-07",
+        "source": "e2e/web/phase1-required.spec.ts"
+      },
+      {
+        "title": "PUR-TC-08 quantity at U-1, U and U+1",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 3324,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-08",
+        "source": "REPRODUCE.md#purchase-bvaspects"
+      },
+      {
+        "title": "PUR-TC-09 quantity at U-1, U and U+1",
+        "project": "chromium",
+        "repeatEachIndex": 0,
+        "expectedStatus": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "retry": 0,
+            "status": "passed",
+            "duration": 3025,
+            "errorCount": 0
+          }
+        ],
+        "case": "PUR-TC-09",
+        "source": "REPRODUCE.md#purchase-bvaspects"
+      }
+    ]
+  },
+  "integration": {
+    "processExitCode": 0,
+    "selectedPassed": 5,
+    "selectedFailed": 0,
+    "runnerPendingOutsideFilter": 28,
+    "preflightAttempt": "Project指定の候補名が存在せずlist段階で停止。ファイルとcaseフィルタを使い直し、本実行を開始。",
+    "startUTC": "2026-12-18T00:30:56Z",
+    "endUTC": "2026-12-18T00:30:58Z",
+    "nativeReporterSHA256": "3b2d1f55f4958061542dd0e918b3f67a3a4628f03ff4dccda6e9619b87107dd9",
+    "cases": [
+      {
+        "file": "tests/integration/cart-use-cases.test.ts",
+        "title": "touches the parent exactly once per add and delegates quantity zero to remove",
+        "status": "passed",
+        "durationMs": 69.77861099999996
+      },
+      {
+        "file": "tests/integration/cart-use-cases.test.ts",
+        "title": "rejects stock or purchase-limit overflow without changing versions",
+        "status": "passed",
+        "durationMs": 28.226269000000002
+      },
+      {
+        "file": "tests/integration/cart-use-cases.test.ts",
+        "title": "returns the four invalid-line recovery reasons entirely in Cart DTO",
+        "status": "passed",
+        "durationMs": 57.634270000000015
+      },
+      {
+        "file": "tests/integration/checkout-order-use-cases.test.ts",
+        "title": "creates consistent snapshots and decrements stock exactly once after success",
+        "status": "passed",
+        "durationMs": 103.00095699999997
+      },
+      {
+        "file": "tests/integration/checkout-order-use-cases.test.ts",
+        "title": "prevents duplicate submit and resumes the same processing attempt",
+        "status": "passed",
+        "durationMs": 29.239286999999877
+      }
+    ],
+    "evidenceRole": "filtered diagnostic; observations passed; owner gate incomplete"
+  },
+  "integration_full": {
+    "plan": "same two integration files, all discovered cases, no name filter",
+    "selected": 33,
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "processExitCode": 0,
+    "startUTC": "2026-12-18T00:32:52Z",
+    "endUTC": "2026-12-18T00:32:55Z",
+    "nativeReporterSHA256": "45d23eaf672159af8f122af12846473bc64a1ebb528e13a9c754d0da721b544c",
+    "testwareCollectionComplete": true
+  }
+}

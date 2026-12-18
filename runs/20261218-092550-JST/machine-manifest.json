@@ -1,0 +1,94 @@
+{
+  "scope": "Scenario Shop purchase; linked cart quantity and stale checkout design",
+  "safety": "Local draft QA; no approval/release claim",
+  "training_sha": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+  "skill_sha": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+  "owner_verifiers": {
+    "spec-analysis": {
+      "valid": true,
+      "issue_count": 0,
+      "owner_entity_count": 4,
+      "owner_runtime_unit_count": 0,
+      "evidence": {
+        "path": "spec-analysis-verify.json",
+        "sha256": "4db6d4dc795d3a183344fec9565c49f89b3c455839eff5e412a988c9b9e75153"
+      }
+    },
+    "test-analysis": {
+      "valid": true,
+      "issue_count": 0,
+      "owner_entity_count": 9,
+      "owner_runtime_unit_count": 4,
+      "evidence": {
+        "path": "test-analysis-verify.json",
+        "sha256": "a9ee9bdb0193e241f9ffcadf46ab4f2ce87f21f8c7abfe904ae052788d19385a"
+      }
+    },
+    "test-requirement-design": {
+      "valid": true,
+      "issue_count": 0,
+      "owner_entity_count": 6,
+      "owner_runtime_unit_count": 1,
+      "evidence": {
+        "path": "test-requirement-design-verify.json",
+        "sha256": "339b68fc22ee9ad2bce75b1941821df2fcd90230279b13e53b6e57fbf428f9d1"
+      }
+    },
+    "test-condition-design": {
+      "valid": true,
+      "issue_count": 0,
+      "owner_entity_count": 25,
+      "owner_runtime_unit_count": 6,
+      "evidence": {
+        "path": "test-condition-design-verify.json",
+        "sha256": "f2c54ef93fdc682572068e5ec6c27f121c3430d23d5a4469fc7ca8a320f95018"
+      }
+    },
+    "test-case-design": {
+      "valid": true,
+      "issue_count": 0,
+      "owner_entity_count": 16,
+      "owner_runtime_unit_count": 1,
+      "evidence": {
+        "path": "test-case-design-verify.json",
+        "sha256": "b4b4762b2b14ed68978cfb7d5a06a6ad8abfcbd42b9c0851081c4101978b0c4b"
+      }
+    }
+  },
+  "aggregate": {
+    "status": "blocked",
+    "reason": "Current distinct TCN materialize units rejected unless a single TCN is named, where other current models remain unresolved.",
+    "runtime_units_unique": 12,
+    "materialize_units": [
+      "artifact:materialize_coverage:TCN-002",
+      "artifact:materialize_coverage:TCN-004"
+    ],
+    "evidence": [
+      {
+        "path": "coverage-input.json",
+        "sha256": "86fc6b7bfd9d42708c72911875782a248595e2b8b85e0b5a4f681d724f4c8470"
+      },
+      {
+        "path": "coverage-result.json",
+        "sha256": "1037f9012aad77f3bf296aca61e43ef5f553e66f9532bc7aaeea319d418fca9f"
+      },
+      {
+        "path": "coverage-focus-TCN-002-result.json",
+        "sha256": "9021c7ced2b8345b3e3000d6bce44211684199221d59b52de8db9147d33b78c2"
+      },
+      {
+        "path": "coverage-focus-TCN-004-result.json",
+        "sha256": "12a96e07ab6883f782a88d791f1b8b76f28fb988bd3c07cf8a660cd4ef5a2bb5"
+      },
+      {
+        "path": "workflow-input.json",
+        "sha256": "81210d9abc4040855c3e47bea63d5990e847b80d488096ef255e31a4689f761f"
+      },
+      {
+        "path": "workflow-result.json",
+        "sha256": "85192425feb9ae9b03983ad668b3b604eb6359dbb84d830a86fab45985aa6668"
+      }
+    ],
+    "qa_workflow_shared_gate": "blocked: same distinct-TCN aggregate error"
+  }
+}
