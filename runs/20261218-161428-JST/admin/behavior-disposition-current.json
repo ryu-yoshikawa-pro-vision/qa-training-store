@@ -1,0 +1,530 @@
+[
+  {
+    "legacy_id": "SCREEN-ADMIN-BRANDS-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-BRANDS-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-003; Vitest admin-master-pages「keeps Brand management name-sorted」",
+    "未実施条件・根拠限界": "検索とブランド行表示。実ブラウザーで名称順の相対順を全件比較していない"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-BRANDS-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-BRANDS-A01-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "ADM-TC-003",
+    "未実施条件・根拠限界": "空欄拒否、作成、対象行追加の通常経路を確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-BRANDS-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-BRANDS-A01-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-003",
+    "未実施条件・根拠限界": "改名と無効化・再読込。再有効化の保存と参照あり拒否は実UI未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-BRANDS-A01-04",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-BRANDS-A01-04",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-003; Vitest「enforces canonical Category and Brand name limits」",
+    "未実施条件・根拠限界": "空欄/重複は実UI。最大長/空白/競合を実UI未確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-CATEGORIES-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-CATEGORIES-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-002; Vitest admin-master-use-cases「lists and reorders all categories when more than 50 exist」",
+    "未実施条件・根拠限界": "カテゴリ行／絞り込みと表示順を確認。ブラウザー51件以上のページング未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-CATEGORIES-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-CATEGORIES-A01-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "ADM-TC-002; Vitest「creates categories at the end」",
+    "未実施条件・根拠限界": "空欄拒否、作成、末尾に追加の通常経路を確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-CATEGORIES-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-CATEGORIES-A01-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-002",
+    "未実施条件・根拠限界": "改名、キーボードで順序変更・保存、無効化、再読込。再有効化の保存と参照あり拒否は未実施/Use Case別"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-CATEGORIES-A01-04",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-CATEGORIES-A01-04",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-002; Vitest「enforces canonical Category and Brand name limits」",
+    "未実施条件・根拠限界": "空欄/重複は実UI。最大長/前後空白/競合は実UI未確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-DASHBOARD-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-DASHBOARD-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-001; Vitest admin-master-use-cases「builds overview metrics」",
+    "未実施条件・根拠限界": "両roleの管理概要・3指標・最新5件。指標を押した画面の絞り込み・表示値のブラウザー直接照合は未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-DASHBOARD-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-DASHBOARD-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-001; Phase1 Admin Side Navigation",
+    "未実施条件・根拠限界": "基本nav・adminだけのユーザーリンク・カテゴリ遷移と現在位置を確認。残りnavのリンク個別遷移は未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-DASHBOARD-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-DASHBOARD-A02-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "ADM-TC-001 role別; mobile-boundary 2件",
+    "未実施条件・根拠限界": "320/390/1023で警告・nav非表示・安全な帰路、1024で操作表示。Mobile WebのLogoutを別確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-INVENTORIES-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-INVENTORIES-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 11; Cross-role在庫; ADM-TC-005 inventory retry",
+    "未実施条件・根拠限界": "該当SKU行と数量、変更から顧客反映。全SKU分類はBVAの別判定"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-INVENTORIES-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-INVENTORIES-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Cross-role在庫と登録→購入; ADM-TC-005 inventory retry",
+    "未実施条件・根拠限界": "SKU/商品検索と在庫種別の代表値。SKU有効/無効×在庫×並び順×ページの組合せは未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-INVENTORIES-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-INVENTORIES-A01-03",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Phase1 11; Cross-role在庫; Vitest「searches SKU inventory and records a versioned adjustment history」",
+    "未実施条件・根拠限界": "通常の増加更新と顧客反映。顧客反映ソースはタイトルGuestでも実コードregularログイン、Guestに転用しない"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-INVENTORIES-A01-04",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-INVENTORIES-A01-04",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest admin-operations-pages/integration; ADM-TC-005 inventory retry",
+    "未実施条件・根拠限界": "SKU別履歴3件の前後値・理由を実UIで確認。actor/order属性はUse Caseと別、UI列の要求を補助資料から作らない"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-INVENTORIES-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-INVENTORIES-A02-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest「separates out, low, and available inventory at 0/1/5/6」(PASS); ADM-TC-005 inventory retry",
+    "未実施条件・根拠限界": "SKUの0/1/5/6排他的分類は実UIとUse Caseで一致。商品概要合計の分類は別軸"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-INVENTORIES-A02-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-INVENTORIES-A02-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Vitest admin-operations-use-cases「rolls back invalid stock and stale-version adjustments」; ADM-TC-008 (same-SHA Web)",
+    "未実施条件・根拠限界": "最新/古い版を2タブで比較、古版を拒否、同じSKUの数量・履歴に余分な更新なし"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-ORDER-DETAIL-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-ORDER-DETAIL-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 11; Flow G; Cross-role配送; Vitest pr219-order-review-boundaries snapshots",
+    "未実施条件・根拠限界": "配送・注文の表示と保持は部分観測。注文当時の顧客氏名/メールをimmutableとするか未確定、同一IDでの比較未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-ORDER-DETAIL-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-ORDER-DETAIL-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 11; Flow G; Vitest「builds a shipment action from orderActionVersion」",
+    "未実施条件・根拠限界": "3段階の有効操作とversion更新通知。pending/failed/deliveredで操作なし・stale版のブラウザーは未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-ORDER-DETAIL-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-ORDER-DETAIL-A02-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 11; Cross-role登録→配送、Vitest「updates Order and Shipment atomically」+ rollback",
+    "未実施条件・根拠限界": "正順の発送完了は実UI、Order/Shipment/History原子性はUse Case。失敗再読込・競合復旧のUIは未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-ORDERS-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-ORDERS-A01-01",
+    "実測区分": "WEB_DIFF",
+    "追跡可能な証跡": "ADM-TC-004 (ADM-F01)",
+    "未実施条件・根拠限界": "5件の注文を表示。決済と配送の個別判別情報が一覧で不足。正式本文と公式画像の差・表示形式は別"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-ORDERS-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-ORDERS-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest admin-operations-use-cases「searches orders by customer, status, period, total, sort, and page」+ admin-operations-pages; ADM-TC-012 (same-SHA Web)",
+    "未実施条件・根拠限界": "実ブラウザーで注文番号・状態・金額のANDと金額の包含境界を観測。期間端・複数ページ未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-ORDERS-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-ORDERS-A02-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "ADM-TC-004 の一覧、Phase1 11 とCross-role配送の詳細は別々に実行; ADM-TC-012 (same-SHA Web)",
+    "未実施条件・根拠限界": "一覧で該当行を選択→同一注文の版付き詳細と次アクションを観測"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 10; Vitest「preserves existing stock on edit」「rolls back the whole aggregate」",
+    "未実施条件・根拠限界": "編集保存と状態変更の分離、RollbackはUse Case。下書き専用フィールド、競合の画面前後比較は未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Flow F/F-2; Vitest admin-product-use-cases「removes an unused variant」「normalizes productCode and SKU」",
+    "未実施条件・根拠限界": "SKU追加と全無効の未保存Previewは確認。既存SKUの保存編集/参照の有無別の削除・無効化をブラウザーで未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 09; Phase1 10（画像追加は条件付き）; Vitest image primary/preserve inactive asset",
+    "未実施条件・根拠限界": "画像付き公開正常系。既存商品の画像選択変更の実行をPhase1 10のタイトルだけで保証しない。最大3/主画像/順序/altの実操作を未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-04",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-04",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Flow F; Vitest admin-product-pages「keeps existing stock read-only」; admin-product-use-cases「preserves existing stock」",
+    "未実施条件・根拠限界": "DB現在庫と未保存初期在庫を区別。ブラウザーでread-only/編集保存後不変の独立比較は未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-05",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A01-05",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 09/10; ADM-TC-007; Vitest「enforces variation, active SKU, image primary, and publishability」",
+    "未実施条件・根拠限界": "draft→published、published→unpublished/discontinuedを確認。有効遷移全組合せと五条件独立の拒否は未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Flow F/F-3",
+    "未実施条件・根拠限界": "Dirty通知、破棄と編集継続、フォーカス循環・Escapeと戻り先を確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Flow F/F-2",
+    "未実施条件・根拠限界": "編集Preview未保存表示、再読込後にSKUの編集前状態を確認。新規Preview無書込とは別"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-03",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "ADM-TC-007",
+    "未実施条件・根拠限界": "販売終了取消、確定、再読込後終端を確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-04",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-DETAIL-A02-04",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Phase1 10 product-delete-blocked",
+    "未実施条件・根拠限界": "参照があるdraftの拒否通知を確認。許される削除の成功は独立Use Case"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-NEW-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-NEW-A01-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Phase1 09; Cross-role登録→購入",
+    "未実施条件・根拠限界": "新規入力・保存でdraft→明示公開。保存の原子性はVitest create aggregateで補強"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-NEW-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-NEW-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest admin-product-use-cases: identifier/text limits/unique SKU rollback/publishability; ADM-TC-011 (same-SHA Web)",
+    "未実施条件・根拠限界": "Webで既存SKU重複を拒否、新行なし／既存SKU不変。全ての入力境界は未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-NEW-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-NEW-A01-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 09; Vitest admin-product-pages「previews an unsaved aggregate」",
+    "未実施条件・根拠限界": "新規フォームのPreviewに未保存識別子表示。比較全属性・未充足要因の通常UIは未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCT-NEW-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCT-NEW-A02-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest admin-product-use-cases「builds Preview and Duplicate drafts without writing」; ADM-TC-010 (same-SHA Web)",
+    "未実施条件・根拠限界": "プレビューを操作後、別タブの実商品・在庫の両一覧に新規IDがない。DB全テーブルの比較はブラウザーでは未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCTS-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCTS-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "PR219 商品コード・在庫・状態AND照合; Flow F",
+    "未実施条件・根拠限界": "既定表示/対象商品行を確認。11商品の全状態・価格/在庫・ブランド/カテゴリ値の実ブラウザー対照は未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCTS-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCTS-A01-02",
+    "実測区分": "WEB_DIFF",
+    "追跡可能な証跡": "PR219 ANDフィルター (PASS); PR219 selection is cleared (XFAIL, ADM-F02); Vitest admin product query",
+    "未実施条件・根拠限界": "ANDは確認。無該当抽出後の選択解除は受入差。順位・全フィルター・後続ページの条件変化を未実施。補助仕様は正式本文と別"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCTS-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCTS-A01-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest admin-product-pages「exposes all filters and reports Bulk partial success」; admin-product-use-cases「deletes only unreferenced drafts and reports partial Bulk success」; ADM-TC-009 (same-SHA Web)",
+    "未実施条件・根拠限界": "同じ一覧内の2件で一括結果の成功/失敗混在・対象IDと永続状態を観測。件数上限は未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCTS-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCTS-A02-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Phase1 09／Cross-role登録で新規画面を直接開いたのみ; ADM-TC-010 (same-SHA Web)",
+    "未実施条件・根拠限界": "一覧の登録リンク→空入力フォームと下書き保存CTAを観測"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-PRODUCTS-A02-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-PRODUCTS-A02-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Flow F; Flow F-2; Flow F-3",
+    "未実施条件・根拠限界": "一覧リンククリック→対応する既存商品フォーム。未検出ID・複数対象IDの区別は別条件"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-REVIEWS-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-REVIEWS-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-006; Vitest review-user-use-cases「searches reviews」",
+    "未実施条件・根拠限界": "非公開/公開・評価1の絞り込みは確認。削除済一覧、商品/本文キーワード、並び順・ページと表示属性を未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-REVIEWS-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-REVIEWS-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-006; Vitest「limits review bulk operations」",
+    "未実施条件・根拠限界": "1件/0失敗は確認。UIの成功/失敗混在・最大件数・結果再検索は未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-REVIEWS-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-REVIEWS-A02-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Cross-role Review投稿後のAdmin非公開; ADM-TC-006; Vitest「searches reviews」",
+    "未実施条件・根拠限界": "通常のpublished→hiddenと顧客面を確認。複数ケースのエラーとaudit属性は別境界"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-REVIEWS-A02-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-REVIEWS-A02-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "ADM-TC-006",
+    "未実施条件・根拠限界": "hidden→published、履歴と公開面の本文復元を確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-REVIEWS-A02-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-REVIEWS-A02-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-006; Vitest review-user-use-cases; pr219-order-review-boundaries",
+    "未実施条件・根拠限界": "公開面で本文保持。visibility変更時の投稿者/注文明細・全集計フィールド不変の直接差分を未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "PR219 rank update、self/withdrawn とユーザー管理同role各ケース",
+    "未実施条件・根拠限界": "個別詳細の表示を確認。全フィールドのID・版の照合、別対象の高速切替、存在しないIDの動的確認は未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A01-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "PR219 role update invalidates the old operator session; Vitest pr219-admin-user-acceptance",
+    "未実施条件・根拠限界": "管理者の他者操作・旧セッション失効。古い版/最後の管理者は別条件"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A01-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A01-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "PR219 rank update persists; Vitest「changes customer rank, abandons checkout, and keeps the cart」",
+    "未実施条件・根拠限界": "rank変更の再表示、Checkout放棄・Cart保持のUse Case。役割横断の価格/送料再計算の実UIは未実施"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A01-04",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A01-04",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 12; PR219 suspension is confirmed and login is rejected; Vitest「invalidates all sessions」",
+    "未実施条件・根拠限界": "通常停止・正規ログイン拒否は実ブラウザー。再開のWeb経路、Checkoutの復元なし、Cart保持は独立未検証"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A02-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A02-01",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Phase1 12; Flow G; PR219 self role and status; Vitest self-suspension",
+    "未実施条件・根拠限界": "役割と状態操作不能・理由をWebで確認、拒否時の業務データ保持はUse Case"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A02-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A02-02",
+    "実測区分": "WEB",
+    "追跡可能な証跡": "Flow G; PR219 withdrawn customer is read only; Vitest withdrawn-user rank/status",
+    "未実施条件・根拠限界": "読み取り専用・役割/ランク/状態変更ボタンなし、入力拒否を確認"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USER-DETAIL-A02-03",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A02-03",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Phase1 12; Vitest pr219-admin-user-acceptance 2→1・concurrent cross-suspensions; review-user-pages specific reason",
+    "未実施条件・根拠限界": "自己変更理由と最後の管理者専用reasonを別に扱う。最後の本人拒否は実UI、別管理者からの2→1はUse Case。存在しない認可状態を作らない"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USERS-A01-01",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USERS-A01-01",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "PR219 users keyword/role/status とRole and direct-route; Vitest pr219-admin-user-acceptance",
+    "未実施条件・根拠限界": "ユーザー一覧の役割/状態の代表と非管理者境界。全seed・ランク列を実ブラウザーで照合していない"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USERS-A01-02",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "SCREEN-ADMIN-USERS-A01-02",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "PR219 keyword, role and account status filters combine; Vitest review-user-pages rank filter",
+    "未実施条件・根拠限界": "キーワード/役割/状態AND実UI、ランク条件はコンポーネント。並び替えが正式必須とは断定しない"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USERS-A02-01",
+    "現行分類": "重複",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A02-01",
+    "実測区分": "DUP",
+    "追跡可能な証跡": "Flow G とPR219 self role and status",
+    "未実施条件・根拠限界": "正規扱いは操作が存在するユーザー詳細。旧一覧IDの案内は同じ権限条件の再掲"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USERS-A02-02",
+    "現行分類": "重複",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A02-02",
+    "実測区分": "DUP",
+    "追跡可能な証跡": "Flow G とPR219 withdrawn customer is read only",
+    "未実施条件・根拠限界": "正規扱いはユーザー詳細の読み取り専用・操作不在"
+  },
+  {
+    "legacy_id": "SCREEN-ADMIN-USERS-A02-03",
+    "現行分類": "重複",
+    "現行ID／正規化先": "SCREEN-ADMIN-USER-DETAIL-A02-03",
+    "実測区分": "DUP",
+    "追跡可能な証跡": "Phase1 12; Vitest pr219-admin-user-acceptance",
+    "未実施条件・根拠限界": "正規扱いは詳細の最後の管理者境界。旧一覧IDの独立アクションなし"
+  },
+  {
+    "legacy_id": "UC-ADMIN-BULK-CHANGE-PRODUCT-STATUS",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-BULK-CHANGE-PRODUCT-STATUS",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "Vitest admin-product-use-cases partial Bulk success、pr219-admin-product-query empty bulk reject; ADM-TC-009 (same-SHA Web)",
+    "未実施条件・根拠限界": "実ブラウザーの一括部分成功と、Use Caseの正常/不正入力。50/51件などは未実施"
+  },
+  {
+    "legacy_id": "UC-ADMIN-BULK-REVIEW-VISIBILITY",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-BULK-REVIEW-VISIBILITY",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-006 1件成功、Vitest review-user-use-cases max50",
+    "未実施条件・根拠限界": "実UIは1件。混在状態/失敗・51件・重複・新旧版別と履歴/集計の完全照合を未実施"
+  },
+  {
+    "legacy_id": "UC-ADMIN-CHANGE-BRAND-STATUS",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-CHANGE-BRAND-STATUS",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-003 (正常無効化); Vitest「keeps brands name-sorted and blocks published references」",
+    "未実施条件・根拠限界": "公開商品参照あり拒否はUse Case。実UIで同じ拒否と保持を未実施"
+  },
+  {
+    "legacy_id": "UC-ADMIN-CHANGE-CATEGORY-STATUS",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-CHANGE-CATEGORY-STATUS",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-002 (正常無効化); Vitest admin-master-use-cases published-reference reject",
+    "未実施条件・根拠限界": "公開商品参照ありの拒否と状態保持はUse Case。ブラウザー実UIで同じ拒否確認は未実施"
+  },
+  {
+    "legacy_id": "UC-ADMIN-DELETE-DRAFT",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-DELETE-DRAFT",
+    "実測区分": "WEB_SUPPORT",
+    "追跡可能な証跡": "Vitest admin-product-use-cases「deletes only unreferenced drafts」; Phase1 10の別ケースは参照ありUI拒否; ADM-TC-013 (補助仕様・same-SHA Web)",
+    "未実施条件・根拠限界": "使い捨て未参照draftのみの正常削除・確認取消・商品とSKUの消失を観測。正式本文の削除不可/確認と、成功の補助仕様/実装契約を分離。既存商品・画像binary削除は未実施"
+  },
+  {
+    "legacy_id": "UC-ADMIN-DUPLICATE-PRODUCT",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-DUPLICATE-PRODUCT",
+    "実測区分": "WEB_SUPPORT",
+    "追跡可能な証跡": "Vitest admin-product-use-cases「builds Preview and Duplicate drafts」; admin-product-pages「duplicates into the new-product form」; ADM-TC-014 (補助仕様・same-SHA Web)",
+    "未実施条件・根拠限界": "合成draftを未保存フォームに複製、空のコード/SKU・在庫0、基本情報/画像と、元商品の一意性・在庫・版不変を観測。UI補助仕様151行、正式要求に自動昇格させない"
+  },
+  {
+    "legacy_id": "UC-ADMIN-REORDER-CATEGORIES",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-REORDER-CATEGORIES",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-002; Vitest「lists and reorders all categories when more than 50 exist」",
+    "未実施条件・根拠限界": "実UIの順序変化と保存。全ID CAS・欠落/重複/未知IDの拒否全組合せは未検証"
+  },
+  {
+    "legacy_id": "UC-ADMIN-REVIEW-DETAIL",
+    "現行分類": "現行独立",
+    "現行ID／正規化先": "UC-ADMIN-REVIEW-DETAIL",
+    "実測区分": "WEB_PARTIAL",
+    "追跡可能な証跡": "ADM-TC-006の履歴、Vitest review-user-pages「exposes its history」",
+    "未実施条件・根拠限界": "既知同一レビューの履歴を表示。不存在・並行取得・保持属性一式を未実施。詳細UIの専用画面を要求しない"
+  }
+]
