@@ -1,0 +1,10 @@
+# 管理Webのテスト証跡の読み方・再実行
+
+- 固定SUT: qa-training-store `8791a11fcfe3618fe6984ae3a775453fdf76fa74`、owner Skill: qa-workflow-skills `ede61ead6c46850eda46f4f31059d207d6b3fa54`。
+- Chrome for Testing Headless Shell 151.0.7922.34、Playwright 1.62.0、Vitest 4.1.11、Node 24.24.0。ローカル合成Scenario Shopのみ、本番・外部サイトは対象外。
+- `admin-supplement-v1.spec.ts.txt`、`admin-supplement-repaired.spec.ts.txt`、`admin-supplement-inventory-repaired.spec.ts.txt` は差分検証時の実際のテストソース。任意の別テストを作業ツリーへ混ぜず、隔離固定checkoutだけで `e2e/web/admin-full-qa-cross-role-lifecycle.spec.ts` に複製する。既存テストと製品コードは変更しない。各SHA-256は `admin-testware-checksums.txt`。
+- 初回: 標準 `pnpm run build:web` は成功したがexport内 `buildSha` は `local` だったため、初回証跡は参考。標準PlaywrightのWebサーバー起動 `pnpm exec tsx scripts/serve-web-dist.ts` では一時IPCが `EPERM`。有効な試行は同じ配信スクリプトを `node --import tsx scripts/serve-web-dist.ts` でループバック起動し `PLAYWRIGHT_SKIP_WEB_SERVER=true` で二重起動を止める方式。
+- 固定ビルド: 固定checkoutの準備済み静的素材・ロック依存から、独立した `TMPDIR`・`EXPO_NO_TELEMETRY=1`、`EXPO_PUBLIC_APP_ENV=automation`、`EXPO_PUBLIC_BUILD_KIND=automation`、`EXPO_PUBLIC_TEST_MODE=true`、`EXPO_PUBLIC_DEFAULT_SEED=default`、`EXPO_PUBLIC_BUILD_SHA=<固定SHA>` を与え、Expo CLIで `export --platform web --max-workers 1 --clear --output-dir <隔離先>`。生成JSの `buildSha` 値とSHA-256をreadbackしてから起動。index `abdf1fd2b00c2460cf3638bf1f4858753a874e889c6939b1328c4517fb337022`、entry JS `137918a59f080645e95e1b6b7a7ae0774ba81b5272a4eb6a2a000a47dd95e518`。
+- Playwright CLI: `--list --reporter=json` を同一ファイル・`--project`・`--grep` で先行し期待母集団を固定。通常runは `--workers=1 --retries=0`、`--reporter=json,list`、run専用output。管理の母集団11 desktop /24 cross-role /2 mobile emulation。クロスロール `ADM-TC-004` は実仕様欠陥の証跡で、失敗をPASSに置換しない。
+- Vitest: 固定11ファイルの `vitest list --json` 全件と実行に使った同じ `-t` の88件を実行前に別保存。単一 `describe` を固定テストソースに照合し、表示上の区切り ` > ` を階層へ分離。公式 `testware-execution/scripts/runner.py` で再試行し、公式JSON生104件中選択88と除外16がexact（除外はraw skipped）。準備・終了とclean checkoutは `admin-vitest-official-receipt.json`。このrunはformal TC判定ではない。
+- 製品参照の公開可否・raw screenshot/trace/IndexedDB・セッション情報をリポジトリに混ぜない。転記可能なのはソース固定値・集計、raw hash、正常化したケース識別子・ステータス・画面ラベルなど。ブラウザー終了後にrunnerが所有するcontext、専用loopbackの停止を確認する。
