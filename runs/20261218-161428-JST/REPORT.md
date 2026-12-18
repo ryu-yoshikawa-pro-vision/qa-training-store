@@ -22,3 +22,10 @@
 - 公式Vitest runnerの結果は顧客306、管理88、Native-host 174。顧客と管理に同一ケース40件があるため合算しない。別の[個別結果と統合の状況](artifacts/workflow/closure-summary.json)を保存。全体の終了判定はまだ出さない。
 - 管理の注文状態表示などは現行ブラウザーで差を確認し[個別記録](admin/findings.md)へ。顧客・横断の直列追試は継続中。Android／iOSの正式実行は対象ブランチでのMobile App CI待ち。
 - [スキルの改善](artifacts/workflow/SKILL-IMPROVEMENT.md)を別ブランチに分けた。本Runの固定SHAは変更しない。
+
+## 2026-12-18 16:46 JST: 顧客Web第1波の実行結果
+
+- [固定SHAの実行票](customer/execution-wave1-receipt.json): 既存Playwrightはデスクトップ30/30、モバイルWeb 18/18、クロスロール23/23。初回環境起因で未判定だったものを同じSUT SHA・同版Chromiumで再実行して解消。
+- [追加試験](customer/supplemental-adjudication.json): 22論理ケースの20は合格、2は不合格。模擬残高不足・利用拒否で失敗理由が本文に出ない同一の製品差。試験側の指定誤り8件は別試行を残して修正・再試験済み。
+- [顧客の機能台帳](customer/action-coverage-wave1.json)は旧117動作との照合段階。代表条件31 PASS、1 FAIL、85 NOT RUN。旧母集団の現行適用、重複、対象外を再精査して不足を埋める。既存テスト71成功は全機能合格ではない。
+- 独立した横断・管理の残試験は順番に継続。5分以上かかるブラウザー処理を並列で重ねず、工程レビューと証跡集約を並列で行う。モバイル正式環境は未起動、また正式管理計画の承認は未取得。
