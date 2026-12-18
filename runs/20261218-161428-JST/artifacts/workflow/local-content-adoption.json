@@ -1,0 +1,42 @@
+{
+  "adoption_record": "runs/20261218-161428-JST/artifacts/workflow/LOCAL-CONTENT-REVIEW.md",
+  "architecture": {
+    "assignment_ids": [
+      "ARCH-001",
+      "ARCH-002",
+      "ARCH-003",
+      "ARCH-004"
+    ],
+    "assignment_semantic_sha256": "f1e55bbbc6f3f15efea97c66a10577b52db8373fcc102057c94b165508e22978",
+    "bound_source_field_changes": [
+      "content_hash",
+      "approval_state",
+      "approval_evidence_ref"
+    ],
+    "changes": [
+      "sources",
+      "content_fingerprint"
+    ],
+    "current_packet_sha256": "a3735065af29f2a97952c9285d1c3e81df36da433dc643ea3d2c7a00da15999a",
+    "readiness": "未確定",
+    "reviewed_packet_sha256": "419c40e78ecc0fc7013cb7125da75d1442f37a254a0be6f82e97fe1767c389c8"
+  },
+  "management": {
+    "adopted_as": "draft_only",
+    "formal_approval": "未承認",
+    "formal_completion": false,
+    "readback_verified": false
+  },
+  "qa_requirement": {
+    "adopted_packet_sha256": "290e08d91dfcdb8ff3c104ee07a36590fae8dccaa42d1249fe524904ae34c409",
+    "content_changes": [
+      "approval",
+      "status"
+    ],
+    "id": "QAR-001",
+    "reviewed_packet_sha256": "0482d363edb870615103de9cb4775787db6c39af5f47762d2c5a52b7de89a9ed",
+    "revision": 2,
+    "semantic_fingerprint": "476ac19f29c855200466007279b138d23a295a90254c768db8a71ce5abe2c8d9"
+  },
+  "review_manifest_sha256": "02347f493b0509651ef05e3ffd09ee65a6b9617aeaaa976c21238a457e25eec9"
+}
