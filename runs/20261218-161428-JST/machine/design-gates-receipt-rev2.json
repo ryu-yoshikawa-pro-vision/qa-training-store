@@ -1,0 +1,318 @@
+{
+  "baseline": {
+    "basis": "利用者が全工程の実施を指示。確定済み全機能QA計画の各成果物を継続検証する。機械設計は各担当が固定した母集団と実証を代替しない。",
+    "frozen_utc": "2026-12-18T07:17:15.879222+00:00",
+    "qa_workflow_skills": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+    "started_requested_scopes": [
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-analysis",
+        "target": null
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-requirement-design",
+        "target": null
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-condition-design",
+        "target": null
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-case-design",
+        "target": null
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "coverage-analysis",
+        "target": null
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-requirements-analysis",
+        "target": "artifact:qra-scenario-shop-full-feature"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-architecture-design",
+        "target": "artifact:arch-scenario-shop-full-feature"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-web"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-integration"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-android"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-ios-build"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "e2e-test-selection",
+        "target": "E2ESEL-002"
+      },
+      {
+        "execution_range": null,
+        "requirement": "required",
+        "skill": "test-reporting",
+        "target": "snapshot:scenario-shop-full-feature"
+      }
+    ],
+    "training_store": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+    "workflow_ref": "9e955834-661f-42fc-9bae-78bee5b1454c"
+  },
+  "changed_case_ids": [
+    "TC-036",
+    "TC-037",
+    "TC-038",
+    "TC-039",
+    "TC-040",
+    "TC-054",
+    "TC-055",
+    "TC-056",
+    "TC-064",
+    "TC-065",
+    "TC-066",
+    "TC-067",
+    "TC-068",
+    "TC-069"
+  ],
+  "current_case_mapping_sha256": "6fa08ba2780be776b78a434203770a808de7132ffdf203cb1c5aac54342a789f",
+  "design_revision": 2,
+  "materialized": [
+    {
+      "file": "materialized-TCN-001-result.json",
+      "sha256": "ad20f86ee56fa69e8611037ecd716bc8123f029a697a8da3b798f1ff724c4e89"
+    },
+    {
+      "file": "materialized-TCN-002-result.json",
+      "sha256": "85024516850169c59f3d34c02f4f7a71ef929d0032ff86bd6c3b825c17ac5235"
+    },
+    {
+      "file": "materialized-TCN-003-result.json",
+      "sha256": "3b0ac588426e3ea9182758bcab21ec43e941e486aa468dae2ef8fad9dd1c2769"
+    },
+    {
+      "file": "materialized-TCN-004-result.json",
+      "sha256": "325f52292c3f88e02782454623dc974ef6208853b8f01520c861eab31e3d58a6"
+    },
+    {
+      "file": "materialized-TCN-005-result.json",
+      "sha256": "d9ff3eca35f5e6af41326aaf6d97c84d7ad19bd6480f258e06710612e0efadf6"
+    },
+    {
+      "file": "materialized-TCN-006-result.json",
+      "sha256": "fb2260780576374ce97e6ac801e757bd0462d947549ba73745529d42884f557a"
+    },
+    {
+      "file": "materialized-TCN-007-result.json",
+      "sha256": "b76348cdd8c10761dbcacf78606f60f200826daf0abf472068722056d1d72ae5"
+    },
+    {
+      "file": "materialized-TCN-008-result.json",
+      "sha256": "f59a32c506cfd50acbfabdf0b535fda416f6d95e042e737a3dbcd9011f9c4c7b"
+    },
+    {
+      "file": "materialized-TCN-009-result.json",
+      "sha256": "0c64c52e3923382e2b299c5cf3838301cb4a58dd563d5a38d99968470ffca9aa"
+    },
+    {
+      "file": "materialized-TCN-010-result.json",
+      "sha256": "fd34e19333425b67dbb7b50851f9628cac24ab437d9a351023d63167840e98ec"
+    },
+    {
+      "file": "materialized-TCN-011-result.json",
+      "sha256": "3a272e32652aadb42132f0a09f0b5c041576d1fcd47e134ecc5f41f8b790a6c8"
+    },
+    {
+      "file": "materialized-TCN-012-result.json",
+      "sha256": "8f422665c1595350e5e60b6fb4e9c7fd615815294b12dfbf6ebe60bf88451146"
+    },
+    {
+      "file": "materialized-TCN-013-result.json",
+      "sha256": "3fa3e6f60b549804514eed95f75ad29bf40c3094b1a455bd21d6552f40af85ad"
+    },
+    {
+      "file": "materialized-TCN-014-result.json",
+      "sha256": "40a6db8d543605b510b7e9aa407e97427002c6d5fb72b1badd6bf474b45d2e91"
+    },
+    {
+      "file": "materialized-TCN-015-result.json",
+      "sha256": "fa7418dd97dfe18dc0d2f37b4066e92f5a504f05629523db41a6c1bd4395765b"
+    },
+    {
+      "file": "materialized-TCN-016-result.json",
+      "sha256": "26a39d1ac6e2c193d190538300a548633d21ea5abcb1e9ba33efa6e4bbc8a291"
+    },
+    {
+      "file": "materialized-TCN-017-result.json",
+      "sha256": "593e040849ee5283fc6b7a2cfc02a2f546df6ec40896b1f749f541c217f21770"
+    },
+    {
+      "file": "materialized-TCN-018-result.json",
+      "sha256": "c06c165d2a5d14737bf2e2e642cc7216f02ce1d405b53c8f36eb446d02b7e365"
+    },
+    {
+      "file": "materialized-TCN-019-result.json",
+      "sha256": "9f9f693d6f0c333a52fad81b5ad08c418807721020d20fd745f171c5f5a5441e"
+    },
+    {
+      "file": "materialized-TCN-020-result.json",
+      "sha256": "d09cc894d2004057707d8232f44c8cbd01933030183984dbc158f7ce3f246500"
+    },
+    {
+      "file": "materialized-TCN-021-result.json",
+      "sha256": "b49b4d4d5b094fe064ac1f0b2a0cc6849de9d37eba8764998644ab03105d6ac8"
+    },
+    {
+      "file": "materialized-TCN-022-result.json",
+      "sha256": "a569c65c4d210095c32cb586eec5022ab5e8036bb5597aafc231131c4a89b322"
+    },
+    {
+      "file": "materialized-TCN-023-result.json",
+      "sha256": "6f4844e97f6e0b730494395fc76753dc351d5c528a35c91c511d9709b6094d96"
+    },
+    {
+      "file": "materialized-TCN-024-result.json",
+      "sha256": "06186d85f1fa15ecbd21067fae5e9a17f2a7e0c7bf762ae0d2be2fbc0ad7829d"
+    }
+  ],
+  "methods": [
+    "equivalence_partitions",
+    "bva",
+    "decision_table",
+    "state_transition"
+  ],
+  "note": "Machine design verification is not run evidence, full behavior coverage, or approval/QA signoff.",
+  "owners": [
+    {
+      "counts": {
+        "acceptance_criteria": 23,
+        "authority": 11
+      },
+      "issues": [],
+      "result": {
+        "file": "authority-result.json",
+        "sha256": "2d99102a6d1ef051eeabd3f37b14df85e46dbeb692e17d6baac7375616d10de1"
+      },
+      "skill": "spec-analysis",
+      "valid": true,
+      "verifier": {
+        "file": "spec-analysis-verify-result.json",
+        "sha256": "2ca145b8f949f0d9348260e06974ffc3eac456553e0b72367a6b5525ce852f61"
+      }
+    },
+    {
+      "counts": {
+        "context": 1,
+        "product_risk": 23,
+        "technique_selection": 23
+      },
+      "issues": [],
+      "result": {
+        "file": "analysis_entities-result.json",
+        "sha256": "6200713a4b6f32da156dab860936ea384d96f4ff822abd993f204aa04ac66a03"
+      },
+      "skill": "test-analysis",
+      "valid": true,
+      "verifier": {
+        "file": "test-analysis-verify-result.json",
+        "sha256": "7646b45ed41de33460d52cd0d45a146c035228d5447ec08d52ecddda89748605"
+      }
+    },
+    {
+      "counts": {
+        "tr": 23
+      },
+      "issues": [],
+      "result": {
+        "file": "requirement_structure-result.json",
+        "sha256": "c1f1357b125a2e8f4a84ebe96ef746e18f3aca385259feca628766d3b9159a40"
+      },
+      "skill": "test-requirement-design",
+      "valid": true,
+      "verifier": {
+        "file": "test-requirement-design-verify-result.json",
+        "sha256": "7c2474fc5306c414ab0e54318c8598601b7de5a863fb81bb9f95512c02953982"
+      }
+    },
+    {
+      "counts": {
+        "ci": 100,
+        "model": 24,
+        "tcn": 24
+      },
+      "issues": [],
+      "result": {
+        "file": "condition_structure-result.json",
+        "sha256": "1daca1379b49f141b3fd3889b27a92f0be2bc8081fcc3b80c5a7c98d85e56cfd"
+      },
+      "skill": "test-condition-design",
+      "valid": true,
+      "verifier": {
+        "file": "test-condition-design-verify-result.json",
+        "sha256": "44163068d9684e0b5db06f2170a4f8f1f054532f369246493c043ba379d7c26a"
+      }
+    },
+    {
+      "counts": {
+        "tc": 100
+      },
+      "issues": [],
+      "result": {
+        "file": "case_structure-result.json",
+        "sha256": "1f422d793b7ef3c5b67b0bd9131f993b39e3159ab7ae842cef34d83168177ecc"
+      },
+      "skill": "test-case-design",
+      "valid": true,
+      "verifier": {
+        "file": "test-case-design-verify-result.json",
+        "sha256": "51e0ca1dd99fead23d48c6abf432ae4362b64554596a62685a85d5d8b408987d"
+      }
+    },
+    {
+      "counts": {
+        "can_complete": true,
+        "scope": "design_trace_only"
+      },
+      "issues": [],
+      "result": {
+        "file": "coverage-result.json",
+        "sha256": "b8580b7a6386ed2472ef9ff51a087b20773bf5af2b6009d0e6803001a3436ac7"
+      },
+      "skill": "coverage-analysis",
+      "valid": true,
+      "verifier": {
+        "file": "coverage-analysis-verify-result.json",
+        "sha256": "0a21599673bdbaf61e1bf7b586c59dc0802aac91040bf7809ebafa8d476a47d8"
+      }
+    }
+  ],
+  "previous_case_mapping_sha256": "13412a47afdce11d5351722d49a93951172fab57c6b8ace6bc7ce0394914dc77",
+  "unchanged_case_ids": 86
+}
