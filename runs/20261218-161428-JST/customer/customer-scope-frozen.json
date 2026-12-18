@@ -1,0 +1,2091 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skills_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "baseline_platforms": [
+    "desktop-web",
+    "mobile-web"
+  ],
+  "legacy_source_sha": "383efc9107ef3d5f78c5659473277166c1bba2de",
+  "notes": [
+    "Current obligations and UI states come from formal specification, not Legacy expected or implementation.",
+    "Legacy IDs are separate stable traceability hints, not executed tests. Responsive/actor/data/negative scope is a separate dimension."
+  ],
+  "screens": [
+    {
+      "screen_id": "SCREEN-STOREFRONT-HOME",
+      "label": "ホーム",
+      "classification": "Product",
+      "route": "/",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/features/storefront.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/storefront.md:31",
+          "text": "公開商品、主要カテゴリー、新着商品、セール、会員ランク案内への導線を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/storefront.md:32",
+          "text": "既存のロール規約に従い、ゲストと顧客それぞれに利用可能な導線を表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "公開商品と主要導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 38
+        },
+        {
+          "slug": "empty-catalog",
+          "state_kind": "empty",
+          "roles": "guest, customer",
+          "scenario": "empty-catalog",
+          "expected": "公開商品が存在しない旨を単一のエンプティ状態として表示・説明する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 39
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "商品一覧",
+      "classification": "Product",
+      "route": "/products",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/features/storefront.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/storefront.md:65",
+          "text": "公開条件を満たす商品を一覧表示し、ページネーション、フィルター、ソート機能によって探索できるようにする。"
+        },
+        {
+          "ref": "docs/spec/features/storefront.md:66",
+          "text": "各商品カードから商品詳細画面や購入への導線を提供する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "商品一覧とファセット（絞り込み条件）を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 72
+        },
+        {
+          "slug": "empty",
+          "state_kind": "empty",
+          "roles": "guest, customer",
+          "scenario": "empty-catalog",
+          "expected": "表示可能な商品がない理由と元の画面に戻る導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 73
+        },
+        {
+          "slug": "many-products",
+          "state_kind": "domain",
+          "roles": "guest, customer",
+          "scenario": "many-products",
+          "expected": "多数の商品が存在する場合に、ページネーションによって閲覧・移動できる。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 74
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "商品詳細",
+      "classification": "Product",
+      "route": "/products/[productId]",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/features/storefront.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/storefront.md:106",
+          "text": "商品画像、価格、セール情報、レビューサマリー、バリエーション、在庫状況、購入上限数を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/storefront.md:107",
+          "text": "選択可能なバリエーションのみ、カートへの追加操作を可能にする。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "商品情報とバリエーション選択UIを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 113
+        },
+        {
+          "slug": "out-of-stock",
+          "state_kind": "domain",
+          "roles": "guest, customer",
+          "scenario": "out-of-stock",
+          "expected": "在庫切れである旨と、カートに追加できない理由を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 114
+        },
+        {
+          "slug": "low-stock",
+          "state_kind": "domain",
+          "roles": "guest, customer",
+          "scenario": "low-stock",
+          "expected": "残り在庫数と購入上限数を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 115
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索",
+      "classification": "Product",
+      "route": "/search",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/features/storefront.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/storefront.md:147",
+          "text": "商品名、商品コード、検索サジェスト、フィルターを用いて公開商品を検索する。"
+        },
+        {
+          "ref": "docs/spec/features/storefront.md:148",
+          "text": "該当する検索結果がない場合、検索条件を見直すための導線を表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "検索入力フォームと検索結果を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 154
+        },
+        {
+          "slug": "no-results",
+          "state_kind": "empty",
+          "roles": "guest, customer",
+          "scenario": "search-empty",
+          "expected": "条件に一致する商品がない旨を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 155
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-STOREFRONT-CATEGORY",
+      "label": "カテゴリ",
+      "classification": "Product",
+      "route": "/categories/[categoryId]",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/features/storefront.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/storefront.md:181",
+          "text": "指定したカテゴリーに属する公開商品を一覧表示する。"
+        },
+        {
+          "ref": "docs/spec/features/storefront.md:182",
+          "text": "閲覧者条件に合致しない商品を表示結果に含めない。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "カテゴリー名と対象商品の一覧を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 188
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-STOREFRONT-CART",
+      "label": "カート",
+      "classification": "Product",
+      "route": "/cart",
+      "role": "Guest / Customer",
+      "path": "docs/spec/features/cart.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/cart.md:31",
+          "text": "ゲストおよび会員カートの明細、数量、現在価格、問題が発生している理由、合計金額を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/cart.md:32",
+          "text": "在庫数、購入上限数、公開状態、価格を再検証し、問題がある明細の修正や削除を行えるようにする。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer",
+          "scenario": "default",
+          "expected": "カート明細と数量の変更操作を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 38
+        },
+        {
+          "slug": "empty",
+          "state_kind": "empty",
+          "roles": "guest, customer",
+          "scenario": "default",
+          "expected": "カートが空である旨と商品を探すための導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 39
+        },
+        {
+          "slug": "invalid-items",
+          "state_kind": "error",
+          "roles": "guest, customer",
+          "scenario": "cart-with-invalid-items",
+          "expected": "購入できない理由と修正用のアクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 40
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-AUTH-LOGIN",
+      "label": "ログイン",
+      "classification": "Product",
+      "route": "/login",
+      "role": "Guest",
+      "path": "docs/spec/features/authentication.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/authentication.md:27",
+          "text": "メールアドレスとパスワードを受け取り、許可されたアカウント状態およびロールであることを検証する。"
+        },
+        {
+          "ref": "docs/spec/features/authentication.md:28",
+          "text": "ログインの拒否理由は利用者向け文言で表示し、安全な内部リダイレクト先のみを採用して遷移する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest",
+          "scenario": "default",
+          "expected": "ログインフォームとサインアップへの導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 34
+        },
+        {
+          "slug": "validation-error",
+          "state_kind": "error",
+          "roles": "guest",
+          "scenario": "default",
+          "expected": "必須入力項目の不足をサマリー表示で説明する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 35
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-AUTH-SIGNUP",
+      "label": "アカウント登録",
+      "classification": "Product",
+      "route": "/signup",
+      "role": "Guest",
+      "path": "docs/spec/features/authentication.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/authentication.md:61",
+          "text": "新規顧客の表示名、メールアドレス、パスワードを受け付ける。"
+        },
+        {
+          "ref": "docs/spec/features/authentication.md:62",
+          "text": "入力バリデーション結果やアカウントの重複状況を明示し、登録成功時は安全な購入導線の入口へ遷移する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest",
+          "scenario": "default",
+          "expected": "サインアップフォームを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 68
+        },
+        {
+          "slug": "validation-error",
+          "state_kind": "error",
+          "roles": "guest",
+          "scenario": "default",
+          "expected": "入力エラーと修正方法を表示する。",
+          "visual_requirement": "not-applicable",
+          "visual_platforms": "-",
+          "source_line": 69
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "アカウント情報",
+      "classification": "Product",
+      "route": "/account/profile",
+      "role": "Customer",
+      "path": "docs/spec/features/authentication.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/authentication.md:91",
+          "text": "顧客本人のプロフィール、会員ランク、アカウント状態を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/authentication.md:92",
+          "text": "顧客権限以外の機能や内部IDは表示しない。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "プロフィール情報と会員ランク特典を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 98
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "お届け先一覧",
+      "classification": "Product",
+      "route": "/account/addresses",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:31",
+          "text": "顧客自身の配送先を一覧表示し、追加・編集・既定の配送先設定を行う。"
+        },
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:32",
+          "text": "未登録時にチェックアウトへ進むための登録導線を表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "配送先一覧と管理アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 38
+        },
+        {
+          "slug": "empty",
+          "state_kind": "empty",
+          "roles": "customer",
+          "scenario": "default",
+          "expected": "未登録状態の案内と追加フォームへの導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 39
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "お届け先指定",
+      "classification": "Product",
+      "route": "/checkout/address",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:65",
+          "text": "チェックアウトセッションで使用する配送先を選択し、決済画面へ進める。"
+        },
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:66",
+          "text": "再開、置換、古い状態に関する通知と、次に行うアクションを表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "配送先選択と次ステップへのアクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 72
+        },
+        {
+          "slug": "resume-notice",
+          "state_kind": "transient",
+          "roles": "customer",
+          "scenario": "checkout-resume",
+          "expected": "再開されたチェックアウトセッションであることを一度だけ通知する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 73
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "決済方法指定",
+      "classification": "Product",
+      "route": "/checkout/payment",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:99",
+          "text": "モック決済オプションを選択し、確認画面へ進める。"
+        },
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:100",
+          "text": "不完全なセッションやカートバージョンの不一致を安全に処理する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "決済オプションと確認アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 106
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "注文確認",
+      "classification": "Product",
+      "route": "/checkout/confirm",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:126",
+          "text": "注文内容、配送先、価格、決済方法を最終確認する。"
+        },
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:127",
+          "text": "カート情報が古い場合や価格の不一致が発生している場合は注文を確定せず、修正のための導線を表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "注文内容と確定アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 133
+        },
+        {
+          "slug": "stale-cart",
+          "state_kind": "conflict",
+          "roles": "customer",
+          "scenario": "cart-version-invalidates-checkout",
+          "expected": "不一致の内容を説明し、カートまたは該当するステップへ戻す。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 134
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "注文処理中",
+      "classification": "Product",
+      "route": "/checkout/processing",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:160",
+          "text": "決済処理中の状態を表示し、再読み込みや再開の導線を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:161",
+          "text": "処理中の二重確定、再試行、キャンセルを禁止する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "payment-processing",
+          "expected": "決済処理中の状態と待機アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 167
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "注文完了",
+      "classification": "Product",
+      "route": "/checkout/complete",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:187",
+          "text": "決済完了、注文番号、および注文履歴への導線を表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "default",
+          "expected": "注文完了と注文確認アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 193
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-CHECKOUT-FAILED",
+      "label": "注文失敗",
+      "classification": "Product",
+      "route": "/checkout/failed",
+      "role": "Customer",
+      "path": "docs/spec/features/checkout-and-payment.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:213",
+          "text": "決済拒否の通知、再試行、カート画面や注文内容確認への導線を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/checkout-and-payment.md:214",
+          "text": "決済失敗時に、在庫や注文を完了・成功状態へ変更しない。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "payment-declined",
+          "expected": "失敗理由と再試行アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 220
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-ORDERS-LIST",
+      "label": "注文履歴",
+      "classification": "Product",
+      "route": "/orders",
+      "role": "Customer",
+      "path": "docs/spec/features/orders.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/orders.md:27",
+          "text": "カスタマー自身の注文番号、合計金額、支払い、配送、タイムラインを一覧表示する。"
+        },
+        {
+          "ref": "docs/spec/features/orders.md:28",
+          "text": "空状態、処理中、失敗をそれぞれ個別のステータス表示として扱う。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "注文一覧とステータスを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 34
+        },
+        {
+          "slug": "empty",
+          "state_kind": "empty",
+          "roles": "customer",
+          "scenario": "orders-empty",
+          "expected": "注文が存在しない旨とストアフロントへの導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 35
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-ORDERS-DETAIL",
+      "label": "注文詳細",
+      "classification": "Product",
+      "route": "/orders/[orderId]",
+      "role": "Customer",
+      "path": "docs/spec/features/orders.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/orders.md:61",
+          "text": "注文スナップショット、支払い、配送、タイムライン、レビュー投稿可否を表示する。"
+        },
+        {
+          "ref": "docs/spec/features/orders.md:62",
+          "text": "カスタマー本人の注文のみを表示し、その後に商品情報が変更されてもスナップショットの内容は変更しない。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "regular-member",
+          "expected": "注文スナップショットと配送状態を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 68
+        },
+        {
+          "slug": "reviewable",
+          "state_kind": "domain",
+          "roles": "customer",
+          "scenario": "reviewable-orders",
+          "expected": "配達完了となった商品のレビュー投稿導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 69
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-REVIEWS-EDITOR",
+      "label": "レビュー編集",
+      "classification": "Product",
+      "route": "/reviews/[orderItemId]",
+      "role": "Customer",
+      "path": "docs/spec/features/reviews.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/features/reviews.md:27",
+          "text": "配達完了かつ本人の注文明細に対してレビューを作成・編集する。"
+        },
+        {
+          "ref": "docs/spec/features/reviews.md:28",
+          "text": "published、hidden、deletedの状態を表示し、deletedのレビューを再投稿可能に見せない。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "customer",
+          "scenario": "reviewable-orders",
+          "expected": "評価、タイトル、本文、保存アクションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 34
+        },
+        {
+          "slug": "published",
+          "state_kind": "domain",
+          "roles": "customer",
+          "scenario": "reviewable-orders",
+          "expected": "既存レビューの編集状態を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop",
+          "source_line": 35
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-SUPPORTING-GUIDE",
+      "label": "ご利用ガイド",
+      "classification": "Supporting",
+      "route": "/guide",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/product-scope.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/product-scope.md:42",
+          "text": "ゲスト、カスタマー、オペレーター、管理者が、Scenario Shopの利用方法、固定アカウント、ロール、会員ランク特典を確認できる。"
+        },
+        {
+          "ref": "docs/spec/product-scope.md:43",
+          "text": "仕様の読み方と、安全に初期状態へ戻すリセット機能への導線を表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "ガイド本文とロール別の導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 49
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-SUPPORTING-TERMS",
+      "label": "利用規約",
+      "classification": "Supporting",
+      "route": "/legal/terms",
+      "role": "All",
+      "path": "docs/spec/product-scope.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/product-scope.md:69",
+          "text": "利用規約を閲覧できる。"
+        },
+        {
+          "ref": "docs/spec/product-scope.md:70",
+          "text": "ストアフロントへ戻るナビゲーションを提供する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "all",
+          "scenario": "default",
+          "expected": "利用規約本文の入口とナビゲーションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 76
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-SUPPORTING-PRIVACY",
+      "label": "プライバシーポリシー",
+      "classification": "Supporting",
+      "route": "/legal/privacy",
+      "role": "All",
+      "path": "docs/spec/product-scope.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/product-scope.md:96",
+          "text": "プライバシーポリシーを閲覧できる。"
+        },
+        {
+          "ref": "docs/spec/product-scope.md:97",
+          "text": "ストアフロントへ戻るナビゲーションを提供する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "all",
+          "scenario": "default",
+          "expected": "プライバシーポリシー本文の入口とナビゲーションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 103
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-SUPPORTING-COMMERCE",
+      "label": "特定商取引法に基づく表記",
+      "classification": "Supporting",
+      "route": "/legal/commerce",
+      "role": "All",
+      "path": "docs/spec/product-scope.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/product-scope.md:123",
+          "text": "模擬取引の表示と、外部決済・配送を行わない対象範囲を閲覧できる。"
+        },
+        {
+          "ref": "docs/spec/product-scope.md:124",
+          "text": "ストアフロントへ戻るナビゲーションを提供する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "all",
+          "scenario": "default",
+          "expected": "模擬取引の説明とナビゲーションを表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 130
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-BOUNDARY-FORBIDDEN",
+      "label": "アクセス禁止",
+      "classification": "Boundary",
+      "route": "/forbidden",
+      "role": "Guest / Customer / Operator / Admin",
+      "path": "docs/spec/roles-and-permissions.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/roles-and-permissions.md:37",
+          "text": "ロールまたは権限の不足によりアクセスできないルートであることを説明する。"
+        },
+        {
+          "ref": "docs/spec/roles-and-permissions.md:39",
+          "text": "利用者が安全にストアフロントやアクセス可能な導線へ戻れるアクションを表示する。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "guest, customer, operator, admin",
+          "scenario": "default",
+          "expected": "権限不足の説明と安全な戻り先を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 45
+        }
+      ]
+    },
+    {
+      "screen_id": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "ページが見つかりません",
+      "classification": "Boundary",
+      "route": "+not-found",
+      "role": "All",
+      "path": "docs/spec/ui-ux-contract.md",
+      "obligations": [
+        {
+          "ref": "docs/spec/ui-ux-contract.md:31",
+          "text": "存在しないルートであることを明示し、利用者がストアフロントへ戻るためのアクションを表示する。"
+        },
+        {
+          "ref": "docs/spec/ui-ux-contract.md:32",
+          "text": "フレームワーク内部のエントリではなく、ユーザーが直接観測できる境界サーフェスとして扱う。"
+        }
+      ],
+      "ui_states": [
+        {
+          "slug": "default",
+          "state_kind": "baseline",
+          "roles": "all",
+          "scenario": "missing-route",
+          "expected": "ページが見つからない旨と戻り先の導線を表示する。",
+          "visual_requirement": "required",
+          "visual_platforms": "web-desktop, android",
+          "source_line": 38
+        }
+      ]
+    }
+  ],
+  "legacy_actions": [
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "公開商品を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "主要カテゴリーを案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "新着商品を案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-04",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "セールを案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-05",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "会員ランク特典を案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "ゲスト用の導線を提供",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "顧客用の導線を提供",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "公開商品の一覧を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "ページネーション",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "ファセットによる絞り込み",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-04",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "ソート",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "商品詳細へ遷移",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "購入導線を提示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "画像を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "価格・セールを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "レビューサマリーを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-04",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "バリエーションを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-05",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "在庫・購入上限を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "有効なバリエーションを選択",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "カートに追加",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "選択不能・在庫切れの追加を拒否",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "商品名・商品コードで検索",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索サジェスト",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索ファセット",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索結果なしを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "条件見直し導線",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CATEGORY",
+      "label": "指定カテゴリーの公開商品一覧を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CATEGORY",
+      "label": "閲覧権限を満たさない商品を除外",
+      "current_authority": "docs/spec/features/storefront.md",
+      "legacy_source": "docs/spec/features/storefront.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "資格情報でログイン",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "アカウント状態・ロールを確認",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "ログイン拒否理由の表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "安全な内部リダイレクト",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "新規顧客登録",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "入力バリデーション",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "重複アカウント拒否",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "登録成功後の遷移",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "本人プロフィールを表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "会員ランクを表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "アカウント状態を表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "他ロールの機能・内部IDを表示しない",
+      "current_authority": "docs/spec/features/authentication.md",
+      "legacy_source": "docs/spec/features/authentication.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "ゲスト・顧客のカート明細",
+      "current_authority": "docs/spec/features/cart.md",
+      "legacy_source": "docs/spec/features/cart.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "数量と合計金額",
+      "current_authority": "docs/spec/features/cart.md",
+      "legacy_source": "docs/spec/features/cart.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "現在価格・問題の理由",
+      "current_authority": "docs/spec/features/cart.md",
+      "legacy_source": "docs/spec/features/cart.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "商品状態を再検証",
+      "current_authority": "docs/spec/features/cart.md",
+      "legacy_source": "docs/spec/features/cart.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "数量更新・不正明細修正",
+      "current_authority": "docs/spec/features/cart.md",
+      "legacy_source": "docs/spec/features/cart.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "明細を削除",
+      "current_authority": "docs/spec/features/cart.md",
+      "legacy_source": "docs/spec/features/cart.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "本人配送先一覧",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "配送先を追加",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "配送先を編集",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-04",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "既定の配送先に設定する",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "配送先未登録の案内・追加導線",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "注文配送先を選択",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "次の決済ステップに遷移",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "セッション再開を通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "古いセッションを通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "セッション置換を通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "決済方法を選択",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "確認画面へ遷移",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "不完全セッションを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "古いカートバージョンを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "最終注文内容を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "配送先を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "価格を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-04",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "決済方法を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "古いカートを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "価格不一致を拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "修正導線を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "決済処理中を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "再読み込み・再開の案内",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "二重確定を拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "処理中の再試行を拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "処理中キャンセルを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "決済完了を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "注文番号を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "注文履歴へ遷移",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "決済拒否を通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "許可された再試行",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "カート・確認へ戻る",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "決済失敗時の在庫維持",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "失敗注文を成功扱いしない",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "本人の注文一覧",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "支払・配送状況とタイムライン",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "空状態",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "処理中",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-03",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "失敗状態",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "注文スナップショットを表示",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "支払い・配送・タイムラインを表示",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-03",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "レビュー投稿可否を示す",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "他人の注文を拒否",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "過去注文スナップショットを維持",
+      "current_authority": "docs/spec/features/orders.md",
+      "legacy_source": "docs/spec/features/orders.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "配達完了注文のレビューを作成",
+      "current_authority": "docs/spec/features/reviews.md",
+      "legacy_source": "docs/spec/features/reviews.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "本人レビューを編集",
+      "current_authority": "docs/spec/features/reviews.md",
+      "legacy_source": "docs/spec/features/reviews.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "レビュー状態を表示",
+      "current_authority": "docs/spec/features/reviews.md",
+      "legacy_source": "docs/spec/features/reviews.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "削除済レビューの再投稿を拒否",
+      "current_authority": "docs/spec/features/reviews.md",
+      "legacy_source": "docs/spec/features/reviews.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "利用方法・固定アカウント情報",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "ロールとランク特典を案内",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "仕様の確認方法",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-02",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "リセットへの導線",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-TERMS",
+      "label": "利用規約を表示",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-TERMS",
+      "label": "ストアフロントに戻る",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-PRIVACY",
+      "label": "プライバシーポリシーを表示",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-PRIVACY",
+      "label": "ストアフロントに戻る",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-COMMERCE",
+      "label": "模擬取引・外部決済配送の対象外を案内",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-SUPPORTING-COMMERCE",
+      "label": "ストアフロントに戻る",
+      "current_authority": "docs/spec/product-scope.md",
+      "legacy_source": "docs/spec/product-scope.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-BOUNDARY-FORBIDDEN",
+      "label": "アクセス権限不足を示す",
+      "current_authority": "docs/spec/roles-and-permissions.md",
+      "legacy_source": "docs/spec/roles-and-permissions.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-BOUNDARY-FORBIDDEN",
+      "label": "安全な画面へ戻る",
+      "current_authority": "docs/spec/roles-and-permissions.md",
+      "legacy_source": "docs/spec/roles-and-permissions.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A01-01",
+      "kind": "action",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "未検出画面を表示",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "legacy_source": "docs/spec/ui-ux-contract.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A01-02",
+      "kind": "action",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "安全な画面に戻る",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "legacy_source": "docs/spec/ui-ux-contract.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A02-01",
+      "kind": "action",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "アプリ境界として未検出を表示",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "legacy_source": "docs/spec/ui-ux-contract.md",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-ACCOUNT-UPDATE-PROFILE",
+      "kind": "use_case",
+      "screen": null,
+      "label": "本人のプロフィールを更新する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/account-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-ACCOUNT-DELETE-ADDRESS",
+      "kind": "use_case",
+      "screen": null,
+      "label": "本人の配送先を削除する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/account-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-ACCOUNT-SUGGEST-ADDRESS",
+      "kind": "use_case",
+      "screen": null,
+      "label": "郵便番号から配送先候補を提示する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/account-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-AUTH-LOGOUT",
+      "kind": "use_case",
+      "screen": null,
+      "label": "ログアウトしてセッションを破棄する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/auth-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-CART-ACCEPT-PRICES",
+      "kind": "use_case",
+      "screen": null,
+      "label": "変更されたカート価格を確認・承諾する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/cart-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-CATALOG-LIST-REVIEWS",
+      "kind": "use_case",
+      "screen": null,
+      "label": "商品の公開レビューを一覧表示する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/catalog-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-REVIEW-DELETE",
+      "kind": "use_case",
+      "screen": null,
+      "label": "本人レビューを削除する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/review-user-use-cases.ts",
+      "planned_status": "NOT RUN"
+    },
+    {
+      "id": "UC-CART-MERGE",
+      "kind": "use_case",
+      "screen": null,
+      "label": "ログイン時にゲストカートと会員カートを統合する",
+      "current_authority": "see independent_use_case_authorities",
+      "legacy_source": "src/application/use-cases/auth-use-cases.ts",
+      "planned_status": "NOT RUN"
+    }
+  ],
+  "legacy_state_hints": [
+    {
+      "id": "SCREEN-STOREFRONT-HOME-S-empty-catalog",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "hint": "empty-catalog状態を表示・処理",
+      "legacy_source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-S-empty",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "hint": "empty状態を表示・処理",
+      "legacy_source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-S-many-products",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "hint": "many-products状態を表示・処理",
+      "legacy_source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-S-out-of-stock",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "hint": "out-of-stock状態を表示・処理",
+      "legacy_source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-S-low-stock",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "hint": "low-stock状態を表示・処理",
+      "legacy_source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-S-no-results",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "hint": "no-results状態を表示・処理",
+      "legacy_source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-S-validation-error",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "hint": "validation-error状態を表示・処理",
+      "legacy_source": "docs/spec/features/authentication.md"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-S-validation-error",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "hint": "validation-error状態を表示・処理",
+      "legacy_source": "docs/spec/features/authentication.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-S-empty",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "hint": "empty状態を表示・処理",
+      "legacy_source": "docs/spec/features/cart.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-S-invalid-items",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "hint": "invalid-items状態を表示・処理",
+      "legacy_source": "docs/spec/features/cart.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-S-empty",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "hint": "empty状態を表示・処理",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-S-resume-notice",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "hint": "resume-notice状態を表示・処理",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-S-stale-cart",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "hint": "stale-cart状態を表示・処理",
+      "legacy_source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-S-empty",
+      "screen": "SCREEN-ORDERS-LIST",
+      "hint": "empty状態を表示・処理",
+      "legacy_source": "docs/spec/features/orders.md"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-S-reviewable",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "hint": "reviewable状態を表示・処理",
+      "legacy_source": "docs/spec/features/orders.md"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-S-published",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "hint": "published状態を表示・処理",
+      "legacy_source": "docs/spec/features/reviews.md"
+    }
+  ],
+  "counts": {
+    "screens": 25,
+    "normative_screen_bullets": 49,
+    "normative_ui_states": 41,
+    "legacy_primary": 117,
+    "legacy_state_hints": 16
+  },
+  "independent_use_case_authorities": {
+    "UC-ACCOUNT-UPDATE-PROFILE": "docs/spec/features/authentication.md (current behavior; exact editable field oracles require clarification)",
+    "UC-ACCOUNT-DELETE-ADDRESS": "docs/spec/features/checkout-and-payment.md",
+    "UC-ACCOUNT-SUGGEST-ADDRESS": "docs/spec/features/checkout-and-payment.md (current behavior; ZIP dataset semantics require clarification)",
+    "UC-AUTH-LOGOUT": "docs/spec/features/authentication.md; docs/spec/roles-and-permissions.md",
+    "UC-CART-ACCEPT-PRICES": "BR-CART-003 / AC-CART-003",
+    "UC-CATALOG-LIST-REVIEWS": "BR-STOREFRONT-003 / BR-REVIEW-002",
+    "UC-REVIEW-DELETE": "BR-REVIEW-001 / BR-REVIEW-002",
+    "UC-CART-MERGE": "BR-CART-002 / AC-CART-002"
+  }
+}
