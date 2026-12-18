@@ -1,0 +1,74 @@
+# Save as run-candidate-reuse.py and pass the replay outputs, skills checkout
+# and execution-recheck.json. This only emits a non-authoritative plan and decision.
+from pathlib import Path
+import hashlib, json, runpy, sys
+
+p, repo, f = map(Path,sys.argv[1:4])
+skills = repo / "skills"
+load = lambda n: json.loads((p / n).read_bytes())
+sha = lambda f: "sha256:" + hashlib.sha256(f.read_bytes()).hexdigest()
+r = runpy.run_path(str(skills / "regression-testing/scripts/regression_runtime.py"))
+k = runpy.run_path(str(skills / "qa-knowledge/scripts/knowledge_runtime.py"))
+a = load("test-case-design-verify-result.json")
+cases = [e for e in load("case_structure-result.json")["payload"]["entities"] if e["entity_type"] == "tc"]
+assert a["valid"] and not a["issues"] and len(cases) == 16
+assert {e["entity_ref"] for e in cases} == {
+    e["entity_ref"] for e in a["expected_entities"]
+    if e["entity_type"] == "tc" and e["skill"] == "test-case-design"
+}
+files = ["case_structure-result.json", "test-case-design-verify-result.json", "coverage-result.json"]
+revs = [dict(source_ref="replay:" + name, revision=sha(p / name)) for name in files]
+case_src = revs[0]
+scope = "scenario-shop-purchase-design-replay"
+discovery = dict(
+    discovery_roots=[case_src["source_ref"]], listing_complete=True, source_revisions=revs,
+    cases=[dict(tc_ref=e["entity_ref"], source_ref=case_src["source_ref"],
+                source_revision=case_src["revision"], lifecycle_status="current",
+                content_fingerprint=e["content_fingerprint"]) for e in cases],
+)
+s = r["build_discovery_snapshot"](discovery)
+m = r["reconcile_membership"](s, [
+    dict(tc_ref=e["tc_ref"], decision="member", reason="固定購入フローの回帰候補（採用未決）",
+         source_refs=[x["source_ref"] for x in revs], source_revisions=revs)
+    for e in s["cases"]
+])
+assert s["complete"] and m["complete"] and not s["issues"] and not m["issues"]
+b = {**m, "scope_identity": scope, "discovery_snapshot_ref": s["snapshot_ref"], "source_revisions": revs}
+current = r["check_baseline_currentness"](b, {**r["build_discovery_snapshot"](discovery), "scope_identity": scope})
+unknown = r["check_baseline_currentness"](b, {**s, "scope_identity": scope, "source_revisions": revs[:-1]})
+labels = {x["case"]: x["model"].split("-0",1)[0] for x in load("summary.json")["model_case_links"]}
+selected = sorted(tc for tc in m["member_tc_refs"] if labels[tc] in {"bva", "decision"})
+plan = r["plan_run"](b, requested_scope="selected", requested_tc_refs=selected, currentness=current)
+negative = r["plan_run"](b, requested_scope="full", currentness=unknown)
+assert len(selected) == 10 and current["status"] == "current" and plan["status"] == "ready"
+assert not plan["suite_complete"] and negative["status"] == "blocked"
+used = json.loads(f.read_bytes())
+rev = used["run_source_revision"]
+assert all(used[x]["rec"]["collection_complete"] and not used[x]["rec"]["tc_verdicts_assessed"]
+           for x in ("browser", "integration"))
+tracked = sorted({
+    "qa-training-store@" + rev + ":" + e["path"]
+    for x in ("browser", "integration") for e in used[x]["rec"]["results"]
+    if not e["path"].startswith(".artifacts/")
+})
+references = r["select_auxiliary_testware"](
+    requested_refs=[], user_explicit_refs=[], policy_refs=[], available_refs=tracked, reference_only_refs=tracked,
+)
+assert references["status"] == "ready" and not references["execution_ready"] and not references["tc_coverage_refs"]
+know_i = dict(
+    identity={"kind":"test_focus","scope_refs":["scenario-shop/purchase","regression-reuse"],
+              "focus":"quantity-boundary-rejection-keeps-cart-state"},
+    source_verified=True, scope_known=True, applicability_known=True, dependencies_known=True,
+    root_snapshot_complete=False,
+)
+know = k["plan_create"](**know_i)
+assert know["status"] == "blocked" and know["missing"] == ["root_snapshot"]
+print(json.dumps(dict(
+    scope=scope, candidate_only=True, source_revisions=revs, execution_recheck_sha=sha(f),
+    evidence_refs={x:used[x]["rec"]["raw_ref"] for x in ("browser","integration")},
+    discovery_snapshot_ref=s["snapshot_ref"], design_population=len(cases),
+    locked_scope_membership_complete=m["complete"], currentness=current, selected_plan=plan,
+    unselected_formal_tcs=sorted(set(m["member_tc_refs"])-set(selected)),
+    full_plan_missing_revision_control=negative,testware_references_only=references, formal_tc_execution_count=0,
+    qa_knowledge_input=know_i,qa_knowledge_output=know,knowledge_entry_saved=False
+),ensure_ascii=False,indent=2))

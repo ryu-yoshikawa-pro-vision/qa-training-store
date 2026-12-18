@@ -1,0 +1,164 @@
+{
+  "axes": {
+    "efficiency": {
+      "metrics": [
+        {
+          "axis": "efficiency",
+          "metric_id": "browser-run-elapsed",
+          "reasons": [],
+          "status": "measured",
+          "value": 35.0
+        },
+        {
+          "axis": "efficiency",
+          "metric_id": "human-time-saved",
+          "reasons": [
+            "no_value_or_source_or_denominator"
+          ],
+          "status": "unmeasured"
+        }
+      ],
+      "status": "measured",
+      "trend": "no_change_or_baseline",
+      "unresolved_metrics": [
+        "human-time-saved"
+      ]
+    },
+    "process": {
+      "metrics": [
+        {
+          "axis": "process",
+          "metric_id": "cleanup-owned-server",
+          "reasons": [],
+          "status": "measured",
+          "value": 1.0
+        }
+      ],
+      "status": "measured",
+      "trend": "no_change_or_baseline",
+      "unresolved_metrics": []
+    },
+    "quality": {
+      "metrics": [
+        {
+          "axis": "quality",
+          "metric_id": "browser-selected-pass",
+          "reasons": [],
+          "status": "measured",
+          "value": 1.0
+        },
+        {
+          "axis": "quality",
+          "metric_id": "vitest-selected-pass",
+          "reasons": [],
+          "status": "measured",
+          "value": 1.0
+        }
+      ],
+      "status": "measured",
+      "trend": "no_change_or_baseline",
+      "unresolved_metrics": []
+    },
+    "reusability": {
+      "metrics": [
+        {
+          "axis": "reusability",
+          "metric_id": "reuse-existing-browser-spec",
+          "reasons": [],
+          "status": "measured",
+          "value": 0.7777777777777778
+        },
+        {
+          "axis": "reusability",
+          "metric_id": "other-project-reuse",
+          "reasons": [
+            "no_value_or_source_or_denominator"
+          ],
+          "status": "unmeasured"
+        }
+      ],
+      "status": "measured",
+      "trend": "no_change_or_baseline",
+      "unresolved_metrics": [
+        "other-project-reuse"
+      ]
+    },
+    "traceability": {
+      "metrics": [
+        {
+          "axis": "traceability",
+          "metric_id": "selected-e2e-plan-identity-trace",
+          "reasons": [],
+          "status": "measured",
+          "value": 1.0
+        }
+      ],
+      "status": "measured",
+      "trend": "no_change_or_baseline",
+      "unresolved_metrics": []
+    }
+  },
+  "composite_score": null,
+  "invalid_metrics": [],
+  "metrics": [
+    {
+      "axis": "traceability",
+      "metric_id": "selected-e2e-plan-identity-trace",
+      "reasons": [],
+      "status": "measured",
+      "value": 1.0
+    },
+    {
+      "axis": "quality",
+      "metric_id": "browser-selected-pass",
+      "reasons": [],
+      "status": "measured",
+      "value": 1.0
+    },
+    {
+      "axis": "quality",
+      "metric_id": "vitest-selected-pass",
+      "reasons": [],
+      "status": "measured",
+      "value": 1.0
+    },
+    {
+      "axis": "efficiency",
+      "metric_id": "browser-run-elapsed",
+      "reasons": [],
+      "status": "measured",
+      "value": 35.0
+    },
+    {
+      "axis": "process",
+      "metric_id": "cleanup-owned-server",
+      "reasons": [],
+      "status": "measured",
+      "value": 1.0
+    },
+    {
+      "axis": "reusability",
+      "metric_id": "reuse-existing-browser-spec",
+      "reasons": [],
+      "status": "measured",
+      "value": 0.7777777777777778
+    },
+    {
+      "axis": "reusability",
+      "metric_id": "other-project-reuse",
+      "reasons": [
+        "no_value_or_source_or_denominator"
+      ],
+      "status": "unmeasured"
+    },
+    {
+      "axis": "efficiency",
+      "metric_id": "human-time-saved",
+      "reasons": [
+        "no_value_or_source_or_denominator"
+      ],
+      "status": "unmeasured"
+    }
+  ],
+  "rejected_claims": []
+}

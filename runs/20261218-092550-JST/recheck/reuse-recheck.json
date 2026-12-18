@@ -1,0 +1,109 @@
+{
+  "scope": "scenario-shop-purchase-design-replay",
+  "candidate_only": true,
+  "source_revisions": [
+    {
+      "source_ref": "replay:case_structure-result.json",
+      "revision": "sha256:443a90bb4bda343227f7ee87af20a696f8831b7b6f816e7faf990fe37f6fe945"
+    },
+    {
+      "source_ref": "replay:test-case-design-verify-result.json",
+      "revision": "sha256:a3af6061919189dee1cc4184eb0d9643b68e4c949d863964bc3715a4d34482ce"
+    },
+    {
+      "source_ref": "replay:coverage-result.json",
+      "revision": "sha256:e62c365e0385e0349eed76f52ca88a3f33f95f4bb3b155f91bf79c714ae6d696"
+    }
+  ],
+  "execution_recheck_sha": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475",
+  "evidence_refs": {
+    "browser": "sha256:f3edda505184f2f1d165916bb53b5a7a2f74a95861e11b7c87b0c3cf196cc9de",
+    "integration": "sha256:09e503ed5a3fd61091434928eef6c18dc14223d9c3468ab7e9b35cc2f2238bd3"
+  },
+  "discovery_snapshot_ref": "DS-c17be8d43306b10751852bdd57b55c7b32776d06e45d1452da184e82ec3807d3",
+  "design_population": 16,
+  "locked_scope_membership_complete": true,
+  "currentness": {
+    "status": "current",
+    "changed_sources": [],
+    "reason": "dependencies_match"
+  },
+  "selected_plan": {
+    "status": "ready",
+    "scope": "selected",
+    "selected_tc_refs": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-004",
+      "TC-005",
+      "TC-006",
+      "TC-013",
+      "TC-014",
+      "TC-015",
+      "TC-016"
+    ],
+    "suite_complete": false
+  },
+  "unselected_formal_tcs": [
+    "TC-007",
+    "TC-008",
+    "TC-009",
+    "TC-010",
+    "TC-011",
+    "TC-012"
+  ],
+  "full_plan_missing_revision_control": {
+    "status": "blocked",
+    "reason": "baseline_not_current",
+    "selected_tc_refs": []
+  },
+  "testware_references_only": {
+    "status": "ready",
+    "execution_ready": false,
+    "selected_refs": [],
+    "auxiliary_routes": [
+      {
+        "testware_ref": "qa-training-store@c508253aaccabbd24e403c0945f47ed8a1766cfe:e2e/web/phase1-required.spec.ts",
+        "selection_basis": "reference_only",
+        "completion_required": false
+      },
+      {
+        "testware_ref": "qa-training-store@c508253aaccabbd24e403c0945f47ed8a1766cfe:tests/integration/cart-use-cases.test.ts",
+        "selection_basis": "reference_only",
+        "completion_required": false
+      },
+      {
+        "testware_ref": "qa-training-store@c508253aaccabbd24e403c0945f47ed8a1766cfe:tests/integration/checkout-order-use-cases.test.ts",
+        "selection_basis": "reference_only",
+        "completion_required": false
+      }
+    ],
+    "tc_member_count": 0,
+    "tc_coverage_refs": []
+  },
+  "formal_tc_execution_count": 0,
+  "qa_knowledge_input": {
+    "identity": {
+      "kind": "test_focus",
+      "scope_refs": [
+        "scenario-shop/purchase",
+        "regression-reuse"
+      ],
+      "focus": "quantity-boundary-rejection-keeps-cart-state"
+    },
+    "source_verified": true,
+    "scope_known": true,
+    "applicability_known": true,
+    "dependencies_known": true,
+    "root_snapshot_complete": false
+  },
+  "qa_knowledge_output": {
+    "status": "blocked",
+    "reason": "entry_activation_prerequisites_missing",
+    "missing": [
+      "root_snapshot"
+    ]
+  },
+  "knowledge_entry_saved": false
+}

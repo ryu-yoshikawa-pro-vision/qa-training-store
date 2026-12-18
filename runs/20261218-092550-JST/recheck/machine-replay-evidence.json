@@ -1,0 +1,676 @@
+{
+  "baseline": {
+    "artifact_hashes": {
+      "authority-result.json": "91a5502433bb4ed6805ac8c53496946b9e1d0e7af6ecb7a954cfc9c2d84cd07a",
+      "coverage-input.json": "e00eca93a7fa30bdc6b8aec93d2f8b02f9c3519c967303c018920cfeee121577",
+      "coverage-result.json": "0732299d9ff5bbd198bf7abf38cdb91106b2de0e88ace236aad2c069225109e6",
+      "started-requested-scopes.json": "49abd29ab5f7fa4c773d1430e55b36728679dd3470f191bf209a9e0086b6d209",
+      "test-condition-design-verify-result.json": "384a671eab64b485a38b3d69103421978f123a6a50d6d65bfe8e40e2af6c2ffe",
+      "workflow-input.json": "5f09071dce853a89444b6710e4d613c4b9a6b3b01ca7a924a5f0a01bd3b599fc",
+      "workflow-result.json": "2c667966b0e2658bd657c7d478b58b39c9a0061b2aa3045f4cf819cafeb0335e"
+    },
+    "coverage": {
+      "issues": [
+        {
+          "blocking": true,
+          "generation_fingerprint": "sha256:60b8ecba25cd8218d5a1f847394cf9cb5d1335aeef20834dc3cd69d1c6e34547",
+          "issue_type": "invalid_input",
+          "message": "materialize runtime unitが重複しています",
+          "model_key": null,
+          "runtime_unit_key": "artifact:traceability:all",
+          "skill": "coverage-analysis",
+          "target_key": null
+        }
+      ],
+      "result_status": "blocked",
+      "runtime_status": "invalid_input"
+    },
+    "design_cases_are_not_executed_tests": true,
+    "edges": 52,
+    "nodes": 54,
+    "owner_verifiers": {
+      "spec-analysis": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-analysis": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-case-design": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-condition-design": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-requirement-design": {
+        "issue_count": 0,
+        "valid": true
+      }
+    },
+    "runtime_contract_sha256": "60a3ca25f2e3d9433e44efe237224b0c499838039bfcb540f1a829d7ce99787c",
+    "runtime_unit_count": 12,
+    "scope_limit": "The exact coverage target models are TCN-002 and TCN-004. Other representative E2E scenarios and formal release approval remain separate.",
+    "skills_sha": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+    "source": "New replay from pinned product specs; direct design inputs from prior PR #239; not byte-for-byte earlier artifacts",
+    "training_sha": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+    "workflow": {
+      "issues": [
+        {
+          "blocking": true,
+          "generation_fingerprint": "sha256:43c2c115688b608bc52259893d5c3f50ee9cd97cf450f92efb9b8cdc7610e888",
+          "issue_type": "invalid_input",
+          "message": "materialize runtime unitが重複しています",
+          "model_key": null,
+          "runtime_unit_key": "artifact:workflow_runtime:all",
+          "skill": "qa-workflow",
+          "target_key": null
+        }
+      ],
+      "result_status": "blocked",
+      "runtime_status": "invalid_input"
+    }
+  },
+  "corrected": {
+    "artifact_hashes": {
+      "authority-result.json": "91a5502433bb4ed6805ac8c53496946b9e1d0e7af6ecb7a954cfc9c2d84cd07a",
+      "coverage-analysis-verify-result.json": "f37900b6aabcf472fb212aed70da8b1a9fa1bfb946eb17731d63e9de352d05fb",
+      "coverage-input.json": "7958b2f6ed9af4277064a5753e2043a236276965e693d15e304b534773f4d64a",
+      "coverage-result.json": "e62c365e0385e0349eed76f52ca88a3f33f95f4bb3b155f91bf79c714ae6d696",
+      "qa-workflow-verify-result.json": "8161260d096d3b1008d5015cbe06c9dddd64f0ba0bbd028f1c2f17633e04b595",
+      "started-requested-scopes.json": "49abd29ab5f7fa4c773d1430e55b36728679dd3470f191bf209a9e0086b6d209",
+      "test-condition-design-verify-result.json": "dd65a9feb16eda4b7abd3dbcadd06f9227f4596f7b92eff5f0cde34da18593b7",
+      "workflow-input.json": "90eb912f7f52d64171c2070c7d1314b7ce674d81ec7b44bc27d44b45ef05ccae",
+      "workflow-result.json": "32669f38a125162c9c75dd9210f90f44f6c9342ba39fab83932bddc10b3799c4"
+    },
+    "coverage": {
+      "can_complete": true,
+      "issues": [],
+      "result_status": "ready",
+      "runtime_status": "ok"
+    },
+    "design_cases_are_not_executed_tests": true,
+    "edges": 52,
+    "nodes": 54,
+    "owner_verifiers": {
+      "coverage-analysis": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "qa-workflow": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "spec-analysis": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-analysis": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-case-design": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-condition-design": {
+        "issue_count": 0,
+        "valid": true
+      },
+      "test-requirement-design": {
+        "issue_count": 0,
+        "valid": true
+      }
+    },
+    "runtime_contract_sha256": "ebb9293a53a0bdd1a464600df6638cd3fa1f595de897159173935300b118d95d",
+    "runtime_unit_count": 13,
+    "scope_limit": "The exact coverage target models are TCN-002 and TCN-004. Other representative E2E scenarios and formal release approval remain separate.",
+    "skills_sha": "70efc8eb1ccf3a5a24c2b8011e8286fcf8474202",
+    "source": "New replay from pinned product specs; direct design inputs from prior PR #239; not byte-for-byte earlier artifacts",
+    "training_sha": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+    "workflow": {
+      "can_complete": true,
+      "issues": [],
+      "result_status": "ready",
+      "runtime_status": "ok"
+    }
+  },
+  "formal_release_decision": "Not evaluated or approved",
+  "frozen_start_request": [
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-analysis",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-requirement-design",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-condition-design",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "test-case-design",
+      "target": null
+    },
+    {
+      "execution_range": null,
+      "requirement": "required",
+      "skill": "coverage-analysis",
+      "target": null
+    }
+  ],
+  "model_case_links": [
+    {
+      "case": "TC-001",
+      "ci": "TCN-002-CI01",
+      "design_target": {
+        "scenario": "mug",
+        "value": 6
+      },
+      "model": "bva-001"
+    },
+    {
+      "case": "TC-002",
+      "ci": "TCN-002-CI02",
+      "design_target": {
+        "scenario": "mug",
+        "value": 5
+      },
+      "model": "bva-001"
+    },
+    {
+      "case": "TC-003",
+      "ci": "TCN-002-CI03",
+      "design_target": {
+        "scenario": "mug",
+        "value": 4
+      },
+      "model": "bva-001"
+    },
+    {
+      "case": "TC-004",
+      "ci": "TCN-002-CI04",
+      "design_target": {
+        "scenario": "shirt-m",
+        "value": 4
+      },
+      "model": "bva-001"
+    },
+    {
+      "case": "TC-005",
+      "ci": "TCN-002-CI05",
+      "design_target": {
+        "scenario": "shirt-m",
+        "value": 3
+      },
+      "model": "bva-001"
+    },
+    {
+      "case": "TC-006",
+      "ci": "TCN-002-CI06",
+      "design_target": {
+        "scenario": "shirt-m",
+        "value": 2
+      },
+      "model": "bva-001"
+    },
+    {
+      "case": "TC-007",
+      "ci": "TCN-002-CI07",
+      "design_target": {
+        "scenario": "mug",
+        "value": 6
+      },
+      "model": "ep-001"
+    },
+    {
+      "case": "TC-008",
+      "ci": "TCN-002-CI08",
+      "design_target": {
+        "scenario": "mug",
+        "value": 0
+      },
+      "model": "ep-001"
+    },
+    {
+      "case": "TC-009",
+      "ci": "TCN-002-CI09",
+      "design_target": {
+        "scenario": "mug",
+        "value": 1
+      },
+      "model": "ep-001"
+    },
+    {
+      "case": "TC-010",
+      "ci": "TCN-002-CI10",
+      "design_target": {
+        "scenario": "shirt-m",
+        "value": 4
+      },
+      "model": "ep-001"
+    },
+    {
+      "case": "TC-011",
+      "ci": "TCN-002-CI11",
+      "design_target": {
+        "scenario": "shirt-m",
+        "value": 0
+      },
+      "model": "ep-001"
+    },
+    {
+      "case": "TC-012",
+      "ci": "TCN-002-CI12",
+      "design_target": {
+        "scenario": "shirt-m",
+        "value": 1
+      },
+      "model": "ep-001"
+    },
+    {
+      "case": "TC-013",
+      "ci": "TCN-004-CI01",
+      "design_target": {
+        "price_current": true,
+        "rule": "R-v0-p1",
+        "version_current": false
+      },
+      "model": "decision-001"
+    },
+    {
+      "case": "TC-014",
+      "ci": "TCN-004-CI02",
+      "design_target": {
+        "price_current": false,
+        "rule": "R-v1-p0",
+        "version_current": true
+      },
+      "model": "decision-001"
+    },
+    {
+      "case": "TC-015",
+      "ci": "TCN-004-CI03",
+      "design_target": {
+        "price_current": true,
+        "rule": "R-v1-p1",
+        "version_current": true
+      },
+      "model": "decision-001"
+    },
+    {
+      "case": "TC-016",
+      "ci": "TCN-004-CI04",
+      "design_target": {
+        "price_current": false,
+        "rule": "R-v0-p0",
+        "version_current": false
+      },
+      "model": "decision-001"
+    }
+  ],
+  "negative_control_note": "The corrected workflow remains incomplete on the frozen baseline input until valid coverage evidence is added. Fresh corrected execution then passes both aggregate and owner-contract checks.",
+  "phase_owners": {
+    "combined_machine_acceptance": {
+      "can_complete": true,
+      "final_verify_runtime_evidence": {
+        "issues": [],
+        "sha256": "85185fd9101bd5112b2afeee53791a443ad620e90454094d6f8eab9f8b27d680",
+        "valid": true
+      },
+      "input_sha256": "c3f2b70d790923a555e9e8985e853a3a0476c87c0bfdb395ecedf2b5d84cebc6",
+      "issues": [],
+      "output_sha256": "84c11d2a7d49d5724d9194b4a5869d6eb699f92439a88c6e2104d0b097391fe5",
+      "result_status": "ready",
+      "runtime_status": "ok",
+      "unverified_scopes": [],
+      "verified_owner_scopes": [
+        {
+          "execution_range": null,
+          "skill": "e2e-test-selection",
+          "target": "E2ESEL-001",
+          "verified_artifact": {
+            "artifact_ref": "E2ESEL-001",
+            "artifact_revision": 1,
+            "content_hash": "d4a13ddc258a66ce23f3db50cefa22f8af7d0b7412258c96f4b7a391de0c1076"
+          }
+        },
+        {
+          "execution_range": null,
+          "skill": "test-reporting",
+          "target": "RPT-9c2868248ecc444c728b37bbef0a0676292816f8",
+          "verified_artifact": {
+            "artifact_ref": "RPT-9c2868248ecc444c728b37bbef0a0676292816f8",
+            "artifact_revision": "sha256:c3f16bd8d0f2a365c0887b0ea5bbe8dd42ede84f8ade01f26ff5df54c84c34c9",
+            "content_hash": "b22c1b7860f7cf7cbf5f9153944e473a6617b1961531354976652c1b85942e08"
+          }
+        }
+      ]
+    },
+    "combined_machine_formal_f_negative_control": {
+      "can_complete": false,
+      "input_sha256": "95f903db73770563bd5f17a946e56bb21faa120b2c00aea0a10faf51a9c9285f",
+      "issues": [
+        {
+          "blocking": true,
+          "execution_range": null,
+          "generation_fingerprint": "sha256:30e8cc4f9d1052dca2231c720ab228a7c71367e0ec130a2511b57052c2c29c3a",
+          "issue_type": "owner_verification_failed",
+          "model_key": null,
+          "reason": "approval_not_satisfied",
+          "runtime_unit_key": "artifact:workflow_runtime:all",
+          "skill": "test-management",
+          "target": "tm-plan:scenario-shop-purchase-local-browser",
+          "target_key": null
+        },
+        {
+          "blocking": true,
+          "execution_range": null,
+          "generation_fingerprint": "sha256:30e8cc4f9d1052dca2231c720ab228a7c71367e0ec130a2511b57052c2c29c3a",
+          "issue_type": "owner_verification_failed",
+          "model_key": null,
+          "reason": "approval_not_satisfied",
+          "runtime_unit_key": "artifact:workflow_runtime:all",
+          "skill": "test-management",
+          "target": "tm-plan:scenario-shop-purchase-local-integration",
+          "target_key": null
+        },
+        {
+          "blocking": true,
+          "execution_range": null,
+          "generation_fingerprint": "sha256:30e8cc4f9d1052dca2231c720ab228a7c71367e0ec130a2511b57052c2c29c3a",
+          "issue_type": "owner_verification_failed",
+          "model_key": null,
+          "reason": "approval_not_satisfied",
+          "runtime_unit_key": "artifact:workflow_runtime:all",
+          "skill": "test-requirements-analysis",
+          "target": "artifact:qra-scenario-shop-purchase",
+          "target_key": null
+        },
+        {
+          "blocking": true,
+          "execution_range": null,
+          "generation_fingerprint": "sha256:30e8cc4f9d1052dca2231c720ab228a7c71367e0ec130a2511b57052c2c29c3a",
+          "issue_type": "owner_verification_failed",
+          "model_key": null,
+          "reason": "source_not_current",
+          "runtime_unit_key": "artifact:workflow_runtime:all",
+          "skill": "test-architecture-design",
+          "target": "artifact:arch-scenario-shop-purchase",
+          "target_key": null
+        }
+      ],
+      "output_sha256": "426f2ac9e00d47c22b29d330a7343481b72412016f080958067980dde014c91c",
+      "result_status": "unresolved",
+      "runtime_status": "ok",
+      "unverified_scopes": [
+        {
+          "execution_range": null,
+          "reason": "approval_not_satisfied",
+          "skill": "test-requirements-analysis",
+          "target": "artifact:qra-scenario-shop-purchase"
+        },
+        {
+          "execution_range": null,
+          "reason": "source_not_current",
+          "skill": "test-architecture-design",
+          "target": "artifact:arch-scenario-shop-purchase"
+        },
+        {
+          "execution_range": null,
+          "reason": "approval_not_satisfied",
+          "skill": "test-management",
+          "target": "tm-plan:scenario-shop-purchase-local-browser"
+        },
+        {
+          "execution_range": null,
+          "reason": "approval_not_satisfied",
+          "skill": "test-management",
+          "target": "tm-plan:scenario-shop-purchase-local-integration"
+        }
+      ],
+      "verified_owner_scopes": [
+        {
+          "execution_range": null,
+          "skill": "e2e-test-selection",
+          "target": "E2ESEL-001",
+          "verified_artifact": {
+            "artifact_ref": "E2ESEL-001",
+            "artifact_revision": 1,
+            "content_hash": "d4a13ddc258a66ce23f3db50cefa22f8af7d0b7412258c96f4b7a391de0c1076"
+          }
+        },
+        {
+          "execution_range": null,
+          "skill": "test-reporting",
+          "target": "RPT-9c2868248ecc444c728b37bbef0a0676292816f8",
+          "verified_artifact": {
+            "artifact_ref": "RPT-9c2868248ecc444c728b37bbef0a0676292816f8",
+            "artifact_revision": "sha256:c3f16bd8d0f2a365c0887b0ea5bbe8dd42ede84f8ade01f26ff5df54c84c34c9",
+            "content_hash": "b22c1b7860f7cf7cbf5f9153944e473a6617b1961531354976652c1b85942e08"
+          }
+        }
+      ]
+    },
+    "e2e-test-selection": {
+      "currentness": "current",
+      "owner": "verified",
+      "owner_reason": null,
+      "runtime": "ok",
+      "selected_count": 9,
+      "status": "ready"
+    },
+    "test-architecture-design": {
+      "complete": false,
+      "counts": null,
+      "currentness": "incomplete",
+      "issues": [
+        "upstream_unconfirmed",
+        "requirement_unconfirmed",
+        "level_unconfirmed",
+        "level_unconfirmed"
+      ],
+      "open": null,
+      "owner_reason": "source_not_current",
+      "readback_valid": true,
+      "status": "unverified",
+      "valid": true
+    },
+    "test-management": {
+      "note": "One target environment per plan; combined evidence is in test-reporting.",
+      "plans": {
+        "browser": {
+          "complete": false,
+          "counts": {
+            "acquired": 1,
+            "acquisition_unknown": 0,
+            "cancelled": 0,
+            "executed": 1,
+            "execution_failed": 0,
+            "fail": 0,
+            "not_acquired": 0,
+            "not_applicable": 0,
+            "not_run": 0,
+            "partial": 0,
+            "pass": 1,
+            "planned_total": 1,
+            "readback_missing": 0,
+            "required_total": 1,
+            "result_unknown": 0,
+            "running": 0,
+            "unavailable": 0,
+            "undetermined": 0,
+            "unjudged": 0,
+            "zero_confirmed": 0
+          },
+          "currentness": "current",
+          "issues": [],
+          "open": {
+            "approval_not_effective": []
+          },
+          "owner_reason": "approval_not_satisfied",
+          "readback_valid": true,
+          "status": "unverified",
+          "valid": true
+        },
+        "integration": {
+          "complete": false,
+          "counts": {
+            "acquired": 1,
+            "acquisition_unknown": 0,
+            "cancelled": 0,
+            "executed": 1,
+            "execution_failed": 0,
+            "fail": 0,
+            "not_acquired": 0,
+            "not_applicable": 0,
+            "not_run": 0,
+            "partial": 0,
+            "pass": 1,
+            "planned_total": 1,
+            "readback_missing": 0,
+            "required_total": 1,
+            "result_unknown": 0,
+            "running": 0,
+            "unavailable": 0,
+            "undetermined": 0,
+            "unjudged": 0,
+            "zero_confirmed": 0
+          },
+          "currentness": "current",
+          "issues": [],
+          "open": {
+            "approval_not_effective": []
+          },
+          "owner_reason": "approval_not_satisfied",
+          "readback_valid": true,
+          "status": "unverified",
+          "valid": true
+        }
+      },
+      "state": "draft"
+    },
+    "test-reporting": {
+      "by_unit": {
+        "resolved_primary_testcase": {
+          "FAIL": 0,
+          "PASS": 9,
+          "complete": true,
+          "pass_rate": 1.0,
+          "planned": 9,
+          "source_ids": [
+            "browser"
+          ]
+        },
+        "test": {
+          "FAIL": 0,
+          "PASS": 33,
+          "complete": true,
+          "pass_rate": 1.0,
+          "planned": 33,
+          "source_ids": [
+            "integration"
+          ]
+        }
+      },
+      "exit_judgement": "undetermined",
+      "issues": [
+        "plan_not_approved"
+      ],
+      "owner": "verified",
+      "plan_approval_state": "draft",
+      "snapshot_ref": "RPT-9c2868248ecc444c728b37bbef0a0676292816f8"
+    },
+    "test-requirements-analysis": {
+      "complete": false,
+      "counts": null,
+      "currentness": "current",
+      "issues": [
+        "approval_not_approved"
+      ],
+      "open": null,
+      "owner_reason": "approval_not_satisfied",
+      "readback_valid": true,
+      "status": "unverified",
+      "valid": true
+    }
+  },
+  "proof_scope": "Pinned product specs -> scoped design; real execution confirmation and formal approval are separate",
+  "same_byte_negative_and_positive_controls": {
+    "coverage": {
+      "baseline": {
+        "can_complete": null,
+        "issues": [
+          {
+            "blocking": true,
+            "generation_fingerprint": "sha256:60b8ecba25cd8218d5a1f847394cf9cb5d1335aeef20834dc3cd69d1c6e34547",
+            "issue_type": "invalid_input",
+            "message": "materialize runtime unitが重複しています",
+            "model_key": null,
+            "runtime_unit_key": "artifact:traceability:all",
+            "skill": "coverage-analysis",
+            "target_key": null
+          }
+        ],
+        "result_status": "blocked",
+        "runtime_status": "invalid_input"
+      },
+      "corrected": {
+        "can_complete": true,
+        "issues": [],
+        "result_status": "ready",
+        "runtime_status": "ok"
+      },
+      "frozen_input_sha256": "e00eca93a7fa30bdc6b8aec93d2f8b02f9c3519c967303c018920cfeee121577"
+    },
+    "workflow": {
+      "baseline": {
+        "can_complete": null,
+        "issues": [
+          {
+            "blocking": true,
+            "generation_fingerprint": "sha256:43c2c115688b608bc52259893d5c3f50ee9cd97cf450f92efb9b8cdc7610e888",
+            "issue_type": "invalid_input",
+            "message": "materialize runtime unitが重複しています",
+            "model_key": null,
+            "runtime_unit_key": "artifact:workflow_runtime:all",
+            "skill": "qa-workflow",
+            "target_key": null
+          }
+        ],
+        "result_status": "blocked",
+        "runtime_status": "invalid_input"
+      },
+      "corrected": {
+        "can_complete": false,
+        "issues": [
+          {
+            "blocking": true,
+            "execution_range": null,
+            "generation_fingerprint": "sha256:c78922d92a338d2b823705f8026c30ece7b48c5580ababba97d41d5fa8a380cb",
+            "issue_type": "required_scope_missing",
+            "model_key": null,
+            "runtime_unit_key": "artifact:workflow_runtime:all",
+            "skill": "coverage-analysis",
+            "target": null,
+            "target_key": null
+          }
+        ],
+        "result_status": "unresolved",
+        "runtime_status": "ok"
+      },
+      "frozen_input_sha256": "5f09071dce853a89444b6710e4d613c4b9a6b3b01ca7a924a5f0a01bd3b599fc"
+    }
+  }
+}

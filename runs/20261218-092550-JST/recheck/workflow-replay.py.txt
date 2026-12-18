@@ -1,0 +1,312 @@
+from __future__ import annotations
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from uuid import UUID
+
+base=Path(__file__).resolve().parent
+training=base/"training"
+skills=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base/"skills"
+run=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else base/"baseline"
+run.mkdir(parents=True,exist_ok=True)
+run_id=str(UUID("4ee9d858-4a42-4cd5-b14f-599835733b1d"))
+rev="6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+previous="c508253aaccabbd24e403c0945f47ed8a1766cfe"
+prevpath="runs/20261218-092550-JST/"
+assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=training,text=True).strip()==rev
+def prior(name):
+    return subprocess.check_output(["git","show",f"{previous}:{prevpath}{name}"],cwd=training,text=True)
+design=json.loads(prior("design-replay.json"))
+manifest=json.loads(prior("workflow-evidence.json"))
+alias_by_doc={}
+for v in manifest["authorityAliases"].values():
+    alias_by_doc.setdefault(v["authority_ref"],[]).append(v["official_id"])
+module_path=skills/"skills/test-condition-design/scripts/runtime_contract.py"
+spec=importlib.util.spec_from_file_location("owner_runtime_helpers",module_path)
+rt=importlib.util.module_from_spec(spec)
+sys.modules[spec.name]=rt
+spec.loader.exec_module(rt)
+def jsonbytes(x):
+    return (json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode()
+def snapshot(name,x):
+    (run/name).write_bytes(jsonbytes(x))
+def cli(skill,script,x,name):
+    snapshot(name+"-input.json",x)
+    p=subprocess.run([sys.executable,"-B",str(skills/"skills"/skill/"scripts"/(script+".py"))],
+        input=jsonbytes(x),capture_output=True,cwd=skills)
+    if p.stderr: raise RuntimeError(p.stderr.decode())
+    (run/(name+"-result.json")).write_bytes(p.stdout)
+    return json.loads(p.stdout)
+def em(rows):
+    return [{k:r[k] for k in ("skill","entity_type","entity_ref","content")} for r in rows]
+def emr(rows):
+    return [{k:r[k] for k in ("skill","entity_type","entity_ref")} for r in rows]
+def rm(rows):
+    return [{k:r[k] for k in ("skill","runtime_unit_key","generation_fingerprint")} for r in rows]
+def meta(skill,name,ver,scope="all",entities=(),runtime=(),mode=None):
+    return dict(envelope_version="1",skill=skill,runtime_contract_version="runtime-v2",
+        generator_contract_version=ver,runtime_unit_key=f"artifact:{name}:{scope}",model_key=None,
+        model_type=None,technique_slug=None,selection_source=None,selection_key=None,scope_key=scope,
+        input_mode=mode or ("artifact" if entities or runtime else "direct"),
+        upstream_entities=em(entities),upstream_runtime_units=rm(runtime),static_data_versions={},
+        authority_refs=[],reference_refs=[])
+gen={}
+def generate(skill,name,ver,x,scope="all",units=(),entities=(),runtimes=(),metadata=None,label=None,expect=True):
+    key=label or name
+    m=metadata or meta(skill,name,ver,scope,entities,runtimes)
+    result=cli(skill,name,dict(metadata=m,input=x),key)
+    gen[key]=(m,x,result)
+    print(key,result["runtime_status"],result["result_status"], result["issues"][:6],flush=True)
+    if expect: assert result["result_status"]=="ready",key
+    return result
+def machine_verifier(skill,normalized,names,entities,dep=()):
+    parts=[]
+    for name in names:
+        m,x,r=gen[name]
+        parts += [rt.render_runtime_input(skill,m,x),rt.render_runtime_result(skill,r)]
+    for producer in sorted({e["skill"] for e in [*entities,*dep]}):
+        parts.append(rt.render_machine_entities(producer,[e for e in [*entities,*dep] if e["skill"]==producer]))
+    artifact="\n".join(parts)
+    (run/(skill+"-candidate.md")).write_text(artifact,encoding="utf-8")
+    x=dict(operation="verify_runtime_evidence",skill=skill,normalized_skill_input=normalized,
+        artifact_markdown=artifact,previous_artifact_markdown=None,partial_rerun=False)
+    result=cli(skill,"runtime_contract",x,skill+"-verify")
+    print(skill,"verifier",result["valid"],result["issues"][:5],flush=True)
+    assert result["valid"],skill
+    return result
+def read_ac(path, ids):
+    source=(training/path).read_text()
+    out={}
+    for id in ids:
+        m=re.search(rf"(?ms)^#### ({re.escape(id)}[^\n]*)\n+(.*?)(?=^#|\Z)",source)
+        assert m is not None,(path,id)
+        excerpt=(m[1]+"\n"+m[2].strip()).replace("\r\n","\n")
+        source_url=f"https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/{rev}/{path}#L{source[:m.start()].count(chr(10))+1}-L{source[:m.end()].count(chr(10))}"
+        out[id]=dict(text=excerpt,source_ref=source_url)
+    return out
+authN={"authorities":[dict(authority_id=doc,authority_type="SPEC",
+    active_content=read_ac(doc,ids),scope="scenario-shop-purchase",source_refs=[f"https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/{rev}/{doc}"],
+    relations=[],related_authority_refs=[]) for doc,ids in alias_by_doc.items()]}
+# The starting machine scope set is fixed from the five design/closure gates
+# before running any owner. spec-analysis's standalone owner and execution/
+# reporting are checked separately; workflow registration does not imply a release.
+required_slugs=("test-analysis","test-requirement-design","test-condition-design","test-case-design","coverage-analysis")
+started=[dict(skill=slug,target=None,execution_range=None,requirement="required") for slug in required_slugs]
+snapshot("started-requested-scopes.json", started)
+auth=cli("spec-analysis","authority_entities",authN,"authority")["entities"]
+authV=machine_verifier("spec-analysis",authN,[],auth)
+
+docs=["docs/spec/features/"+n+".md" for n in ["storefront","cart","checkout-and-payment","orders"]]
+rows=[
+    ("検索条件と一覧・商品詳細の対応",["AC-STOREFRONT-002","AC-STOREFRONT-003"],[0],"指定条件に合わない商品が検索結果に混入する",3,2,"キーワード・最低評価で絞り込み商品詳細へ遷移"),
+    ("一明細の購入上限と拒否後の数量保持",["AC-CART-001"],[1],"購入上限を超えて保存される、又は拒否で既存数量が破損する",4,2,"購入上限／在庫上限ごとの有効・超過・削除"),
+    ("ゲストと会員のカート統合",["AC-CART-002"],[1],"ログインで有効なSKUが失われる",3,2,"異なる有効SKUの統合"),
+    ("古いカートを確定しないこと",["AC-CART-003","AC-CHECKOUT-002"],[1,2],"古い版や価格で注文確定が進む",4,2,"カート版一致と価格一致、その他必要条件は正常"),
+    ("モック決済の成否と再試行",["AC-CHECKOUT-003"],[2],"成功情報の欠落又は拒否後の再試行で注文が重複する",4,2,"成功・拒否・同一注文からの再試行"),
+    ("注文情報の参照と再読込からの復帰",["AC-ORDER-001","AC-CHECKOUT-003"],[2,3],"購入後の注文情報又は処理状態を画面から確認できない",3,2,"注文一覧・詳細と処理中画面の再読込"),
+]
+riskRows=[]
+for i,(title,ids,indices,failure,impact,likelihood,condition) in enumerate(rows,1):
+    riskRows.append(dict(risk_id=f"R-{i:03d}",failure=failure,source_refs=[docs[j] for j in indices],
+        authority_refs=[docs[j] for j in indices],impact=impact,likelihood=likelihood,
+        assessment_reason=f"運用上の影響・発生可能性を研修用の相対尺度で仮評定: {title}",
+        confidence_note="仕様からの定性的評価。製品障害の観測や頻度測定ではない"))
+risk=generate("test-analysis","risk_matrix","risk-matrix-v1",
+    dict(scheme=dict(kind="repository-default",scheme_key="risk-scheme-v1"),
+         risks=[{k:r[k] for k in ("risk_id","impact","likelihood")} for r in riskRows]))
+def sig(*on):
+    return {key:key in on for key in ("ordered_domain","explicit_boundaries","equivalence_classes",
+        "multiple_discrete_conditions","stateful","multiple_factors","explicit_flow","multi_variable_domain",
+        "crud_model","operational_profile","metamorphic_relation","grammar_model")}
+selections=[]
+candidate=[("SEL-cart-quantity",2,["ep","bva"],sig("ordered_domain","explicit_boundaries","equivalence_classes"),"数量の同値類と明確な上限"),
+    ("SEL-stale-checkout",4,["decision"],sig("multiple_discrete_conditions"),"カート版と価格の真偽が処理可否を決める")]
+cr=[]
+for key,index,slugs,s,reasons in candidate:
+    label="candidate-"+key
+    item=generate("test-analysis","technique_candidates","technique-candidates-v1",
+        dict(selection_key=key,signals=s),scope=key,label=label)
+    selections.append(dict(selection_key=key,applicability_scope=rows[index-1][-1],selection_source="analysis",
+        signals=s,selected_techniques=slugs,selection_reason=reasons,risk_refs=[f"R-{index:03d}"],
+        authority_refs=[docs[j] for j in rows[index-1][2]],condition_design_focus=[rows[index-1][-1]],
+        undetermined_signal_closures=[],status="active"))
+    cr.append(item)
+analysisN=dict(test_analysis_context=dict(scope="Scenario Shop 購入フロー",objectives=[r[0] for r in rows],
+    test_levels=["system"],environment_constraints=["ローカルautomation、合成データ、実決済なし"],
+    exclusions=["本番、実決済、ネイティブ、全ブラウザ"],blockers=[],
+    test_focus_items=[r[-1] for r in rows],testability_decisions=["既存Playwrightと補助境界、Vitestを区別"],
+    residual_risks=["99単独、衝突全組合せ、古いカート全条件の実UI検証は対象外"],
+    authority_refs=docs,risk_refs=[r["risk_id"] for r in riskRows]),product_risks=riskRows,
+    technique_selections=selections,change_nodes=[],change_edges=[],environment_requirements=[],
+    risk_matrix_results=risk["payload"]["risks"],
+    technique_candidate_results=[{k:r["payload"][k] for k in ("selection_key","candidates","undetermined_signals")} for r in cr],
+    current_runtime_units=rm([risk,*cr]))
+analysis=generate("test-analysis","analysis_entities","analysis-entities-v2",analysisN,
+    entities=auth,runtimes=[risk,*cr])
+analysisE=analysis["payload"]["machine_entities"]
+analysisV=machine_verifier("test-analysis",analysisN,["risk_matrix",*["candidate-"+r[0] for r in candidate],"analysis_entities"],analysisE,auth)
+
+rWithPriority=risk["payload"]["risks"]
+trN=dict(authorities=[{"authority_id":d} for d in docs],risks=[{k:r[k] for k in ("risk_id","mapped_priority")} for r in rWithPriority],acceptance_criteria=[],scope_ids=[],
+    test_requirements=[dict(draft_key=f"tr-{i:03d}",identity_action="new",reuse_id=None, text=item[0],
+        acceptance_refs=[],scope_refs=[],authority_refs=[docs[j] for j in item[2]],
+        risk_refs=[f"R-{i:03d}"],priority=rWithPriority[i-1]["mapped_priority"],priority_override_reason=None,
+        test_level="system",observation_method="実ブラウザの状態・操作結果を比較") for i,item in enumerate(rows,1)],
+    dispositions=[],previous_tr_ids=[],update_scope_tr_ids=[],inactive_tr_ids=[],inactive_tr_history=[],zero_scope_terminal=False)
+tr=generate("test-requirement-design","requirement_structure","requirement-structure-v2",trN,
+    entities=[*auth,*[e for e in analysisE if e["entity_type"]=="product_risk"]])
+trE=tr["payload"]["entities"]
+trV=machine_verifier("test-requirement-design",trN,["requirement_structure"],trE,[*auth,*analysisE])
+conditionSkill="test-condition-design"
+selects=[{k:s[k] for k in ("selection_key","selected_techniques","undetermined_signal_closures","status")} for s in selections]
+conN=dict(test_requirements=[{k:r["content"][k] for k in ("tr_id","priority","authority_refs","risk_refs","scope_refs")} for r in trE],
+    technique_selections=selects,
+    test_conditions=[dict(draft_key=f"tcn-{i:03d}",identity_action="new",reuse_id=None,tr_refs=[f"TR-{i:03d}"],
+        condition=row[-1],category=None,technique_slugs={2:["ep","bva"],4:["decision"]}.get(i,[]),
+        coverage_criterion={2:"各同値類と3値境界",4:"真偽2条件の実行可能な全4規則"}.get(i,"既存画面シナリオの代表回帰"),
+        authority_refs=[docs[j] for j in row[2]],risk_refs=[f"R-{i:03d}"],
+        priority=rWithPriority[i-1]["mapped_priority"],priority_override_reason=None) for i,row in enumerate(rows,1)],
+    models=[dict(draft_key=slug,model_type=slug,technique_slug=slug,selection_source="analysis",
+        selection_key=key,derived_from_model_draft_key=None,identity_action="new",reuse_model_key=None,parent_tcn_draft_key=tcn)
+        for slug,key,tcn in [("ep","SEL-cart-quantity","tcn-002"),("bva","SEL-cart-quantity","tcn-002"),("decision","SEL-stale-checkout","tcn-004")]],
+    requirement_dispositions=[],previous_tcn_ids=[],previous_model_keys=[],update_scope_tcn_ids=[],update_scope_model_keys=[],
+    inactive_tcn_ids=[],inactive_model_keys=[],inactive_tcn_history=[],inactive_model_history=[],inactive_materialize_history=[],zero_scope_terminal=False)
+analysisSelected=[e for e in analysisE if e["entity_type"]=="technique_selection"]
+con=generate(conditionSkill,"condition_structure","condition-structure-v2",conN,entities=[*trE,*analysisE,*auth])
+conE=con["payload"]["entities"]
+modelMetadata={r["model_type"]:r for r in con["payload"]["active_model_metadata"]}
+modelPairs={}
+for row in design["models"]:
+    slug=row["slug"]
+    src=copy.deepcopy(row["input"])
+    mm=modelMetadata[slug]
+    model_entity=next(e for e in conE if e["entity_ref"]==mm["model_key"])
+    entity=model_entity["content"]
+    sel=next(e for e in analysisSelected if e["entity_ref"]==entity["selection_key"])
+    src["metadata"].update(model_key=mm["model_key"],runtime_unit_key=f"model:{mm['model_key']}",
+        selection_source=entity["selection_source"],selection_key=entity["selection_key"],
+        input_mode="artifact",upstream_entities=em([model_entity,sel]),upstream_runtime_units=rm([con]))
+    # These are the published direct technique inputs. The model IDs and linked provenance
+    # come from the fresh owner's condition structure, not from the old result projection.
+    script={"ep":"equivalence_partitions","bva":"bva","decision":"decision_table"}[slug]
+    r=generate(conditionSkill,script,src["metadata"]["generator_contract_version"],src["input"],metadata=src["metadata"],label="linked-"+slug)
+    assert {t["target_key"] for t in r["payload"]["targets"]}=={t["target_key"] for t in row["native_targets"]}
+    modelPairs[slug]=(src["metadata"],r)
+materializes=[]
+for tcn,slugs in [("TCN-002",["ep","bva"]),("TCN-004",["decision"])]:
+    mrows=[modelMetadata[s] for s in slugs]
+    pairs=[modelPairs[s] for s in slugs]
+    related=[e for e in conE if e["entity_ref"] in {tcn,*[m["model_key"] for m in mrows]}]
+    annotations=[]
+    for m,r in pairs:
+        for t in r["payload"]["targets"]:
+            annotations.append(dict(target_ref=t["target_ref"],target_content_fingerprint=t["target_content_fingerprint"],
+                generation_fingerprint=r["generation_fingerprint"],priority="高",priority_override_reason=None,
+                expected_result_root="purchase-"+hashlib.sha256(t["target_key"].encode()).hexdigest()[:16],test_data_requirement_refs=[]))
+    x=dict(tcn_id=tcn,active_model_metadata=mrows,models=[rt.current_model_result_row(r,m) for m,r in pairs],
+        semantic_coverage_items=[],test_data_requirements=[],target_annotations=annotations,target_dispositions=[],
+        previous_target_id_map=[],previous_semantic_ci_map=[],previous_ci_ids=[],inactive_ci_ids=[],
+        inactive_materialize_history=[],previous_expected_result_roots=[],merge_groups=[],zero_scope_terminal=False)
+    label="materialized-"+tcn
+    r=generate(conditionSkill,"materialize_coverage","materialize-coverage-v2",x,scope=tcn,entities=related,
+        runtimes=[r for _,r in pairs],label=label)
+    materializes.append((label,r))
+ciE=[e for _,r in materializes for e in r["payload"]["entities"]]
+cNorm=dict(test_conditions=[e["content"] for e in conE if e["entity_type"]=="tcn"],
+    models=con["payload"]["active_model_metadata"],ci_ids=[e["entity_ref"] for e in ciE])
+conV=machine_verifier(conditionSkill,cNorm,["condition_structure",*["linked-"+s for s in modelPairs],*[label for label,_ in materializes]],
+    [*conE,*ciE],[*trE,*analysisE,*auth])
+caseSkill="test-case-design"
+caseRows=copy.deepcopy(design["case_design"]["rows"])
+for row in caseRows: row.pop("tc_id")
+caseAbove=[e for e in conE if e["entity_ref"] in {"TCN-002","TCN-004"}]
+caseN=dict(test_conditions=[{k:e["content"][k] for k in ("tcn_id","tr_refs","priority","scope_refs")} for e in caseAbove],coverage_items=[e["content"] for e in ciE],
+    environment_requirements=[],test_data_requirements=[],test_cases=caseRows,dispositions=[],
+    previous_tc_ids=[],update_scope_tc_ids=[],inactive_tc_ids=[],inactive_tc_history=[],zero_scope_terminal=False)
+caseMeta=meta(caseSkill,"case_structure","case-structure-v2",entities=[*trE,*caseAbove,*ciE,*auth]); caseMeta["scope_key"]=None
+case=generate(caseSkill,"case_structure","case-structure-v2",caseN,metadata=caseMeta)
+caseE=case["payload"]["entities"]
+by_ci={e["entity_ref"]:e["content"] for e in ciE}
+assert len(caseE)==len(by_ci)==16
+case_links=[]
+for row in case["payload"]["test_cases"]:
+    [ci]=row["ci_refs"]
+    draft=next(rd for rd in design["case_design"]["rows"] if rd["draft_key"]==row["draft_key"])
+    assert (row["tc_id"],row["ci_refs"])==(draft["tc_id"],draft["ci_refs"])
+    exe=by_ci[ci]["execution"]
+    if ci.startswith("TCN-002"):
+        value=(exe.get("value") or exe["representative"])["value"]
+        assert row["title_or_purpose"].endswith(f"目標数量{value}"),(row,exe)
+        observed={ "scenario": (exe.get("boundary") or exe["set"]).get("boundary_key") or exe["set"]["key"],
+                   "value": value }
+    else:
+        profile={f:exe["assignment"][f]["value"] for f in ("version_current","price_current")}
+        assert row["title_or_purpose"].endswith(f"カート版一致={profile['version_current']}、価格一致={profile['price_current']}"),(row,exe)
+        observed={**profile,"rule":exe["rule_key"]}
+    case_links.append(dict(case=row["tc_id"],ci=ci,model=by_ci[ci]["model_key"],design_target=observed))
+caseV=machine_verifier(caseSkill,caseN,["case_structure"],caseE,[*trE,*caseAbove,*ciE,*auth])
+pipeline=[("spec-analysis",authN,authV),("test-analysis",analysisN,analysisV),("test-requirement-design",trN,trV),
+          (conditionSkill,cNorm,conV),(caseSkill,caseN,caseV)]
+scopes=[dict(skill=s,target=None,execution_range=None,input_mode="artifact",normalized_input=n,
+        current_structure_state=v["current_structure_state"]) for s,n,v in pipeline]
+allE=[*auth,*analysisE,*trE,*conE,*ciE,*caseE]
+rtRows=[rt.runtime_unit_row(r,materialize=r["payload"] if r["generator"]=="materialize_coverage" else None)
+        for m,x,r in gen.values()]
+assert len({(r["skill"],r["runtime_unit_key"]) for r in rtRows})==len(rtRows)==12
+nodes=[]
+edges=[]
+nt={"authority":"Authority","product_risk":"Risk","tr":"TR","tcn":"TCN","ci":"CI","tc":"TC"}
+for e in allE:
+    kind=e["entity_type"]
+    if kind not in nt: continue
+    ref=e["entity_ref"]
+    nodes.append(dict(node_key=ref,node_type=nt[kind]))
+    content=e["content"]
+    parents= (content["authority_refs"]+content["risk_refs"] if kind=="tr" else
+         content["tr_refs"] if kind=="tcn" else [content["tcn_id"]] if kind=="ci" else
+         content["ci_refs"] if kind=="tc" else [])
+    edges.extend({"from":p,"to":ref} for p in parents)
+common=dict(runtime_units=rtRows,current_runtime_units=rtRows,current_entities=allE,unsupported_item_closures=[])
+covN=dict(analysis_scopes=scopes,nodes=nodes,edges=edges,dispositions=[],**common)
+cov=generate("coverage-analysis","traceability","traceability-v1",covN,expect=False, label="coverage")
+requested=[dict(skill=slug,target=None,execution_range=None,requirement="required") for slug in required_slugs]
+# spec-analysis is not a registered shared-workflow root. Its true standalone owner
+# result stays separate, and TR authority dependencies carry its semantic evidence.
+wscopes=[dict(skill="spec-analysis",target=None,execution_range=None,input_mode="artifact",
+              normalized_input=authN,current_structure_state=None), *copy.deepcopy(scopes[1:])]
+wscopes[1]["normalized_input"]={**wscopes[1]["normalized_input"],"upstream_entities":emr(auth)}
+if cov["result_status"]=="ready":
+    covV=machine_verifier("coverage-analysis",covN,["coverage"],[],allE)
+    rtRows=[*rtRows,rt.runtime_unit_row(cov)]
+    wscopes.append(dict(skill="coverage-analysis",target=None,execution_range=None,input_mode="artifact",
+         normalized_input=covN,current_structure_state=covV["current_structure_state"]))
+wfN=dict(workflow_ref=run_id,started_requested_scopes=json.loads((run/"started-requested-scopes.json").read_text()),
+         requested_scopes=requested,workflow_scopes=wscopes,**{**common,"runtime_units":rtRows,"current_runtime_units":rtRows})
+wf=generate("qa-workflow","workflow_runtime","workflow-runtime-v2",wfN,expect=False,label="workflow")
+if wf["result_status"]=="ready":
+    wfV=machine_verifier("qa-workflow",wfN,["workflow"],[],allE)
+summary={"training_sha":rev,"source":"New replay from pinned product specs; direct design inputs from prior PR #239; not byte-for-byte earlier artifacts",
+    "skills_sha":subprocess.check_output(["git","rev-parse","HEAD"],cwd=skills,text=True).strip(),
+    "runtime_contract_sha256":hashlib.sha256(module_path.read_bytes()).hexdigest(),
+    "runtime_unit_count":len(rtRows),"nodes":len(nodes),"edges":len(edges),
+    "model_case_links":case_links,
+    "scope_limit":"The exact coverage target models are TCN-002 and TCN-004. Other representative E2E scenarios and formal release approval remain separate.",
+    "design_cases_are_not_executed_tests":True,
+    "owner_verifiers":{s:{"valid":v["valid"],"issue_count":len(v["issues"])} for s,n,v in pipeline},
+    "coverage":{k:cov[k] for k in ("runtime_status","result_status","issues")},
+    "workflow":{k:wf[k] for k in ("runtime_status","result_status","issues")}}
+if cov["result_status"]=="ready":
+    summary["coverage"]["can_complete"]=cov["payload"]["can_complete"]
+    summary["owner_verifiers"]["coverage-analysis"]={"valid":covV["valid"],"issue_count":len(covV["issues"])}
+if wf["result_status"]=="ready":
+    summary["workflow"]["can_complete"]=wf["payload"]["can_complete"]
+    summary["owner_verifiers"]["qa-workflow"]={"valid":wfV["valid"],"issue_count":len(wfV["issues"])}
+summary["artifact_hashes"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(run.glob("*.json")) if p.name!="summary.json"}
+snapshot("summary.json",summary)
+print(json.dumps(summary,ensure_ascii=False,indent=2))

@@ -1,0 +1,380 @@
+{
+  "purpose": "QAスキルのVitest名前絞り込みを実製品テストで再検証。リリース判定ではない。",
+  "source_revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+  "baseline_skill_revision": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+  "candidate_vitest_patch_sha256": "8201647497a0c5b9543e48ab1308d63e4b6ce30e34b867e371cffc66b1f9062f",
+  "vitest_version": "4.1.11",
+  "node_version": "v24.24.0",
+  "command": {
+    "argv": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "tests/integration/cart-use-cases.test.ts",
+      "tests/integration/checkout-order-use-cases.test.ts",
+      "--no-file-parallelism",
+      "--maxWorkers=1",
+      "--reporter=json",
+      "--outputFile=<private-out.json>",
+      "--testNamePattern",
+      "(?:cart application integration rejects stock or purchase-limit overflow without changing versions|cart application integration returns the four invalid-line recovery reasons entirely in Cart DTO|cart application integration touches the parent exactly once per add and delegates quantity zero to remove|checkout and customer order application integration creates consistent snapshots and decrements stock exactly once after success|checkout and customer order application integration prevents duplicate submit and resumes the same processing attempt)$"
+    ],
+    "execution_path_normalized": true
+  },
+  "selection_preflight": {
+    "prior_inventory": {
+      "source_ref": "qa-training-store@c508253aaccabbd24e403c0945f47ed8a1766cfe:runs/20261218-092550-JST/vitest-reconciliation.json",
+      "sha256": "ce4ec2fcc96985aca287377f7e58ec00c6a6d6c97a08d2bd11e209e4a80c0a1a",
+      "count": 33
+    },
+    "native_prefilter_discovery": {
+      "sha256": "bbbaa448e075df1e3644ba0e3feccb5c9c779eb431adbae4a815b140ec38701f",
+      "count": 33
+    },
+    "native_filtered_discovery": {
+      "sha256": "24a9d7e5e188b4decfeebd989a9aa3454d291f810ac280b8a605977bbee83055",
+      "count": 5
+    },
+    "source_files": {
+      "tests/integration/cart-use-cases.test.ts": "684f423a92a4e08e3e25fe2208737605bcd1abe15e4a8de677bbb481e069872d",
+      "tests/integration/checkout-order-use-cases.test.ts": "4699e5b3e6892ebe8c3d49db6a7f886c42877e396dc5bc0108209485e478788e"
+    },
+    "selected": [
+      {
+        "path": "tests/integration/cart-use-cases.test.ts",
+        "title_path": [
+          "cart application integration",
+          "rejects stock or purchase-limit overflow without changing versions"
+        ]
+      },
+      {
+        "path": "tests/integration/cart-use-cases.test.ts",
+        "title_path": [
+          "cart application integration",
+          "returns the four invalid-line recovery reasons entirely in Cart DTO"
+        ]
+      },
+      {
+        "path": "tests/integration/cart-use-cases.test.ts",
+        "title_path": [
+          "cart application integration",
+          "touches the parent exactly once per add and delegates quantity zero to remove"
+        ]
+      },
+      {
+        "path": "tests/integration/checkout-order-use-cases.test.ts",
+        "title_path": [
+          "checkout and customer order application integration",
+          "creates consistent snapshots and decrements stock exactly once after success"
+        ]
+      },
+      {
+        "path": "tests/integration/checkout-order-use-cases.test.ts",
+        "title_path": [
+          "checkout and customer order application integration",
+          "prevents duplicate submit and resumes the same processing attempt"
+        ]
+      }
+    ],
+    "filter": {
+      "pattern": "(?:cart application integration rejects stock or purchase-limit overflow without changing versions|cart application integration returns the four invalid-line recovery reasons entirely in Cart DTO|cart application integration touches the parent exactly once per add and delegates quantity zero to remove|checkout and customer order application integration creates consistent snapshots and decrements stock exactly once after success|checkout and customer order application integration prevents duplicate submit and resumes the same processing attempt)$",
+      "tests": [
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "accepts a price change using every item version and touches the parent once"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "blocks a stored cart line after its purchase limit is reduced without altering versions"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "creates the first guest cart without requiring a parent version"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "forbids management roles from cart access"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "rejects price acceptance when the current quantity exceeds stock without changing versions"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "uses a new generated ID when an existing guest cart is abandoned"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "uses a new generated ID when an existing user cart is no longer active"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "creates a fresh attempt on retry and stores one result-clock value everywhere"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "does not create an order when price or rank revalidation fails"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "finalizes one payment and one stock deduction for overlapping resume calls"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "handles TEST-AUTH-FAILED deterministically without decrementing inventory"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "handles TEST-DECLINED deterministically without decrementing inventory"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "handles TEST-INSUFFICIENT deterministically without decrementing inventory"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "normalizes checkout address input before persisting the snapshot"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "refuses a stale Cart on the payment step without changing the chosen method"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "refuses the payment step until a shipping address is saved"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a Cart version change immediately before the address repository save"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a Cart version change immediately before the payment repository save"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a stale cart version on confirmation and order creation without mutation"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a stale product price on confirmation and order creation without mutation"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects an unsupported runtime retry method without changing order or payment state"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects checkout and order creation after a purchase-limit reduction without state changes"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects incomplete checkout addresses and preserves the session"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects invalid checkout postal and phone characters without changing a saved snapshot"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects unsupported payment methods without advancing the checkout session"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "revalidates checkout address text limits at the Application boundary"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "starts, resumes, replaces, and rejects a cart version changed after start"
+          ],
+          "expected_raw_status": "skipped"
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "turns a post-submit stock change into the fourth explicit failure"
+          ],
+          "expected_raw_status": "skipped"
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "exit_code": 0,
+    "collection_complete": false,
+    "process_outcome": "incomplete",
+    "raw_assertions": 33,
+    "selected_count": 5,
+    "unexpected_count": 28,
+    "filtered_out_count": 0,
+    "selected_status": {
+      "passed": 5
+    },
+    "excluded_status": {},
+    "raw_counters": {
+      "success": true,
+      "numTotalTests": 33,
+      "numPassedTests": 5,
+      "numFailedTests": 0,
+      "numPendingTests": 28,
+      "numTodoTests": 0,
+      "numTotalTestSuites": 4,
+      "numPassedTestSuites": 4,
+      "numFailedTestSuites": 0
+    },
+    "raw_report_sha256": "031153aa41a430dc97eaef286a02a896d95bdab6850a4dd7c86538b00d26791f",
+    "raw_case_states_sha256": "6e81423e657cfbb05f5d7c2030b5c6513d812fea814ab341adecf582da80c864",
+    "process_tree_state": "terminated",
+    "workspace_state_after_cleanup": "clean",
+    "selected_only_reporting_states": {
+      "判定不能": 5
+    },
+    "reporting_result_finalized": false
+  },
+  "candidate": {
+    "exit_code": 0,
+    "collection_complete": true,
+    "process_outcome": "runner_pass",
+    "raw_assertions": 33,
+    "selected_count": 5,
+    "unexpected_count": 0,
+    "filtered_out_count": 28,
+    "selected_status": {
+      "passed": 5
+    },
+    "excluded_status": {
+      "skipped": 28
+    },
+    "raw_counters": {
+      "success": true,
+      "numTotalTests": 33,
+      "numPassedTests": 5,
+      "numFailedTests": 0,
+      "numPendingTests": 28,
+      "numTodoTests": 0,
+      "numTotalTestSuites": 4,
+      "numPassedTestSuites": 4,
+      "numFailedTestSuites": 0
+    },
+    "raw_report_sha256": "d47f567c9aa0f4e29cfe358f5e595fb3fa78be9ba27c694bd19eba1736e1807d",
+    "raw_case_states_sha256": "6e81423e657cfbb05f5d7c2030b5c6513d812fea814ab341adecf582da80c864",
+    "process_tree_state": "terminated",
+    "workspace_state_after_cleanup": "clean",
+    "selected_only_reporting_states": {
+      "PASS": 5
+    },
+    "reporting_result_finalized": true
+  },
+  "limits": [
+    "生の報告は非公開。時間・実行ディレクトリは実行ごとに異なるためハッシュ比較はケース識別と状態および集計に限定。",
+    "事前の列挙証拠・実際の名前絞り込みを使う。同じ2ファイルを前回全件実行33件から新たに5件絞り込んだ再試験で、5は全件合格数ではない。",
+    "対象は統合テスト。ブラウザ、モバイル、本番、外部の決済サービスを含まない。"
+  ]
+}

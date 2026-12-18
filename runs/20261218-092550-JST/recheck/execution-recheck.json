@@ -1,0 +1,572 @@
+{
+  "run_source_revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+  "product_base_revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+  "scope_assertion": "Pre-run discovery matches the prior independently fixed canonical selections.",
+  "browser": {
+    "start": "2026-12-18T01:32:38Z",
+    "finish": "2026-12-18T01:33:13Z",
+    "browser_version": "Chrome for Testing 160.0.8195.19",
+    "exit_code": 0,
+    "cleanup": "success",
+    "discovery_ref": "sha256:f8d766f1ffdfd161819be10d57f5ae84da5a619988e6dfb4b628801884c0dedb",
+    "rec": {
+      "source_revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+      "raw_ref": "sha256:f3edda505184f2f1d165916bb53b5a7a2f74a95861e11b7c87b0c3cf196cc9de",
+      "results": [
+        {
+          "path": ".artifacts/full-qa/purchase-bva.spec.ts",
+          "title_path": [
+            "PUR-TC-08 quantity at U-1, U and U+1"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": ".artifacts/full-qa/purchase-bva.spec.ts",
+          "title_path": [
+            "PUR-TC-09 quantity at U-1, U and U+1"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "01 Guestの商品検索・Filter・商品詳細・Cart追加"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "02 Guest Cartの数量変更・削除・上限拒否"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "03 LoginとGuest Cart統合結果"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "04 customerのCheckout・TEST-SUCCESS購入"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "05 明確なPayment失敗・Order詳細から再試行"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "06 価格・在庫・Rank変更でCheckout再確認"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        },
+        {
+          "path": "e2e/web/phase1-required.spec.ts",
+          "title_path": [
+            "Phase 1 required E2E",
+            "07 Order一覧・詳細・処理中Route再読込"
+          ],
+          "project_name": "chromium",
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "expected",
+          "attempt_results": [
+            {
+              "status": "passed",
+              "retry": 0
+            }
+          ],
+          "tc_verdict": null
+        }
+      ],
+      "unexpected": [],
+      "reporter_consistent": true,
+      "collection_complete": true,
+      "selected_count": 9,
+      "collected_count": 9,
+      "tc_verdicts_assessed": false
+    }
+  },
+  "integration": {
+    "start": "2026-12-18T01:32:14Z",
+    "finish": "2026-12-18T01:32:17Z",
+    "runner_version": "4.1.11",
+    "exit_code": 0,
+    "discovery_ref": "sha256:21cb9b6d82de96677f84d1e6ca5b4ab257074621d115d355cdf3b14d081fc692",
+    "rec": {
+      "source_revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+      "raw_ref": "sha256:09e503ed5a3fd61091434928eef6c18dc14223d9c3468ab7e9b35cc2f2238bd3",
+      "raw_assertion_count": 33,
+      "selected_count": 33,
+      "results": [
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "creates the first guest cart without requiring a parent version"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "uses a new generated ID when an existing user cart is no longer active"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "uses a new generated ID when an existing guest cart is abandoned"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "touches the parent exactly once per add and delegates quantity zero to remove"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "rejects stock or purchase-limit overflow without changing versions"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "blocks a stored cart line after its purchase limit is reduced without altering versions"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "accepts a price change using every item version and touches the parent once"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "rejects price acceptance when the current quantity exceeds stock without changing versions"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "returns the four invalid-line recovery reasons entirely in Cart DTO"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/cart-use-cases.test.ts",
+          "title_path": [
+            "cart application integration",
+            "forbids management roles from cart access"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects unsupported payment methods without advancing the checkout session"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "starts, resumes, replaces, and rejects a cart version changed after start"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "refuses the payment step until a shipping address is saved"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "refuses a stale Cart on the payment step without changing the chosen method"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "revalidates checkout address text limits at the Application boundary"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects incomplete checkout addresses and preserves the session"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects invalid checkout postal and phone characters without changing a saved snapshot"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a Cart version change immediately before the address repository save"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a Cart version change immediately before the payment repository save"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "normalizes checkout address input before persisting the snapshot"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "creates consistent snapshots and decrements stock exactly once after success"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "handles TEST-DECLINED deterministically without decrementing inventory"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "handles TEST-INSUFFICIENT deterministically without decrementing inventory"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "handles TEST-AUTH-FAILED deterministically without decrementing inventory"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "turns a post-submit stock change into the fourth explicit failure"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "prevents duplicate submit and resumes the same processing attempt"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "finalizes one payment and one stock deduction for overlapping resume calls"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "creates a fresh attempt on retry and stores one result-clock value everywhere"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects an unsupported runtime retry method without changing order or payment state"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a stale cart version on confirmation and order creation without mutation"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects a stale product price on confirmation and order creation without mutation"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "rejects checkout and order creation after a purchase-limit reduction without state changes"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        },
+        {
+          "path": "tests/integration/checkout-order-use-cases.test.ts",
+          "title_path": [
+            "checkout and customer order application integration",
+            "does not create an order when price or rank revalidation fails"
+          ],
+          "expected_instances": 1,
+          "collected_instances": 1,
+          "runner_status": "passed",
+          "tc_verdict": null
+        }
+      ],
+      "unexpected": [],
+      "failed_suites_without_tests": [],
+      "inconsistent_suites": [],
+      "reporter_consistent": true,
+      "reporter_success": true,
+      "collection_complete": true,
+      "tc_verdicts_assessed": false,
+      "attempt_completeness": "not_provided_by_reporter"
+    }
+  },
+  "tracked_source_changes": 0
+}

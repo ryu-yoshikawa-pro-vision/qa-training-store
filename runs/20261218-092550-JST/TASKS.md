@@ -6,13 +6,14 @@
 - [x] リスク・要求・条件・ケースを構造化し、owner検証を実施した。
 - [x] ブラウザと非ブラウザで実行し、結果と片付けを確認した。
 - [x] 実行・分析・評価・引継ぎ候補と検証証拠をまとめた。
-- [ ] 複数TCNのcoverage-analysisを通し、workflowの機械閉鎖を確認する。
+- [x] 複数TCNのcoverage-analysisを通し、workflowの機械閉鎖を確認する。
 
 ## Discovered
 
-- Vitestは対象外skip行も出すため、収集完了と生の合格数を区別する。
-- 数量と古いカートの別materialize結果が同じcoverage-analysisで重複と扱われる。
+- [x] Vitestの対象外skip行を事前宣言と照合し、選択結果とraw件数を分離する。
+- [x] 数量と古いカートの別materialize結果が重複と扱われる不具合を再現・修正する。
 
 ## Blocked
 
-- coverage-analysisの全体集計。業務動作・上流owner・実行集計の成功とは区別する。
+- 正式QA計画の承認なし。組織のリリース終了判定は今回の対象外。
+- QA Knowledgeの正規保存先は未指定。成果物に候補のみを保持する。
