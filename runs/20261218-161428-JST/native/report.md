@@ -30,9 +30,9 @@
 | Android actual APK Bundle Guard | BLOCKED | 2種類の同SHA APKが未取得。CLIのソース検査は実APKから取得したHermes bytecodeの比較ではない。 |
 | iOS正式2種ビルド、metadata、guard、artifact | BLOCKED | Linux、Xcodeなし。macOS 26へ接続されていない。iOS操作は対象外。 |
 
-開始前・終了後のソース確認、raw SHA-256、実行条件・各exitは `NATIVE-LOCAL-RECEIPT.json`。正規化した全実assertionは `NATIVE-LOCAL-RESULTS.csv`。JestのReact test環境に `act(...)` の警告2回あり（元ログ保持、合格を無警告とは記録しない）。既定pnpm 11のlockfile不一致は固定版10.34.5を使用して解消した。tsx CLIのIPC `EPERM` 2件は別実行で `node --import tsx` から同一ファイルを起動し成功。初回の失敗と再実行の成功は別に保持した。
+開始前・終了後のソース確認、raw SHA-256、実行条件・各exitは [初回と追加確認の実行票](local-receipt.json)。正規化した全実assertionは 非公開作業用のケース台帳に保持。JestのReact test環境に `act(...)` の警告2回あり（元ログ保持、合格を無警告とは記録しない）。既定pnpm 11のlockfile不一致は固定版10.34.5を使用して解消した。tsx CLIのIPC `EPERM` 2件は別実行で `node --import tsx` から同一ファイルを起動し成功。初回の失敗と再実行の成功は別に保持した。
 
-固定ケースの補助readback: QAスキルの `testware-execution/scripts/runner.py` で Vitest 174 件を同一条件の別runとして再検証し `runner_pass`、`collection_verified=true`、`declared_selection_matched_report=true`、開始固定174件と結果174件一致、未計画0、主プロセス・子孫終了・checkout clean。追加のfixture cleanupは不要で、provider readbackなし、正式TC判定nullのまま。詳細は `NATIVE-VITEST-OWNER-RECEIPT.json` / `NATIVE-VITEST-OWNER-RESULTS.csv`。ローカル試行と二重加算しない。
+固定ケースの補助readback: QAスキルの `testware-execution/scripts/runner.py` で Vitest 174 件を同一条件の別runとして再検証し `runner_pass`、`collection_verified=true`、`declared_selection_matched_report=true`、開始固定174件と結果174件一致、未計画0、主プロセス・子孫終了・checkout clean。追加のfixture cleanupは不要で、provider readbackなし、正式TC判定nullのまま。詳細は [公式ランナーの照合票](vitest-owner-receipt.json)（実ケース台帳の生データは非公開）。ローカル試行と二重加算しない。
 
 Native CI履歴のreadback:
 - 対象SHAの `push` はWeb CI [50212426464](https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/actions/runs/50212426464) のみ。Mobile App CIのworkflow_dispatch/pull_request同SHA照会は0件。
@@ -55,4 +55,4 @@ Native CI履歴のreadback:
 
 - `test-execution / testware-execution → test-reporting → test-evaluation`: 実結果保持、実行時刻とSHAを固定、形式が違うケースのPASSを合算しない。正式終了ゲートの算入は管理計画の正式承認と環境のowner確認後。ホストテスト終了済み・ソース前後clean。専用checkout、raw、既知のcacheは保存した。端末/外部共有状態は触っていない。Gitのcleanだけでignoredファイルの消去完了とは主張しない。
 - `defect-management / regression-testing / qa-knowledge`: 次回はまずCI検出漏れを承認境界に従って分離し、正式Native CIを同SHAまたは製品入力同一性が証明された別SHAで実行、各APK/.appと各flowのJUnit/ログの相関を確認。続いて既存にない運用面（登録/プロフィール/配送先/補助画面/境界、固定上限99、3決済失敗、再開・状態競合、レビュー編集/削除）を追加実行する。再利用候補は個別ケースとCI見逃し条件で、正式な知識エントリへの昇格は独立レビュー・対象版の再確認後。障害/不足と正式要件の変更を混同しない。
-- `NATIVE-DETAIL-CASES.md` は優先差分のケース集、`NATIVE-AUTHORITY-FROZEN.json` / `NATIVE-ANDROID-TRACE.csv` は現行仕様の抽出とOS判定の追跡、`NATIVE-SCOPE-FROZEN.json` は開始時スコープと旧候補との相関。GitHubへの外部Issue、公開、生ログの共有は行っていない。
+- [詳細ケース](detail-cases.md)は優先差分のケース集、[固定した現行仕様](authority-frozen.json)は正式機能と状態の母集団。OS判定の全行台帳と旧候補の相関は非公開作業用に保持。GitHubへの外部Issue、公開、生ログの共有は行っていない。
