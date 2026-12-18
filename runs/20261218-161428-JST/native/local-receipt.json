@@ -2,7 +2,6 @@
   "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
   "skills_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
   "started_utc": "2026-12-18T07:20:25Z",
-  "ended_utc": "2026-12-18T07:21:53Z",
   "source_clean_before": true,
   "source_clean_after": true,
   "evidence_tier": "Host unit, component, Node SQLite, configuration and static; not Android runtime or APK/iOS build",
@@ -118,5 +117,7 @@
     "validate-eas-static-config-loader.log": "3ddebcb9e9c794ab107d81ea60b6f64b71c9975c1023a96317c9fc54918385ac",
     "vitest-list.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "vitest-native.log": "511ea63272098d31032617b4844e1cea873b54497aebde186090ac71516b78e8"
-  }
+  },
+  "initial_host_checks_ended_utc": "2026-12-18T07:21:53Z",
+  "followup_checks_ended_utc": "2026-12-18T07:22:17Z"
 }
