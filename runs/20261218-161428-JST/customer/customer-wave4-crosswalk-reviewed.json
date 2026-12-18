@@ -1,0 +1,4022 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skills_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "owner_readback": {
+    "official_manifests": 8,
+    "verified_individual_records": 306
+  },
+  "scope_classes": {
+    "INDEPENDENT_PRODUCT": 110,
+    "SAME_ORACLE_ALIAS": 4,
+    "TEST_ONLY_OR_OUT_OF_SCOPE": 1,
+    "OWNER_REFERENCE_NOT_INDEPENDENT_PRODUCT_AUTHORITY": 2
+  },
+  "condition_states": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 24,
+    "OBSERVED_WEB_REPRESENTATIVE": 75,
+    "LOWER_LAYER_ONLY": 12,
+    "ALIAS_NO_NEW_DENOMINATOR": 4,
+    "OBSERVED_WEB_FAIL": 2
+  },
+  "authority_note": "同じ正式期待が十分に直接観測された代表条件のみ、Web既観測として採用。行数は完了率でなく、色・レイアウト・対象機器・全組合せの合否を表さない。",
+  "rows": [
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-01",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "公開商品を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-28A961A11D71",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > admin登録・customer購入・admin配送・customer Review",
+          "status": "PASS",
+          "test_definition_line": 68,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-RP-B46DF624F5AE",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > applies viewer rank and active sale windows to Home and Search",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-001"
+      ],
+      "limitation": "公開商品購入は検索で実証済み、Home商品集合をロール別に検査した証拠にはならない"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-02",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "主要カテゴリーを案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "TC-CUST-W4-002-CAT",
+          "title": "TC-CUST-W4-002-CAT: ホーム主要カテゴリの一覧と遷移",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-9df6dbeefb7e53234e91",
+          "status": "PASS",
+          "test_definition_line": 4,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json"
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "既定Guestにおける主要4カテゴリの名称・正数件数とHomeからカテゴリ実遷移。全閲覧ロールや特殊カタログの全境界は保証しない。"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-03",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "新着商品を案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-RP-8447D0AB97DC",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > returns the fixed 8 newest products for a platinum viewer and preserves out of stock",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-002"
+      ],
+      "limitation": "最新商品の8件選定はrepository実証のみ。Homeの新着群と順序を確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-04",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "セールを案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-RP-B46DF624F5AE",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > applies viewer rank and active sale windows to Home and Search",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-002"
+      ],
+      "limitation": "有効期間しか選ばないrepository実証あり。Homeの現在表示は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-05",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "会員ランク特典を案内",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "TC-CUST-W4-002-RANK",
+          "title": "TC-CUST-W4-002-RANK: ホームの三会員ランク案内とGuide導線",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-126ffce0b0cce44dab19",
+          "status": "PASS",
+          "test_definition_line": 3,
+          "raw_report_sha256": "1c060036f41359adc85a6cedec721f37430af4ef114b2377b92088a3baa7043e",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4-rank-retest/customer-wave4-rank-retest.json"
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "既定GuestのHomeの一般/Gold/Platinum説明と同画面のGuide導線を遷移先のランク表示まで実操作。プロフィール表示の証跡で代用しない。"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A02-01",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "ゲスト用の導線を提供",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-F2B20F5876E2",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow E: Role別Home CTA、Guide、Empty Catalog",
+          "status": "PASS",
+          "test_definition_line": 194,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "Guest商品・ログインCTAを直接観測。全グローバル入口はこのoracle対象外"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A02-02",
+      "screen": "SCREEN-STOREFRONT-HOME",
+      "label": "顧客用の導線を提供",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-F2B20F5876E2",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow E: Role別Home CTA、Guide、Empty Catalog",
+          "status": "PASS",
+          "test_definition_line": 194,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "regularで商品とマイページCTA。gold/platinumの画面証明は別条件"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "公開商品の一覧を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-FE3FE4F858AD",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Mouse操作でReviewへ移動する",
+          "status": "PASS",
+          "test_definition_line": 77,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-RP-B46DF624F5AE",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > applies viewer rank and active sale windows to Home and Search",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-003"
+      ],
+      "limitation": "公開商品の掲載と詳細遷移は実証済み、閲覧者別の除外集合は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "ページネーション",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-004"
+      ],
+      "limitation": "多数商品の先頭・次・末尾・重複なしを確認。管理側pager試験からは代用しない",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-004",
+          "title": "TC-CUST-W3-004: 大規模商品一覧の先頭・次・最終ページ",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 7,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "1/2/50ページ各20、識別子重複なし、両端の無効を実Webで確認。絞り込み後のページ更新は005の残条件。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-03",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "ファセットによる絞り込み",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-187C02403F40",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: storefront empty result boundaries > SCREEN-STOREFRONT-PRODUCT-LIST-S-empty: filtered zero has a reset action",
+          "status": "PASS",
+          "test_definition_line": 434,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-UT-4C3748C212A3",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "cart and catalog policies > uses active SKU total stock and facet OR-within/AND-between semantics",
+          "status": "PASS",
+          "layer": "unit",
+          "raw_report_sha256": "efd3892be25bbe552ffc75b67a374170b4e5927800f7f8bed4d9aeef1ef0d090",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-unit",
+            "manifest_sha256": "3b9595253067fcbe81c15a88e9680237c05bd1b4631a1c6477c685f0d9ed4b55",
+            "projection_sha256": "d4adada153f4f70ca00745c73ecce94bad796e831eacdece7461160c8be86d02",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-RP-D4578039A882",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > calculates each facet with its own selected facet excluded",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-005"
+      ],
+      "limitation": "価格で0件後のresetは実証、同グループOR/グループANDの画面件数は未検査"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-04",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "ソート",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-RP-BC537137A9D0",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > uses all active SKU prices for range filters and the minimum for sorting",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-RP-7F72AE0C6E76",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > filters and sorts by unrounded review average with deterministic ties",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-005"
+      ],
+      "limitation": "価格/評価の絞込と決定的な並びはrepository。画面上の並び順は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "商品詳細へ遷移",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-FE3FE4F858AD",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Mouse操作でReviewへ移動する",
+          "status": "PASS",
+          "test_definition_line": 77,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "/productsの選択カードから同じ商品詳細の見出し・URLを確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "label": "購入導線を提示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "alias_of": "SCREEN-STOREFRONT-PRODUCT-LIST-A02-01",
+      "scope_class": "SAME_ORACLE_ALIAS",
+      "condition_state": "ALIAS_NO_NEW_DENOMINATOR",
+      "evidence": [],
+      "next_case_ids": [],
+      "limitation": "旧期待の購入導線はカードの同一商品詳細リンクであり、一覧での直接カート追加機能を意味しない"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "画像を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "status": "PASS",
+          "test_definition_line": 37,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "画像ロード証跡はあるがHome imgと静的配信。詳細の商品と一致する画像は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "価格・セールを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-RP-B46DF624F5AE",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > applies viewer rank and active sale windows to Home and Search",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "Repositoryでセール基準は実証。詳細のランク・セール時刻と価格表示は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-03",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "レビューサマリーを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-FE3FE4F858AD",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Mouse操作でReviewへ移動する",
+          "status": "PASS",
+          "test_definition_line": 77,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-007"
+      ],
+      "limitation": "評価リンクとアンカー遷移のみ。平均・件数・公開レビューの対応は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-04",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "バリエーションを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "status": "PASS",
+          "test_definition_line": 37,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "Mが操作可能なのは実観測、12/13表示形式と無効SKU除外の全条件は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-05",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "在庫・購入上限を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-6834E5461C1B",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > 在庫変更をGuest商品詳細へ正確に反映する",
+          "status": "PASS",
+          "test_definition_line": 4,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CG-537CDCC21FCB",
+          "file": "tests/component/catalog-pages.test.tsx",
+          "title": "storefront catalog pages > shows both remaining stock and the purchase limit for a low-stock variant",
+          "status": "PASS",
+          "layer": "component-gap",
+          "raw_report_sha256": "066be1118e75c66e8a8e09e22b535c00e604a504dd970fdd6ddeff62f40e2fc9",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component-gap",
+            "manifest_sha256": "f91e7c27a4fe746b03f86158d52bcf58eefa66c5e15ef29cfa43eda2005202ca",
+            "projection_sha256": "b59ef0f255a394803ef98d2a38364b66a57d4a0c39cf80600a7b4b6ff46a1565",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "在庫更新後の表示数は実証、低在庫と購入上限の同時表示はcomponentまで"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-01",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "有効なバリエーションを選択",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "status": "PASS",
+          "test_definition_line": 37,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "M選択から購入可能状態への進行を代表確認。選択での価格・在庫切替は006に分離"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-02",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "カートに追加",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "status": "PASS",
+          "test_definition_line": 37,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-C0149B34F872",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+          "status": "PASS",
+          "test_definition_line": 138,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "選択商品の追加成功通知と会員ログイン後の双方の商品明細。別所有者不変は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-03",
+      "screen": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "label": "選択不能・在庫切れの追加を拒否",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "status": "PASS",
+          "test_definition_line": 122,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CG-7FCF06639802",
+          "file": "tests/component/catalog-pages.test.tsx",
+          "title": "storefront catalog pages > shows an out-of-stock product but disables its purchase CTA",
+          "status": "PASS",
+          "layer": "component-gap",
+          "raw_report_sha256": "066be1118e75c66e8a8e09e22b535c00e604a504dd970fdd6ddeff62f40e2fc9",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component-gap",
+            "manifest_sha256": "f91e7c27a4fe746b03f86158d52bcf58eefa66c5e15ef29cfa43eda2005202ca",
+            "projection_sha256": "b59ef0f255a394803ef98d2a38364b66a57d4a0c39cf80600a7b4b6ff46a1565",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-IT-FCB094847D80",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > stock 0: quantity 0/1/5/6 preserves cart and checkout on rejection",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "在庫ありでの購入上限超過をWebで拒否。在庫0のCTAはcomponentまで"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-01",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "商品名・商品コードで検索",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:141–174",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "status": "PASS",
+          "test_definition_line": 37,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-008"
+      ],
+      "limitation": "商品名検索と結果は実証、商品コード検索は未観測",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-008-QUERY",
+          "title": "TC-CUST-W3-008-QUERY: 商品コード検索・未一致・条件見直し",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 32,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "旧証拠の商品名検索に加え、商品コードP-0001から当該商品を表示。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-02",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索サジェスト",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:141–174",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-RP-FE1B2A7A23E5",
+          "file": "tests/repository-contract/storefront-catalog.test.ts",
+          "title": "storefront catalog repository contract > returns at most 8 grouped suggestions with fixed destinations supplied by type",
+          "status": "PASS",
+          "layer": "repository",
+          "raw_report_sha256": "5de0f1b151997e9d7c2247f5890b0f28a921345fa892d9757c1bef5775cefebe",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-repository",
+            "manifest_sha256": "43ac150e88e70eb1a1c6f080cf3691c4fb2a5e9bb54870438717d8760cd04dd1",
+            "projection_sha256": "4a7abefbc8e050321ce9f995df2dd633b5a5dd2912b68797d5b709462421ffc8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-008"
+      ],
+      "limitation": "Repository最大8候補は合格。ブラウザの1/2文字と選択操作は未検査",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-008-SUGGEST",
+          "title": "TC-CUST-W3-008-SUGGEST: 1文字と2文字のサジェスト・選択遷移",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 44,
+          "phase": "wave3-retest",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "1文字で候補なし、2文字で対応候補を表示し選択→対象商品へ。8件で飽和する入力はrepositoryの比較レイヤーであり、実Webの条件に追加されない。",
+      "previous_condition_state": "LOWER_LAYER_ONLY"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-03",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索ファセット",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:141–174",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-525DCFFBFB6D",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+          "status": "PASS",
+          "test_definition_line": 37,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-UT-4C3748C212A3",
+          "file": "tests/unit/normalization-cart-catalog.test.ts",
+          "title": "cart and catalog policies > uses active SKU total stock and facet OR-within/AND-between semantics",
+          "status": "PASS",
+          "layer": "unit",
+          "raw_report_sha256": "efd3892be25bbe552ffc75b67a374170b4e5927800f7f8bed4d9aeef1ef0d090",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-unit",
+            "manifest_sha256": "3b9595253067fcbe81c15a88e9680237c05bd1b4631a1c6477c685f0d9ed4b55",
+            "projection_sha256": "d4adada153f4f70ca00745c73ecce94bad796e831eacdece7461160c8be86d02",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-005"
+      ],
+      "limitation": "検索の最低評価フィルターと対象商品は観測、OR/AND決定表は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A02-01",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "検索結果なしを表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:141–174",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-008"
+      ],
+      "limitation": "検索ページの未一致語に対する空表示。商品一覧の空と同一視しない",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-008-QUERY",
+          "title": "TC-CUST-W3-008-QUERY: 商品コード検索・未一致・条件見直し",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 32,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "存在しない検索語で実Webの専用ゼロ結果と商品0件。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A02-02",
+      "screen": "SCREEN-STOREFRONT-SEARCH",
+      "label": "条件見直し導線",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:141–174",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-008"
+      ],
+      "limitation": "未一致から実在検索語で検索結果に復帰。フィルター解除と同じ証拠にしない",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-008-QUERY",
+          "title": "TC-CUST-W3-008-QUERY: 商品コード検索・未一致・条件見直し",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 32,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "ゼロ結果の専用リセットを実操作し、検索画面で商品群が戻ることを確認。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY-A01-01",
+      "screen": "SCREEN-STOREFRONT-CATEGORY",
+      "label": "指定カテゴリーの公開商品一覧を表示",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:175–201",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-009"
+      ],
+      "limitation": "カテゴリ内対象と閲覧資格を満たす商品集合をルートで直接確認",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-009",
+          "title": "TC-CUST-W3-009: カテゴリ絞り込みと通常会員ランクによる集合差",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 60,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "同じスポーツカテゴリでGuestのgold限定除外とgoldでの表示、他カテゴリ除外を確認。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY-A02-01",
+      "screen": "SCREEN-STOREFRONT-CATEGORY",
+      "label": "閲覧権限を満たさない商品を除外",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:175–201",
+      "alias_of": "SCREEN-STOREFRONT-CATEGORY-A01-01",
+      "scope_class": "SAME_ORACLE_ALIAS",
+      "condition_state": "ALIAS_NO_NEW_DENOMINATOR",
+      "evidence": [],
+      "next_case_ids": [],
+      "limitation": "カタログの同一路の固定カテゴリと閲覧資格の適用を009の肯定＋除外で同時照合"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A01-01",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "資格情報でログイン",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-C0149B34F872",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+          "status": "PASS",
+          "test_definition_line": 138,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-FB7FEF9E106E",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes",
+          "status": "PASS",
+          "test_definition_line": 197,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-80D2067F41F1",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "customer/operator/adminの標準ログインと許可導線を直接確認"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A01-02",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "アカウント状態・ロールを確認",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-95F841CE0EE5",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-AUTH-LOGIN-A02-01 suspended",
+          "status": "PASS",
+          "test_definition_line": 245,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-E3EA10C4CCCD",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-AUTH-LOGIN-A02-01 withdrawn",
+          "status": "PASS",
+          "test_definition_line": 245,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-12E1A9F56D5D",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > logs in active [合成メール] as customer with the correct role branch",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "停止・退会がセッション無し、活動中本人はログイン可。内部transaction順序をブラウザ観測としない"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-01",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "ログイン拒否理由の表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-95F841CE0EE5",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-AUTH-LOGIN-A02-01 suspended",
+          "status": "PASS",
+          "test_definition_line": 245,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-E3EA10C4CCCD",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-AUTH-LOGIN-A02-01 withdrawn",
+          "status": "PASS",
+          "test_definition_line": 245,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-010"
+      ],
+      "limitation": "停止／退会の文言と状態不変は実証済み。誤入力の通常エラーは別"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-02",
+      "screen": "SCREEN-AUTH-LOGIN",
+      "label": "安全な内部リダイレクト",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-D4BEE699EB01",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow A: Guestから購入完了までの導線と見出しFocus",
+          "status": "PASS",
+          "test_definition_line": 83,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "許可されたCheckout内部復帰のみ観測。allowlist全件と不正行先の網羅は主張しない"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A01-01",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "新規顧客登録",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:55–84",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-1F2A25F0D3C7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-SIGNUP-N: 合成会員を新規登録すると本人プロフィールへ進める",
+          "status": "PASS",
+          "test_definition_line": 165,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "合成新規登録→本人プロフィールの値。内部ハッシュの実証と統合しない"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-01",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "入力バリデーション",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:55–84",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-07771BFE82E0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-SIGNUP-V: 不足した登録入力を本文の検証で説明しセッションなし",
+          "status": "PASS",
+          "test_definition_line": 147,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-BDD71180D4E9",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > uses shared Signup limits for controls and rejects an over-limit display name",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "未入力時の検証＋セッションなし、長すぎるdisplayNameはcomponentで別観測"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-02",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "重複アカウント拒否",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:55–84",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-011"
+      ],
+      "limitation": "通常登録で既存の合成メールを拒否し、セッションが作られないこと",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-011",
+          "title": "TC-CUST-W3-011: 同じ合成メールの通常登録を拒否",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 76,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "同じ合成顧客メールの通常登録を拒否、画面維持とセッション無し。表記揺れの全組合せは未観測。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP-A02-03",
+      "screen": "SCREEN-AUTH-SIGNUP",
+      "label": "登録成功後の遷移",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:55–84",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-1F2A25F0D3C7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-SIGNUP-N: 合成会員を新規登録すると本人プロフィールへ進める",
+          "status": "PASS",
+          "test_definition_line": 165,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "正常登録後の/遷移を直接観測"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-01",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "本人プロフィールを表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:85–111",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-1F2A25F0D3C7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-SIGNUP-N: 合成会員を新規登録すると本人プロフィールへ進める",
+          "status": "PASS",
+          "test_definition_line": 165,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "新規本人の表示名とプロフィール到達。全項目組合せは012"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-02",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "会員ランクを表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:85–111",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-97A0948465B4",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow D: Customer Account、住所候補、Review Snapshot",
+          "status": "PASS",
+          "test_definition_line": 160,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-24C01AF192D4",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > renders the gold member's benefits without exposing user ID",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-012"
+      ],
+      "limitation": "特典枠は実Web、gold値0列と内部ID無しはcomponent。3ランク値を実Webで追加",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-012-regular-member",
+          "title": "TC-CUST-W3-012-regular-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        },
+        {
+          "tc_id": "TC-CUST-W3-012-gold-member",
+          "title": "TC-CUST-W3-012-gold-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        },
+        {
+          "tc_id": "TC-CUST-W3-012-platinum-member",
+          "title": "TC-CUST-W3-012-platinum-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "3ランクの名称・0/5/10割引・異なる送料の表示。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A01-03",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "アカウント状態を表示",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:85–111",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-012"
+      ],
+      "limitation": "本人プロフィールの利用中値を能動的にassertした証拠なし",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-012-regular-member",
+          "title": "TC-CUST-W3-012-regular-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        },
+        {
+          "tc_id": "TC-CUST-W3-012-gold-member",
+          "title": "TC-CUST-W3-012-gold-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        },
+        {
+          "tc_id": "TC-CUST-W3-012-platinum-member",
+          "title": "TC-CUST-W3-012-platinum-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "3ランクいずれも本人の「利用中」を現行実Webで直接比較。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A02-01",
+      "screen": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "label": "他ロールの機能・内部IDを表示しない",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:85–111",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CP-24C01AF192D4",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > renders the gold member's benefits without exposing user ID",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-IT-C90EEC5765BA",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > keeps management roles out of customer profile operations",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-012"
+      ],
+      "limitation": "本人画面のID非表示とstaff除外は別レイヤー。実Chromeで通常の表示対象を確認",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-012-regular-member",
+          "title": "TC-CUST-W3-012-regular-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        },
+        {
+          "tc_id": "TC-CUST-W3-012-gold-member",
+          "title": "TC-CUST-W3-012-gold-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        },
+        {
+          "tc_id": "TC-CUST-W3-012-platinum-member",
+          "title": "TC-CUST-W3-012-platinum-member: 本人のアカウント状態・会員ランク・送料",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 95,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "通常3ランクで管理リンク無し。内部ID非表示の証拠はcomponentで、ブラウザ上の全内部情報をカバーしない。",
+      "previous_condition_state": "LOWER_LAYER_ONLY"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-01",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "ゲスト・顧客のカート明細",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "status": "PASS",
+          "test_definition_line": 122,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-C0149B34F872",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+          "status": "PASS",
+          "test_definition_line": 138,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-013"
+      ],
+      "limitation": "ゲスト空と会員2商品を確認。ゲスト初期から本人分のみの排他を比較"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-02",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "数量と合計金額",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "status": "PASS",
+          "test_definition_line": 122,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-37C082437172",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-CART-99-UI: 在庫とSKU上限が99超でも98/99を選べ、100は提示しない",
+          "status": "PASS",
+          "test_definition_line": 188,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-570D39F50349",
+          "file": "tests/component/cart-page.test.tsx",
+          "title": "cart page > shows all DTO prices, issues, totals, and a disabled recovery CTA",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-013"
+      ],
+      "limitation": "数量更新実Web、Cart合計式はcomponentまで。カート画面の割引と合計を追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-03",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "現在価格・問題の理由",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-A218977F99F9",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+          "status": "PASS",
+          "test_definition_line": 181,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-570D39F50349",
+          "file": "tests/component/cart-page.test.tsx",
+          "title": "cart page > shows all DTO prices, issues, totals, and a disabled recovery CTA",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-014"
+      ],
+      "limitation": "理由と現価格表示は部分実証、Webで同意前後を確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-01",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "商品状態を再検証",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-A218977F99F9",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+          "status": "PASS",
+          "test_definition_line": 181,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-F953C66910E5",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-014"
+      ],
+      "limitation": "不正明細の表示とstale Checkout拒否を観測。再計算前後とblock解除は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-02",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "数量更新・不正明細修正",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-37C082437172",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-CART-99-UI: 在庫とSKU上限が99超でも98/99を選べ、100は提示しない",
+          "status": "PASS",
+          "test_definition_line": 188,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "status": "PASS",
+          "test_definition_line": 122,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "合成条件99上限、98→99保持と100選択肢なし、少量更新も別確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-03",
+      "screen": "SCREEN-STOREFRONT-CART",
+      "label": "明細を削除",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-7C6B3A6FD1A2",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+          "status": "PASS",
+          "test_definition_line": 122,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "最後のゲスト明細削除→空表示。別明細を保持する条件は未観測"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "本人配送先一覧",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-4CC35658E624",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ADDRESS-RESUME: 非既定の保存済み配送先を復元する",
+          "status": "PASS",
+          "test_definition_line": 52,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "本人のBが配送先一覧に表示され、購入画面で既定AとBが選択候補になることを確認。他の利用者は未比較"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-02",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "配送先を追加",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-4CC35658E624",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ADDRESS-RESUME: 非既定の保存済み配送先を復元する",
+          "status": "PASS",
+          "test_definition_line": 52,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-D4BEE699EB01",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow A: Guestから購入完了までの導線と見出しFocus",
+          "status": "PASS",
+          "test_definition_line": 83,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "通常の住所登録と登録後の選択確認。住所上限は016"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-03",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "配送先を編集",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-A5DB9F07AB55",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ADDRESS-EDIT: 保存済み配送先の変更・削除時は再選択する",
+          "status": "PASS",
+          "test_definition_line": 60,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "本人住所を書き換え、保存前のスナップショットと一致しなくなった結果を観測"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-04",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "既定の配送先に設定する",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-IT-F3D4145DA770",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > sets a different default address atomically and rejects stale edits",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-CP-AE6C33EA1B5B",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > shows address count, create form, and deterministic default action",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-016"
+      ],
+      "limitation": "唯一の既定切替と旧版競合はowner層。実WebでA→Bへ排他的に移ることを確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A02-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESSES",
+      "label": "配送先未登録の案内・追加導線",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CP-FD8CD1CE251E",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > shows a registration form for an empty address list without checkout selection",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-016"
+      ],
+      "limitation": "住所0件StatePanelと追加フォームの実DOMを確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A01-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "注文配送先を選択",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:59–92",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-4CC35658E624",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ADDRESS-RESUME: 非既定の保存済み配送先を復元する",
+          "status": "PASS",
+          "test_definition_line": 52,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "本人2住所から非既定Bを選び、再開してBに復元"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A01-02",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "次の決済ステップに遷移",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:59–92",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-4CC35658E624",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ADDRESS-RESUME: 非既定の保存済み配送先を復元する",
+          "status": "PASS",
+          "test_definition_line": 52,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-2F5679DFE374",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow I-2: 通常CheckoutからProcessingへ進み見出しFocusを確認",
+          "status": "PASS",
+          "test_definition_line": 386,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "正常保存成功→支払い画面。保存失敗時の維持・再選択は017で分ける"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-01",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "セッション再開を通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:59–92",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-339864AFE043",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow C: Checkout再開・置換Noticeの一度限り表示",
+          "status": "PASS",
+          "test_definition_line": 144,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-56D6EC54BD99",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout resume after authentication Session replacement > SCREEN-CHECKOUT-ADDRESS-S-resume-notice: new login retains the one-time notice boundary",
+          "status": "PASS",
+          "test_definition_line": 965,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "再開Notice 1回と同一Context再読込/再ログイン。住所復元は別"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-02",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "古いセッションを通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:59–92",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-FE59D73A329C",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-CHECKOUT-24H: 期限前に支払方法を保持し24時間で置換、旧確定アクションなし",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-B70F62E8AFA8",
+          "file": "tests/integration/pr219-checkout-boundaries.test.ts",
+          "title": "PR #219: Checkout Session isolation and 24-hour expiry > expires exactly at 24 hours without producing Order, Payment or Inventory changes",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-017"
+      ],
+      "limitation": "期限直前保持と24時間で旧確定不可を実証。期限由来の専用通知は未観測"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-03",
+      "screen": "SCREEN-CHECKOUT-ADDRESS",
+      "label": "セッション置換を通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:59–92",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-339864AFE043",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow C: Checkout再開・置換Noticeの一度限り表示",
+          "status": "PASS",
+          "test_definition_line": 144,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "Cart版変更の置換メッセージを直接assert"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A01-01",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "決済方法を選択",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:93–119",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-868752892841",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-SUCCESS: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-6F08478830AB",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-DECLINED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-DEA3BB3455F0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-INSUFFICIENT: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-34EA155A1CC1",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-AUTH-FAILED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "4方式を選び保存・再選択。未確定時の注文一覧/対象在庫不変のみブラウザで確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A01-02",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "確認画面へ遷移",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:93–119",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-868752892841",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-SUCCESS: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-6F08478830AB",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-DECLINED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-DEA3BB3455F0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-INSUFFICIENT: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-34EA155A1CC1",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-AUTH-FAILED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "4方式の保存成功→確認への遷移"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-01",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "不完全セッションを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:93–119",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-FE59D73A329C",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-CHECKOUT-24H: 期限前に支払方法を保持し24時間で置換、旧確定アクションなし",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-0C16DF3EBEC6",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > refuses the payment step until a shipping address is saved",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "期限置換後の住所未確定で確認操作なし。新規利用者・保存失敗は別"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-02",
+      "screen": "SCREEN-CHECKOUT-PAYMENT",
+      "label": "古いカートバージョンを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:93–119",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CP-6CE21E56B533",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > falls back to the address step for the expected checkout state error: CART_VERSION_CHANGED",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-IT-A08E994C9BB6",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects a Cart version change immediately before the payment repository save",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-018"
+      ],
+      "limitation": "決済画面でCart版が古い条件。確認画面での試験を同一視しない"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-01",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "最終注文内容を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-868752892841",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-SUCCESS: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-53F984B843AE",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows immutable order, payment, shipment, and timeline snapshots",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-019"
+      ],
+      "limitation": "注文内容画面と内訳は実証、商品・SKU選択肢・数量・明細をUIで突合"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-02",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "配送先を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CP-428BA87B12D1",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows the full saved shipping address on confirmation",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-019"
+      ],
+      "limitation": "正式の住所スナップショット表示と住所複数行の画面を確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-03",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "価格を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-868752892841",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-SUCCESS: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-6F08478830AB",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-DECLINED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-DEA3BB3455F0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-INSUFFICIENT: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-34EA155A1CC1",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-AUTH-FAILED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "四方式の合計式と表示値を直接算術比較"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-04",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "決済方法を確認",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-868752892841",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-SUCCESS: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-6F08478830AB",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-DECLINED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-DEA3BB3455F0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-INSUFFICIENT: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-34EA155A1CC1",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-AUTH-FAILED: 支払方法の選択、確認、再選択、保存のみで注文・対象在庫不変",
+          "status": "PASS",
+          "test_definition_line": 93,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "四方式の確定前ラベルと戻った時の選択復元"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-01",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "古いカートを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-A13D49374BC7",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout confirm-ready stale Cart boundary > SCREEN-CHECKOUT-CONFIRM-S-stale-cart: rejected confirmation preserves DB transaction tables",
+          "status": "PASS",
+          "test_definition_line": 528,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-14BACB4FABA0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-CHECKOUT-BEGIN-CONFLICT: 確認後に同一カートを更新すると古い確認から注文できない",
+          "status": "PASS",
+          "test_definition_line": 250,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "Cart版競合の確認読込と確認後確定を分離。前者23表不変、後者注文番号集合不変"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-02",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "価格不一致を拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-A218977F99F9",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+          "status": "PASS",
+          "test_definition_line": 181,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-3CD02BD3C01F",
+          "file": "tests/integration/checkout-order-use-cases.test.ts",
+          "title": "checkout and customer order application integration > rejects a stale product price on confirmation and order creation without mutation",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-019"
+      ],
+      "limitation": "エラーに価格またはCart文言、価格のみを変えた条件はowner層まで"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-03",
+      "screen": "SCREEN-CHECKOUT-CONFIRM",
+      "label": "修正導線を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-0B5950AE38D7",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: Checkout confirm-ready stale Cart boundary > SCREEN-CHECKOUT-CONFIRM-S-stale-cart: recovery returns to Cart",
+          "status": "PASS",
+          "test_definition_line": 519,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-14BACB4FABA0",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-CHECKOUT-BEGIN-CONFLICT: 確認後に同一カートを更新すると古い確認から注文できない",
+          "status": "PASS",
+          "test_definition_line": 250,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "古いCartの回復リンクを両起点で証明。全原因は同様とは推測しない"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A01-01",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "決済処理中を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:154–180",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-2F5679DFE374",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow I-2: 通常CheckoutからProcessingへ進み見出しFocusを確認",
+          "status": "PASS",
+          "test_definition_line": 386,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "本来の購入導線から処理中見出し・Focusを実観測"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A01-02",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "再読み込み・再開の案内",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:154–180",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-16AF7F6EA97E",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+          "status": "PASS",
+          "test_definition_line": 202,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-9372105BAA87",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow I-1: 既存支払い処理中Orderの状態確認",
+          "status": "PASS",
+          "test_definition_line": 372,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "同一注文の再読込・再開後の遷移を実証。案内文・再照会ボタンは020に分ける"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-01",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "二重確定を拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:154–180",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CP-BC96285F17FB",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders snapshot totals and prevents a second confirmation click",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-020"
+      ],
+      "limitation": "二重確定ガードはcomponentまで。実UIの通常連続操作と注文数照合"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-02",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "処理中の再試行を拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:154–180",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "TC-CUST-W4-020-CTA",
+          "title": "TC-CUST-W4-020-CTA: 処理中の再試行・取消・二重確定を出さず同じ注文を一度で完了",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-d73b4bcba409cfb37d33",
+          "status": "PASS",
+          "test_definition_line": 59,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json"
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "1回の通常模擬決済の処理中に適用する再試行・取消・二重確定の3CTAを独立に不在確認。再読み込みで同一IDが完了し、本人履歴の新規注文は1件。API直接操作や他ロールの並列操作は対象外。"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-03",
+      "screen": "SCREEN-CHECKOUT-PROCESSING",
+      "label": "処理中キャンセルを拒否",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:154–180",
+      "alias_of": "SCREEN-CHECKOUT-PROCESSING-A02-02",
+      "scope_class": "SAME_ORACLE_ALIAS",
+      "condition_state": "ALIAS_NO_NEW_DENOMINATOR",
+      "evidence": [],
+      "next_case_ids": [],
+      "limitation": "販売キャンセルの正動作は現行外。処理中に取消UIを出さない負要件を020の同じ状態に合流"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-01",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "決済完了を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:181–206",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-4A5CF3F7CFB1",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+          "status": "PASS",
+          "test_definition_line": 149,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "成功画面と支払済み/消費済み/変換済みの補助観測"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-02",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "注文番号を表示",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:181–206",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-D4BEE699EB01",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow A: Guestから購入完了までの導線と見出しFocus",
+          "status": "PASS",
+          "test_definition_line": 83,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "完了画面の注文番号表示。保存番号・導線の一致は021"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE-A01-03",
+      "screen": "SCREEN-CHECKOUT-COMPLETE",
+      "label": "注文履歴へ遷移",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:181–206",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "TC-CUST-W4-021-HISTORY",
+          "title": "TC-CUST-W4-021-HISTORY: 完了画面から注文詳細と本人の注文履歴に同じ注文番号で到達",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-62c0b1e028b0193c9aba",
+          "status": "PASS",
+          "test_definition_line": 89,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json"
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "成功画面→注文詳細→本人履歴→同じ注文詳細の実リンクを操作。成功画面から一覧への1クリック短絡の存在は主張しない。"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-01",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "決済拒否を通知",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:207–233",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_FAIL",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-2CA893C20E8B",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-REASON: 残高不足では失敗理由と再試行を同じ失敗画面で示す",
+          "status": "FAIL",
+          "test_definition_line": 293,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AR-0256F7BD2A87",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-REASON-BASELINE: 正式payment-declinedシードの失敗画面で利用拒否の理由を示す",
+          "status": "FAIL",
+          "test_definition_line": 319,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "汎用失敗と再試行は正常、本文の個別理由を表示しない同一指摘 CUST-FIND-001"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-02",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "許可された再試行",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:207–233",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-D72089E42E56",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+          "status": "PASS",
+          "test_definition_line": 166,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "失敗から注文詳細→許可された同一注文の再試行と成功遷移"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A01-03",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "カート・確認へ戻る",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:207–233",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-A449ECB25ECC",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-FAIL-DECLINED: 実際の模擬失敗を成功扱いせず在庫を減らさない",
+          "status": "PASS",
+          "test_definition_line": 115,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-D72089E42E56",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+          "status": "PASS",
+          "test_definition_line": 166,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "失敗→注文詳細で確認へ移れる。直接Cart CTAを別に必須とする根拠は未確定"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-01",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "決済失敗時の在庫維持",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:207–233",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-A449ECB25ECC",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-FAIL-DECLINED: 実際の模擬失敗を成功扱いせず在庫を減らさない",
+          "status": "PASS",
+          "test_definition_line": 115,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AX-A986192288CC",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-FAIL-INSUFFICIENT: 実際の模擬失敗を成功扱いせず在庫を減らさない",
+          "status": "PASS",
+          "test_definition_line": 115,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AX-099F1C356C90",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-FAIL-AUTH-FAILED: 実際の模擬失敗を成功扱いせず在庫を減らさない",
+          "status": "PASS",
+          "test_definition_line": 115,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-022"
+      ],
+      "limitation": "拒否3種・対象SKU在庫不変を直接観測。決済後の在庫不足分岐は別"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-02",
+      "screen": "SCREEN-CHECKOUT-FAILED",
+      "label": "失敗注文を成功扱いしない",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:207–233",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-A449ECB25ECC",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-PAY-FAIL-DECLINED: 実際の模擬失敗を成功扱いせず在庫を減らさない",
+          "status": "PASS",
+          "test_definition_line": 115,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-3EA95432694E",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > uses the persisted paid state even when the failed route is requested",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-022"
+      ],
+      "limitation": "通常失敗時に成功扱いなし。結果ルート名称と保存状態のクロス検証は追加"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A01-01",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "本人の注文一覧",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-16AF7F6EA97E",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+          "status": "PASS",
+          "test_definition_line": 202,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-AX-843C2B4D8EE7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ORDER-STATES: 正常5状態と処理中を失敗と分けて表示する",
+          "status": "PASS",
+          "test_definition_line": 257,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-023"
+      ],
+      "limitation": "注文番号と本人の詳細遷移・状態は観測、一覧合計と明細規約が残る",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-023-LIST",
+          "title": "TC-CUST-W3-023-LIST: 注文番号と表示合計が本人詳細に一致",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 107,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "本人の一覧5件から対象1件を取り、注文番号による遷移と実表示合計の詳細一致を確認。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A01-02",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "支払・配送状況とタイムライン",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_FAIL",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-843C2B4D8EE7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ORDER-STATES: 正常5状態と処理中を失敗と分けて表示する",
+          "status": "PASS",
+          "test_definition_line": 257,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-023"
+      ],
+      "limitation": "支払/配送統合状態は実観測。本文が求めるタイムライン一覧表示を分離して確認",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-023-TIMELINE",
+          "title": "TC-CUST-W3-023-TIMELINE: 一覧で配送の複数時点の進捗を確認できる",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 120,
+          "phase": "wave3-retest",
+          "outcome": "unexpected",
+          "reporter_attempt_status": "failed",
+          "status": "FAIL",
+          "raw_report_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "現在の配送状態は一致。本人詳細で2つの異なる履歴を観測してから一覧へ戻っても、現在状態しか表示されない。CUST-FIND-002。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-01",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "空状態",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AR-852A5A5DB9A2",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ORDERS-EMPTY: 本人に注文なしと表示し商品探索へ戻れる",
+          "status": "PASS",
+          "test_definition_line": 179,
+          "layer": "additional-retest",
+          "raw_report_sha256": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "0件の空表示と明示ホーム導線を実操作"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-02",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "処理中",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-843C2B4D8EE7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ORDER-STATES: 正常5状態と処理中を失敗と分けて表示する",
+          "status": "PASS",
+          "test_definition_line": 257,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "同一注文の処理中を失敗等から区別"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST-A02-03",
+      "screen": "SCREEN-ORDERS-LIST",
+      "label": "失敗状態",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-843C2B4D8EE7",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ORDER-STATES: 正常5状態と処理中を失敗と分けて表示する",
+          "status": "PASS",
+          "test_definition_line": 257,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "支払い失敗と支払い待ちを別seedで直接比較"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-01",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "注文スナップショットを表示",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-97A0948465B4",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow D: Customer Account、住所候補、Review Snapshot",
+          "status": "PASS",
+          "test_definition_line": 160,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-53F984B843AE",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows immutable order, payment, shipment, and timeline snapshots",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-024"
+      ],
+      "limitation": "レビュー画面側の購入スナップショットとcomponentは通過。注文詳細自体の全項目を対象化"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-02",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "支払い・配送・タイムラインを表示",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-16AF7F6EA97E",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+          "status": "PASS",
+          "test_definition_line": 202,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-E4E1A45735A9",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow J: Cross-role inventory、Review、Shipmentの反映",
+          "status": "PASS",
+          "test_definition_line": 413,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-53F984B843AE",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > shows immutable order, payment, shipment, and timeline snapshots",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-024"
+      ],
+      "limitation": "発送準備前後を観測、支払履歴・追跡・タイムラインを画面で追跡",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-023-TIMELINE",
+          "title": "TC-CUST-W3-023-TIMELINE: 一覧で配送の複数時点の進捗を確認できる",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 120,
+          "phase": "wave3-retest",
+          "outcome": "unexpected",
+          "reporter_attempt_status": "failed",
+          "status": "FAIL",
+          "raw_report_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+          "observed_checkpoint": "詳細に限る中間assertionは両方通過。Failは後で開いた一覧"
+        }
+      ],
+      "wave3_observation": "個別テスト全体は一覧条件でFAIL。ただしその前の本人詳細では発送準備待ち・発送準備中の履歴が双方可視。全条件はまだ024。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-03",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "レビュー投稿可否を示す",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-A468A04C84E1",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 08 delivered商品のReview投稿・編集",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-4E6605440311",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > Review投稿後のAdmin非公開をCustomer注文詳細へ反映する",
+          "status": "PASS",
+          "test_definition_line": 28,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-024"
+      ],
+      "limitation": "投稿可/非公開編集の入口を確認。未配達・削除済の非表示条件も追加",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-026",
+          "title": "TC-CUST-W3-026: 本人の合成レビューを削除し同じ明細へ再投稿不可",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 132,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "削除した明細に対する再投稿リンクの除去を確認。未配達、支払失敗の独立条件は024で保持。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-01",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "他人の注文を拒否",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-1BB4884CA268",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > BR-AUTH-002: a different customer cannot see another user's order",
+          "status": "PASS",
+          "test_definition_line": 284,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-97D76A97D1DE",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI",
+          "status": "PASS",
+          "test_definition_line": 181,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "本人の注文到達と別の合成会員の表示拒否を両側確認"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-02",
+      "screen": "SCREEN-ORDERS-DETAIL",
+      "label": "過去注文スナップショットを維持",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-IT-79CC516F3974",
+          "file": "tests/integration/pr219-order-review-boundaries.test.ts",
+          "title": "PR #219: Order, Shipment and Review snapshot acceptance > preserves OrderItem, Address, Rank and Payment snapshots across shipment transitions",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-025"
+      ],
+      "limitation": "変更後に保存済み注文のDBスナップショット不変。現在商品変更前後の実表示は未観測"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A01-01",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "配達完了注文のレビューを作成",
+      "current_authority": "docs/spec/features/reviews.md",
+      "authority_ref": "docs/spec/features/reviews.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-A468A04C84E1",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 08 delivered商品のReview投稿・編集",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "配達済本人明細から投稿成功"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A01-02",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "本人レビューを編集",
+      "current_authority": "docs/spec/features/reviews.md",
+      "authority_ref": "docs/spec/features/reviews.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-A468A04C84E1",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 08 delivered商品のReview投稿・編集",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "本人の投稿したレビュー本文・評価の更新成功"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A02-01",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "レビュー状態を表示",
+      "current_authority": "docs/spec/features/reviews.md",
+      "authority_ref": "docs/spec/features/reviews.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-4E6605440311",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > Review投稿後のAdmin非公開をCustomer注文詳細へ反映する",
+          "status": "PASS",
+          "test_definition_line": 28,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CP-194159EAA204",
+          "file": "tests/component/checkout-order-pages.test.tsx",
+          "title": "checkout and order pages > renders the HIDDEN review state from the customer order service",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-026"
+      ],
+      "limitation": "注文詳細側の非公開表示は観測、削除後のエディタを追加",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-026",
+          "title": "TC-CUST-W3-026: 本人の合成レビューを削除し同じ明細へ再投稿不可",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 132,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "実操作で削除後にエディタを再訪して専用拒否表示、注文詳細にも削除済み状態が可視。既存の非公開条件は別証拠。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR-A02-02",
+      "screen": "SCREEN-REVIEWS-EDITOR",
+      "label": "削除済レビューの再投稿を拒否",
+      "current_authority": "docs/spec/features/reviews.md",
+      "authority_ref": "docs/spec/features/reviews.md:21–54",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-026"
+      ],
+      "limitation": "削除済み画面と投稿不可を実Webで確認",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-026",
+          "title": "TC-CUST-W3-026: 本人の合成レビューを削除し同じ明細へ再投稿不可",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 132,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "削除後の同明細エディタに投稿操作が表示されず、元注文の入口も消失。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A01-01",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "利用方法・固定アカウント情報",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:36–62",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-F2B20F5876E2",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow E: Role別Home CTA、Guide、Empty Catalog",
+          "status": "PASS",
+          "test_definition_line": 194,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "ガイドの利用方法ヘッダ・合成固定アカウントの案内を実Webで確認。内容は公開しない"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A01-02",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "ロールとランク特典を案内",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:36–62",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-F2B20F5876E2",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow E: Role別Home CTA、Guide、Empty Catalog",
+          "status": "PASS",
+          "test_definition_line": 194,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-027"
+      ],
+      "limitation": "ロール別導線は確認、ガイド本文のランク特典は追加",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-027",
+          "title": "TC-CUST-W3-027: Guideの会員特典と主要フローの説明",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 151,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "ガイドで会員特典5%/10%・送料無料の案内を実観測。ロール別扱いは既存証拠と合わせる。",
+      "previous_condition_state": "WEB_PARTIAL_REMAINDER_OPEN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-01",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "仕様の確認方法",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:36–62",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-027"
+      ],
+      "limitation": "仕様とシナリオの手順への入口を確認。仕様サイト側の成果物評価とは分ける",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-027",
+          "title": "TC-CUST-W3-027: Guideの会員特典と主要フローの説明",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 151,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "主要確認Flowとシナリオ説明の入口は実観測。正式仕様の読み方を全条件で追っていない。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-02",
+      "screen": "SCREEN-SUPPORTING-GUIDE",
+      "label": "リセットへの導線",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:36–62",
+      "scope_class": "TEST_ONLY_OR_OUT_OF_SCOPE",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-F2B20F5876E2",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow E: Role別Home CTA、Guide、Empty Catalog",
+          "status": "PASS",
+          "test_definition_line": 194,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-8B9C0021C419",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow H: Scenario Resetの確認、安全Path、Reset Notice",
+          "status": "PASS",
+          "test_definition_line": 340,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "Guideは製品screen、実行先リセットだけテスト専用。Guestリンクなし/Adminリンクありと合成初期化の導線確認。製品動作分母には加えない"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS-A01-01",
+      "screen": "SCREEN-SUPPORTING-TERMS",
+      "label": "利用規約を表示",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:63–89",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-2A12CC7A1E71",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-INFO-terms: 補助情報本文とストアフロントへの戻り",
+          "status": "PASS",
+          "test_definition_line": 136,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "利用規約本文を確認"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS-A02-01",
+      "screen": "SCREEN-SUPPORTING-TERMS",
+      "label": "ストアフロントに戻る",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:63–89",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-2A12CC7A1E71",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-INFO-terms: 補助情報本文とストアフロントへの戻り",
+          "status": "PASS",
+          "test_definition_line": 136,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "ページ内からホームへ移動"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY-A01-01",
+      "screen": "SCREEN-SUPPORTING-PRIVACY",
+      "label": "プライバシーポリシーを表示",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:90–116",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-93BD9909353D",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-INFO-privacy: 補助情報本文とストアフロントへの戻り",
+          "status": "PASS",
+          "test_definition_line": 136,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "Web本文のデータ扱いの記述を確認。通信網羅を主張しない"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY-A02-01",
+      "screen": "SCREEN-SUPPORTING-PRIVACY",
+      "label": "ストアフロントに戻る",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:90–116",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-93BD9909353D",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-INFO-privacy: 補助情報本文とストアフロントへの戻り",
+          "status": "PASS",
+          "test_definition_line": 136,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "ページ内でホームへ移動"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE-A01-01",
+      "screen": "SCREEN-SUPPORTING-COMMERCE",
+      "label": "模擬取引・外部決済配送の対象外を案内",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:117–142",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-5A1B5E687465",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-INFO-commerce: 補助情報本文とストアフロントへの戻り",
+          "status": "PASS",
+          "test_definition_line": 136,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "模擬取引の説明と実請求なしの本文"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE-A02-01",
+      "screen": "SCREEN-SUPPORTING-COMMERCE",
+      "label": "ストアフロントに戻る",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:117–142",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-5A1B5E687465",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-INFO-commerce: 補助情報本文とストアフロントへの戻り",
+          "status": "PASS",
+          "test_definition_line": 136,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "ページ内でホームへ移動"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN-A01-01",
+      "screen": "SCREEN-BOUNDARY-FORBIDDEN",
+      "label": "アクセス権限不足を示す",
+      "current_authority": "docs/spec/roles-and-permissions.md",
+      "authority_ref": "docs/spec/roles-and-permissions.md:31–57",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CR-CCCA10BF4869",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: guest direct routes do not expose protected UI",
+          "status": "PASS",
+          "test_definition_line": 167,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-97D76A97D1DE",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI",
+          "status": "PASS",
+          "test_definition_line": 181,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-FB7FEF9E106E",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes",
+          "status": "PASS",
+          "test_definition_line": 197,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-80D2067F41F1",
+          "file": "pr219-cross-role-lifecycle.spec.ts",
+          "title": "PR #219: WEB Role and direct-route acceptance > SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout",
+          "status": "PASS",
+          "test_definition_line": 215,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "4種の通常ロールで拒否・許可対象の表示を直接観測。特殊な旧状態との交互遷移は別"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN-A02-01",
+      "screen": "SCREEN-BOUNDARY-FORBIDDEN",
+      "label": "安全な画面へ戻る",
+      "current_authority": "docs/spec/roles-and-permissions.md",
+      "authority_ref": "docs/spec/roles-and-permissions.md:31–57",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-028"
+      ],
+      "limitation": "拒否ビューの通常安全リンクから利用可能な画面へ実移動",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-028",
+          "title": "TC-CUST-W3-028: 通常拒否画面から安全なホームに実移動",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 161,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "regularの通常拒否画面で戻り先hrefを確認して押下し、安全な/へ遷移。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A01-01",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "未検出画面を表示",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "authority_ref": "docs/spec/ui-ux-contract.md:25–50",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-17C742B75E45",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 15 未知URLから安全なホームへ戻り、Guest/Session pointerを維持する",
+          "status": "PASS",
+          "test_definition_line": 431,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-71DA29457BC3",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 16 未検出の深いURLをアプリ境界で表示し、既知の拒否画面と区別する",
+          "status": "PASS",
+          "test_definition_line": 465,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "未検出見出しと深いルート案内"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A01-02",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "安全な画面に戻る",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "authority_ref": "docs/spec/ui-ux-contract.md:25–50",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-17C742B75E45",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 15 未知URLから安全なホームへ戻り、Guest/Session pointerを維持する",
+          "status": "PASS",
+          "test_definition_line": 431,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "ホームへ復帰し存在するGuest/Sessionを保持"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND-A02-01",
+      "screen": "SCREEN-BOUNDARY-NOT-FOUND",
+      "label": "アプリ境界として未検出を表示",
+      "current_authority": "docs/spec/ui-ux-contract.md",
+      "authority_ref": "docs/spec/ui-ux-contract.md:25–50",
+      "alias_of": "SCREEN-BOUNDARY-NOT-FOUND-A01-01",
+      "scope_class": "SAME_ORACLE_ALIAS",
+      "condition_state": "ALIAS_NO_NEW_DENOMINATOR",
+      "evidence": [],
+      "next_case_ids": [],
+      "limitation": "別画面/操作は追加せず、浅い/深いNot Foundと拒否の区別を同じ受入集合へ"
+    },
+    {
+      "id": "UC-ACCOUNT-UPDATE-PROFILE",
+      "screen": null,
+      "label": "本人のプロフィールを更新する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "docs/spec/features/authentication.md (current behavior; exact editable field oracles require clarification)",
+      "scope_class": "OWNER_REFERENCE_NOT_INDEPENDENT_PRODUCT_AUTHORITY",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-CP-0D5821188D00",
+          "file": "tests/component/auth-account-pages.test.tsx",
+          "title": "auth and account pages > updates Profile with the hidden actionVersion",
+          "status": "PASS",
+          "layer": "component",
+          "raw_report_sha256": "1812ee47f4e45256d60de034be3bc73857087ed1fbe3a323519233d92a1f3547",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-component",
+            "manifest_sha256": "8675a5708de462c630800ac3a6872d2ac4dccff1f5ae76604f9ba8f41e6d2afe",
+            "projection_sha256": "11b6c874b6557af33684f7e11e5fa18ba000e64f743eb4a3d64b85ccf158174c",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-IT-581EB60B82EB",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > enforces shared input limits at Registration and Profile application boundaries",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-012"
+      ],
+      "limitation": "Webの正式本文は表示を規定、更新は実装現況とownerの機械契約を確認。参考回帰で別枠"
+    },
+    {
+      "id": "UC-ACCOUNT-DELETE-ADDRESS",
+      "screen": null,
+      "label": "本人の配送先を削除する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-AX-7DD172707D4E",
+          "file": "customer.spec.ts",
+          "title": "TC-WEB-ADDRESS-DELETE: 保存済み配送先の変更・削除時は再選択する",
+          "status": "PASS",
+          "test_definition_line": 60,
+          "layer": "additional",
+          "raw_report_sha256": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-016"
+      ],
+      "limitation": "保存済み住所の削除から非選択を実証。最後/既定削除時の再割当は追加"
+    },
+    {
+      "id": "UC-ACCOUNT-SUGGEST-ADDRESS",
+      "screen": null,
+      "label": "郵便番号から配送先候補を提示する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md (current behavior; ZIP dataset semantics require clarification)",
+      "scope_class": "OWNER_REFERENCE_NOT_INDEPENDENT_PRODUCT_AUTHORITY",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-97A0948465B4",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow D: Customer Account、住所候補、Review Snapshot",
+          "status": "PASS",
+          "test_definition_line": 160,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-BA9DC970CFB4",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > checks the customer role before suggesting an address from a postal code",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "正式文に固定郵便番号辞書の契約なし、既存画面の反復可能な参考回帰として実操作。入力済み番地を維持"
+    },
+    {
+      "id": "UC-AUTH-LOGOUT",
+      "screen": null,
+      "label": "ログアウトしてセッションを破棄する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "docs/spec/features/authentication.md; docs/spec/roles-and-permissions.md",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-B2AE1EC62136",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 13 customer Logout後はSessionが消え保護Routeへ入れない",
+          "status": "PASS",
+          "test_definition_line": 400,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [],
+      "limitation": "ログアウトでSession pointer消去と本人注文の再認証"
+    },
+    {
+      "id": "UC-CART-ACCEPT-PRICES",
+      "screen": null,
+      "label": "変更されたカート価格を確認・承諾する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "BR-CART-003 / AC-CART-003",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-IT-11D988A32B2B",
+          "file": "tests/integration/pr219-cart-boundaries.test.ts",
+          "title": "PR #219: Cart stock, role and version acceptance > revalidates expired Sale price and accepts the new price with version CAS",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        },
+        {
+          "tc_id": "QA-CUST-IT-F4649BD484C5",
+          "file": "tests/integration/cart-use-cases.test.ts",
+          "title": "cart application integration > rejects price acceptance when the current quantity exceeds stock without changing versions",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-014"
+      ],
+      "limitation": "正/負のApplication不変性実証。実画面の行金額・合計を検査"
+    },
+    {
+      "id": "UC-CATALOG-LIST-REVIEWS",
+      "screen": null,
+      "label": "商品の公開レビューを一覧表示する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "BR-STOREFRONT-003 / BR-REVIEW-002",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-FE3FE4F858AD",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 商品詳細のRating Anchorは初回Mouse操作でReviewへ移動する",
+          "status": "PASS",
+          "test_definition_line": 77,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-CR-4E6605440311",
+          "file": "cross-role-lifecycle.spec.ts",
+          "title": "Cross-role weekly lifecycle > Review投稿後のAdmin非公開をCustomer注文詳細へ反映する",
+          "status": "PASS",
+          "test_definition_line": 28,
+          "layer": "role",
+          "raw_report_sha256": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+          "active_browser_same_sha": true
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-007"
+      ],
+      "limitation": "アンカーと管理非公開後の注文詳細は観測。公開リストから除外されサマリー一致は追加"
+    },
+    {
+      "id": "UC-REVIEW-DELETE",
+      "screen": null,
+      "label": "本人レビューを削除する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "BR-REVIEW-001 / BR-REVIEW-002",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [],
+      "next_case_ids": [
+        "TC-CUST-W3-026"
+      ],
+      "limitation": "既存投稿→削除という独立の変更。削除後再投稿不可の負条件と同一テストの別assertion",
+      "wave3_evidence": [
+        {
+          "tc_id": "TC-CUST-W3-026",
+          "title": "TC-CUST-W3-026: 本人の合成レビューを削除し同じ明細へ再投稿不可",
+          "raw_project": "customer-supplemental-chromium",
+          "raw_file": "customer.spec.ts",
+          "test_definition_line": 132,
+          "phase": "wave3",
+          "outcome": "expected",
+          "reporter_attempt_status": "passed",
+          "status": "PASS",
+          "raw_report_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+          "stable_app_build_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+        }
+      ],
+      "wave3_observation": "本人の合成レビューを通常画面から削除し、同じ明細は削除済みで終端。",
+      "previous_condition_state": "NOT_RUN"
+    },
+    {
+      "id": "UC-CART-MERGE",
+      "screen": null,
+      "label": "ログイン時にゲストカートと会員カートを統合する",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "BR-CART-002 / AC-CART-002",
+      "scope_class": "INDEPENDENT_PRODUCT",
+      "condition_state": "OBSERVED_WEB_REPRESENTATIVE",
+      "evidence": [
+        {
+          "tc_id": "QA-CUST-BW-C0149B34F872",
+          "file": "phase1-required.spec.ts",
+          "title": "Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+          "status": "PASS",
+          "test_definition_line": 138,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-BW-0C690E0C73D4",
+          "file": "ui-ux-improvements.spec.ts",
+          "title": "UI/UX improvement flows A-J > Flow B: Cart統合調整のSummaryとPath消費",
+          "status": "PASS",
+          "test_definition_line": 123,
+          "layer": "desktop",
+          "raw_report_sha256": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+          "active_browser_same_sha": true
+        },
+        {
+          "tc_id": "QA-CUST-IT-F167895AEC32",
+          "file": "tests/integration/auth-account.test.ts",
+          "title": "auth and account application integration > merges a customer guest cart with caps and abandons only the guest cart",
+          "status": "PASS",
+          "layer": "integration",
+          "raw_report_sha256": "ca59cde6173335b4ac8cdd0059291ba3f7761b1f8b0c686a8588c4766a250524",
+          "owner_proof": {
+            "run_ref": "qa-training-store/runs/20261218-161428-JST/customer-testware-integration",
+            "manifest_sha256": "2a14d0f038ba3e9518e5380c36e3282ef3afce4f8fb821f386573a7372ff0e65",
+            "projection_sha256": "0bc48985446d76717dcd75982bc067fbdfcba2889dff789f769f1321dc6eb5b8",
+            "match_status": "pass"
+          }
+        }
+      ],
+      "next_case_ids": [
+        "TC-CUST-W3-015"
+      ],
+      "limitation": "明細統合・集計要素と事業domainの旧Cart廃棄。UI表示数量の全分岐を証明したわけではない"
+    }
+  ],
+  "condition_states_before_wave3": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 28,
+    "NOT_RUN": 14,
+    "LOWER_LAYER_ONLY": 14,
+    "OBSERVED_WEB_REPRESENTATIVE": 56,
+    "ALIAS_NO_NEW_DENOMINATOR": 4,
+    "OBSERVED_WEB_FAIL": 1
+  },
+  "independent_product_condition_states": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 24,
+    "OBSERVED_WEB_REPRESENTATIVE": 73,
+    "LOWER_LAYER_ONLY": 11,
+    "OBSERVED_WEB_FAIL": 2
+  },
+  "independent_review": {
+    "alias_scope": "pass: first four alias oracle decisions reviewed",
+    "history_compliance": "orders.md:27 list and orders.md:61 detail are independently specified by second reviewer",
+    "no_dynamic_source_from_second_review": true
+  },
+  "condition_states_before_wave4": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 24,
+    "NOT_RUN": 4,
+    "LOWER_LAYER_ONLY": 12,
+    "OBSERVED_WEB_REPRESENTATIVE": 71,
+    "ALIAS_NO_NEW_DENOMINATOR": 4,
+    "OBSERVED_WEB_FAIL": 2
+  },
+  "independent_product_condition_states_before_wave4": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 24,
+    "NOT_RUN": 4,
+    "LOWER_LAYER_ONLY": 11,
+    "OBSERVED_WEB_REPRESENTATIVE": 69,
+    "OBSERVED_WEB_FAIL": 2
+  }
+}
