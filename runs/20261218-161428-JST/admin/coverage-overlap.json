@@ -1,0 +1,281 @@
+{
+  "scope": "frozen selection intersection only; not product coverage or exact runtime success",
+  "product_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "playwright_pools": {
+    "admin": 37,
+    "customer_at_comparison": 92,
+    "cross_existing": 19
+  },
+  "admin_customer_common": [
+    {
+      "path": "e2e/web/cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Cross-role weekly lifecycle",
+        "Admin発送準備をCustomer注文詳細へ反映する"
+      ]
+    },
+    {
+      "path": "e2e/web/cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Cross-role weekly lifecycle",
+        "Review投稿後のAdmin非公開をCustomer注文詳細へ反映する"
+      ]
+    },
+    {
+      "path": "e2e/web/cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Cross-role weekly lifecycle",
+        "admin登録・customer購入・admin配送・customer Review"
+      ]
+    },
+    {
+      "path": "e2e/web/cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "Cross-role weekly lifecycle",
+        "在庫変更をGuest商品詳細へ正確に反映する"
+      ]
+    },
+    {
+      "path": "e2e/web/mobile-boundary.spec.ts",
+      "project": "mobile-chromium",
+      "title_path": [
+        "Mobile staff Logout boundary",
+        "adminのViewport Warning Logout後は管理Routeへ入れない"
+      ]
+    },
+    {
+      "path": "e2e/web/mobile-boundary.spec.ts",
+      "project": "mobile-chromium",
+      "title_path": [
+        "Mobile staff Logout boundary",
+        "operatorのStorefront Mobile Logout後は管理Routeへ入れない"
+      ]
+    },
+    {
+      "path": "e2e/web/pr219-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "PR #219: WEB Role and direct-route acceptance",
+        "SCREEN-BOUNDARY-FORBIDDEN-A01-01: admin can manage users but cannot checkout"
+      ]
+    },
+    {
+      "path": "e2e/web/pr219-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "PR #219: WEB Role and direct-route acceptance",
+        "SCREEN-BOUNDARY-FORBIDDEN-A01-01: customer can view own order, not admin UI"
+      ]
+    },
+    {
+      "path": "e2e/web/pr219-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "PR #219: WEB Role and direct-route acceptance",
+        "SCREEN-BOUNDARY-FORBIDDEN-A01-01: guest direct routes do not expose protected UI"
+      ]
+    },
+    {
+      "path": "e2e/web/pr219-cross-role-lifecycle.spec.ts",
+      "project": "cross-role-chromium",
+      "title_path": [
+        "PR #219: WEB Role and direct-route acceptance",
+        "SCREEN-BOUNDARY-FORBIDDEN-A01-01: operator cannot open admin-only or customer routes"
+      ]
+    },
+    {
+      "path": "e2e/web/ui-ux-improvements.spec.ts",
+      "project": "chromium",
+      "title_path": [
+        "UI/UX improvement flows A-J",
+        "Flow J: Cross-role inventory、Review、Shipmentの反映"
+      ]
+    }
+  ],
+  "admin_cross_common": [
+    {
+      "path": "e2e/web/mobile-boundary.spec.ts",
+      "project": "mobile-chromium",
+      "title_path": [
+        "Mobile staff Logout boundary",
+        "adminのViewport Warning Logout後は管理Routeへ入れない"
+      ]
+    },
+    {
+      "path": "e2e/web/mobile-boundary.spec.ts",
+      "project": "mobile-chromium",
+      "title_path": [
+        "Mobile staff Logout boundary",
+        "operatorのStorefront Mobile Logout後は管理Routeへ入れない"
+      ]
+    }
+  ],
+  "three_way_count": 2,
+  "vitest_admin_customer_common": [
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > combines membership Rank, role and status filters and resets pagination"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > confirms a user suspension before invalidating sessions"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > does not run Scenario Reset twice during a repeated Confirm operation"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > filters and hides an admin review, and exposes its history"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > hard-navigates after a successful reset even if the notice cannot be saved"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > initializes a gold customer rank without enabling an unchanged mutation"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > initializes an admin role without enabling an unchanged mutation"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > keeps a single main landmark when Customer Review is rendered in StorefrontShell"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > links the user list to detail and changes a customer rank with Version"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > offers a keyboard-native rating radio group and creates a review"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > reinitializes the form when the viewed user changes"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > reloads the web page after a successful test-control reset"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > requires confirmation before deleting an existing customer review"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > shows build metadata and applies the Test API payment-delay constraint"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > shows order context on the undelivered Review URL"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > shows the specific Last Active Admin error without a generic-only message"
+    },
+    {
+      "path": "tests/component/review-user-pages.test.tsx",
+      "full_name": "review, user, and test-control pages > stays on the page when Scenario Reset fails"
+    },
+    {
+      "path": "tests/integration/pr219-order-review-boundaries.test.ts",
+      "full_name": "PR #219: Order, Shipment and Review snapshot acceptance > preserves OrderItem, Address, Rank and Payment snapshots across shipment transitions"
+    },
+    {
+      "path": "tests/integration/pr219-order-review-boundaries.test.ts",
+      "full_name": "PR #219: Order, Shipment and Review snapshot acceptance > rejects another customer and stale version Review updates without changing DB"
+    },
+    {
+      "path": "tests/integration/pr219-order-review-boundaries.test.ts",
+      "full_name": "PR #219: Order, Shipment and Review snapshot acceptance > rolls back Review, history and summary when the summary update fails"
+    },
+    {
+      "path": "tests/integration/pr219-order-review-boundaries.test.ts",
+      "full_name": "PR #219: Order, Shipment and Review snapshot acceptance > rolls back Shipment and Order when history persistence fails"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > changes customer rank, abandons checkout, and keeps the cart"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > creates, updates, and deletes one delivered owned review with aggregate changes"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not create a review after customer role change immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not create a review after customer session deletion immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not create a review after customer suspension immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not delete a review after customer role change immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not delete a review after customer session deletion immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not delete a review after customer suspension immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not update a review after customer role change immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not update a review after customer session deletion immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > does not update a review after customer suspension immediately before its write transaction"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > enforces canonical review title and body limits"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > invalidates all sessions when role or status changes"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > keeps the reviews-empty scenario free of reviewable order items"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > limits review bulk operations to the current page maximum of 50"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > protects self-change, the last admin, withdrawn users, and customer role"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > rejects a review for an undelivered order and a deleted review repost"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > rejects a role change when the actor is demoted without removing its Session"
+    },
+    {
+      "path": "tests/integration/review-user-use-cases.test.ts",
+      "full_name": "review and user administration integration > searches reviews and changes visibility with history and summary atomically"
+    }
+  ],
+  "retention": "Keep separate attempts/engines; deduplicate coverage identity only. A recheck of ADM-F01 in a different test file is the same product behavior evidence and not a new product feature."
+}
