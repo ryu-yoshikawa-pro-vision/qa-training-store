@@ -1,0 +1,265 @@
+{
+  "notes": "Viewport-shape and pixels are diagnostics. Existing WebP quality 88 is lossy. No numeric pass threshold is normative. Assets were not changed.",
+  "rows": [
+    {
+      "key": "SCREEN-ADMIN-DASHBOARD/admin-mobile-warning/web-mobile",
+      "capture": "CAPTURED",
+      "screenshotSha256": "587b6001071491c81f6a7b577260b2eccfa70b107069b1fbda8271207c85d78b",
+      "referenceSha256": "6d3ebc8d368ddbfe019fa8e878a1cf63b514a72c50a94d854e5ba05061019e00",
+      "candidateWebpQ88Sha256": "2f6c95357691d49d8f60100b1c8b3aa129b757d63523a295c7829eb4e34a59da",
+      "png": {
+        "w": 390,
+        "h": 844
+      },
+      "webp": {
+        "w": 390,
+        "h": 844
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 390,
+        "h": 844
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.76796,
+        "fractionChannelDifferenceOver20": 0.02142,
+        "meanAbsoluteChannelDifference": 1.9159
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-ADMIN-DASHBOARD/admin-mobile-warning/web-small-mobile",
+      "capture": "CAPTURED",
+      "screenshotSha256": "b87b15a7d9efc61d4fe745e631de94cd24418799da61ad20c4722e48dec7c2d1",
+      "referenceSha256": "05c213c44e2dbb59ab6433538e21a2f0d3141b13a90e3ca3a5a776f3a9b76c5b",
+      "candidateWebpQ88Sha256": "1f2103fee84e842fe7dc5a398bf2b1e401be7b1a9e07c5f5f9199096db827c9f",
+      "png": {
+        "w": 320,
+        "h": 700
+      },
+      "webp": {
+        "w": 320,
+        "h": 700
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 320,
+        "h": 700
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.69446,
+        "fractionChannelDifferenceOver20": 0.0262,
+        "meanAbsoluteChannelDifference": 1.6587
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-ADMIN-ORDERS/default/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "0b57d557935c9cc9c480bcc1038187363ea903c0602cb568650ef36243826c4d",
+      "referenceSha256": "0d91b41e3f9166ed562e1af052417f156a363794e9c940c0c1dbdb827cf57935",
+      "candidateWebpQ88Sha256": "acb0d38e7842cc160f4626179a71f5a08324b6cabcfa9931a4f41c99a771f9a5",
+      "png": {
+        "w": 1440,
+        "h": 1000
+      },
+      "webp": {
+        "w": 1440,
+        "h": 1000
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 1000
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.65077,
+        "fractionChannelDifferenceOver20": 0.05999,
+        "meanAbsoluteChannelDifference": 5.1405
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-ADMIN-ORDERS/default/web-tablet",
+      "capture": "CAPTURED",
+      "screenshotSha256": "b0f9ef374ad9f43ce62eba1ebaf66d460c92b456b3d073cce462c07bd99bc2a2",
+      "referenceSha256": "2a611f96209ac06e21bb8f85363f1fa9b8ce63f0f594bc0763799385133cea96",
+      "candidateWebpQ88Sha256": "c0ad02ebf6520b64377e62fc90d2404fe42e8df7246fb59782c3e5741b40e3d9",
+      "png": {
+        "w": 1024,
+        "h": 905
+      },
+      "webp": {
+        "w": 1024,
+        "h": 907
+      },
+      "sameDimensions": false,
+      "cropIntersection": {
+        "w": 1024,
+        "h": 905
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.65492,
+        "fractionChannelDifferenceOver20": 0.07739,
+        "meanAbsoluteChannelDifference": 6.6563
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-BOUNDARY-NOT-FOUND/default/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "64cb39f00446019170916a707bf16fb95c610bcd1f994484dd9724be7bc6790c",
+      "referenceSha256": "5e87089c0c80d3d1bab976db9436dbd01f62d89644bf94576ac56f955c194c6e",
+      "candidateWebpQ88Sha256": "f7a4e94aa95ec7019af5ef7b024f86d9d8dc6d3ad3fca2d4e92d5d5f03395f91",
+      "png": {
+        "w": 1440,
+        "h": 1200
+      },
+      "webp": {
+        "w": 1440,
+        "h": 1200
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 1200
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.34858,
+        "fractionChannelDifferenceOver20": 0.01248,
+        "meanAbsoluteChannelDifference": 1.0059
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-ADDRESS/resume-notice/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "bd99c184a8a76a001c6bf10a1e92055597d1239fab8c51a833e8b50c1718faa6",
+      "referenceSha256": "3ed9ee2ac416909e1df02c160a4632ba58b594974bf9a1d1bec58f303e34cf17",
+      "candidateWebpQ88Sha256": "827084a1f1d5e66185d9e8c381b4968a60dd9d93a9fdfaa0f3118799369cc7e3",
+      "png": {
+        "w": 1440,
+        "h": 1489
+      },
+      "webp": {
+        "w": 1440,
+        "h": 1489
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 1489
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.32256,
+        "fractionChannelDifferenceOver20": 0.01641,
+        "meanAbsoluteChannelDifference": 1.0654
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-CONFIRM/stale-cart/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "e601937525424a3b71aef1ef1325572dac43b9152935e7fd04026f2fc1aaf9ea",
+      "referenceSha256": "871582184a9861887a9b7379b0460355516300324f937fa6950cf49e29660d21",
+      "candidateWebpQ88Sha256": "c9dac43f4d364d280a94b3fe7ebbecb82d53d142d9dda98bd36c91cadc8b44d4",
+      "png": {
+        "w": 1440,
+        "h": 1200
+      },
+      "webp": {
+        "w": 1440,
+        "h": 1200
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 1200
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.48767,
+        "fractionChannelDifferenceOver20": 0.02143,
+        "meanAbsoluteChannelDifference": 2.3794
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-FAILED/default/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "d92b4a5585785fc4b4b2ac4464ecda71c6aedb0d1929d120e8976ac1d622a45c",
+      "referenceSha256": "15eaa6a4a8dfc111be77b0d3ba2bcb25bcf07b23f1796eeb81366da34f68ab6d",
+      "candidateWebpQ88Sha256": "30fadad324e23442ad0e52e409cc712b261276af6f6b8ed68d58b30dfb727e29",
+      "png": {
+        "w": 1440,
+        "h": 1184
+      },
+      "webp": {
+        "w": 1440,
+        "h": 1184
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 1184
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.38651,
+        "fractionChannelDifferenceOver20": 0.01703,
+        "meanAbsoluteChannelDifference": 1.2755
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-ORDERS-LIST/default/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "a24dabeeda0496b31f3ab033b0dd6da86321d6307cd4cc7f3187107be89747ba",
+      "referenceSha256": "05461ff9fc58028b9f5746c9334070ee142a1bc277e03b2b38e9d54185edab17",
+      "candidateWebpQ88Sha256": "f020a951a77a1f90d9d08f88a1fd176dd5cc234c40abef912ba1e32ff1765f79",
+      "png": {
+        "w": 1440,
+        "h": 1591
+      },
+      "webp": {
+        "w": 1440,
+        "h": 1591
+      },
+      "sameDimensions": true,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 1591
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.33066,
+        "fractionChannelDifferenceOver20": 0.01453,
+        "meanAbsoluteChannelDifference": 1.221
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-PRODUCT-DETAIL/default/web-desktop",
+      "capture": "CAPTURED",
+      "screenshotSha256": "1ff32adfadd5d6ca102573d222987b86519a57601d7d7f2245ebb9609ea122cd",
+      "referenceSha256": "bd5cf799dc182d806f19214057e9562792b4b1743238725f2f15ab1be9db9862",
+      "candidateWebpQ88Sha256": "11535ec2a04d6ad1bb291b2f597e03013cf307c9a514687ffc6fd7b26e3a6838",
+      "png": {
+        "w": 1440,
+        "h": 2521
+      },
+      "webp": {
+        "w": 1440,
+        "h": 2522
+      },
+      "sameDimensions": false,
+      "cropIntersection": {
+        "w": 1440,
+        "h": 2521
+      },
+      "rawPixelSimilarityDiagnostic": {
+        "fractionAnyChannelDifferent": 0.31516,
+        "fractionChannelDifferenceOver20": 0.02944,
+        "meanAbsoluteChannelDifference": 2.8097
+      },
+      "comparison": "PIXEL_DIFF_DIAGNOSTIC_ONLY"
+    }
+  ]
+}
