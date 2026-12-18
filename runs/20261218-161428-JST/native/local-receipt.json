@@ -1,0 +1,122 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "skills_sha": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "started_utc": "2026-12-18T07:20:25Z",
+  "ended_utc": "2026-12-18T07:21:53Z",
+  "source_clean_before": true,
+  "source_clean_after": true,
+  "evidence_tier": "Host unit, component, Node SQLite, configuration and static; not Android runtime or APK/iOS build",
+  "environment": [
+    "Linux 6.18.64 x86_64 GNU/Linux",
+    "v24.24.0",
+    "10.34.5",
+    "openjdk version \"21.0.13.1\" 2026-11-17",
+    "OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)",
+    "OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+    "adb: unavailable",
+    "emulator: unavailable",
+    "maestro: unavailable",
+    "xcodebuild: unavailable",
+    "/dev/kvm: unavailable",
+    "/dev/binder: unavailable"
+  ],
+  "case_reconciliation": {
+    "jest_expected_file_count": 14,
+    "vitest_expected_name_file_identity_count": 174,
+    "test_status_counts": {
+      "JEST": {
+        "PASS": 92
+      },
+      "VITEST": {
+        "PASS": 174
+      }
+    }
+  },
+  "status_exits": [
+    {
+      "gate": "jest-list",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:20:28Z"
+    },
+    {
+      "gate": "vitest-list",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:20:39Z"
+    },
+    {
+      "gate": "jest-native",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:21:17Z"
+    },
+    {
+      "gate": "vitest-native",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:21:44Z"
+    },
+    {
+      "gate": "typecheck-native",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:21:48Z"
+    },
+    {
+      "gate": "route-dependencies",
+      "exit_code": 1,
+      "time_utc": "2026-12-18T07:21:49Z"
+    },
+    {
+      "gate": "eas-static-config",
+      "exit_code": 1,
+      "time_utc": "2026-12-18T07:21:50Z"
+    },
+    {
+      "gate": "image-manifest",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:21:51Z"
+    },
+    {
+      "gate": "spec-visuals",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:21:53Z"
+    },
+    {
+      "gate": "check-native-route-dependencies-loader",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:22:07Z"
+    },
+    {
+      "gate": "validate-eas-static-config-loader",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:22:08Z"
+    },
+    {
+      "gate": "generated-native-assets",
+      "exit_code": 0,
+      "time_utc": "2026-12-18T07:22:17Z"
+    }
+  ],
+  "raw_evidence_ids": {
+    "check-native-route-dependencies-loader.log": "c3f94719159d348b5bc988fc35728e41428d934dead8f5066308c4fafc39cb16",
+    "eas-static-config.log": "7adfe8dc45f8a39e356e3a7dad095d14cc3243d54812d2875c2c0d1f317eb786",
+    "environment.log": "5a2e10ad0186b3a5e257c6ec290491fb3435bea4a034151a6c8a28861fb93560",
+    "exits.tsv": "4c6816a2ef4677af01f546c638a363b0872e9a3e4ea9a071fbf6c68a44167417",
+    "generated-native-assets.log": "aaf734d5da0783d9cc09a6ff3255be8ead940c92a03dfce6acc18d888064e778",
+    "image-manifest.log": "bc25271b7a7ec8261b7dba7236ebc77c97413583bb83456527bd3db768f9fa40",
+    "jest-list.log": "bb3e4b9d77ab01910c21a145c7842614b6e21ef6b0458d73f9d6b7da809c4bef",
+    "jest-native.log": "dc6e36c7f6caeb64569a8532d9664221db6c95204b9dcb581d144fd2378af9db",
+    "native-jest.json": "3dc52c25b28915e278de926b3671f1ab5bf4dd6836307ca2a9dfa9d897a5b3e7",
+    "native-vitest-plan.json": "ace34919a5c952fd3ddc8cb3d2c3d6c57fd240c6896ff55ddc237180a4e93f9b",
+    "native-vitest.json": "fcb5824304e8160e2cbc8bc8622713902b7f67c4df1c3c98c510670ac621bd4e",
+    "route-dependencies.log": "f857010aa54d302e10ed9b5a02bcdfbe65ae173521e46f8e0c34d3b2b6b29705",
+    "skills-sha.txt": "b5d61d40fbf024b6d7cd60ec63e7d4ccfd76dd3099af77560341bc864a5be5c5",
+    "source-after.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-before.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-sha.txt": "eea23c3fa4a31d7f97a539238dc7b3d474fa8d1fe767ca23c13d85e54adef653",
+    "spec-visuals.log": "b94be7c871692f0e7840c8955eb73e7e02ad70c89465676632e5085f63210fa5",
+    "test-ended.txt": "41b66d3775d9facf4109e9fe6a4733ef6f8346e4974862d8555ecaddcb057e1c",
+    "test-started.txt": "62e5b3c9ecf0cafdb18f2f5f914a08b9fff34ff09bf122fb8cc127bcb9ea4771",
+    "typecheck-native.log": "e14bc84be51004d97207c679a9a3041b489b3499cf76095d9e8fc8bf81d60a5a",
+    "validate-eas-static-config-loader.log": "3ddebcb9e9c794ab107d81ea60b6f64b71c9975c1023a96317c9fc54918385ac",
+    "vitest-list.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vitest-native.log": "511ea63272098d31032617b4844e1cea873b54497aebde186090ac71516b78e8"
+  }
+}
