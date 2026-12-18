@@ -1,0 +1,465 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "selection_count": 4,
+  "logical_case_latest_counts": {
+    "PASS": 4
+  },
+  "retest_count": 1,
+  "runs": {
+    "wave4": {
+      "exact_runtime": {
+        "buildSha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "browserVersion": "151.0.7922.34",
+        "mode": "automation",
+        "target": "loopback"
+      },
+      "selection_sha256": "8021c191853927107953aac2d2e949f22b3d6ef36043f3d71d3e1b9742dfce7d",
+      "test_source_sha256": "d75a07a6a110a3b4947cb14777e0677a0113a81e7300e2bcf13110750accaea5",
+      "raw_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+      "endpoint_cleanup_verified": true,
+      "product_worktree_empty_before_and_after": true,
+      "results": [
+        {
+          "tc_id": "TC-CUST-W4-002-CAT",
+          "title": "TC-CUST-W4-002-CAT: ホーム主要カテゴリの一覧と遷移",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-9df6dbeefb7e53234e91",
+          "status": "PASS",
+          "test_definition_line": 4,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json"
+        },
+        {
+          "tc_id": "TC-CUST-W4-002-RANK",
+          "title": "TC-CUST-W4-002-RANK: ホームの三会員ランク案内とGuide導線",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-126ffce0b0cce44dab19",
+          "status": "FAIL",
+          "test_definition_line": 27,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json",
+          "disposition": "TESTWARE_LOCATOR_EXPECTATION_CORRECTED_AND_RERUN",
+          "detail": "Homeの3特典とGuide URLは成立。遷移先H1が実際の見出しではなく通称「学習Guide」で指定されていた。新しいテストで実際の見出しとランク表示を再確認。"
+        },
+        {
+          "tc_id": "TC-CUST-W4-020-CTA",
+          "title": "TC-CUST-W4-020-CTA: 処理中の再試行・取消・二重確定を出さず同じ注文を一度で完了",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-d73b4bcba409cfb37d33",
+          "status": "PASS",
+          "test_definition_line": 59,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json"
+        },
+        {
+          "tc_id": "TC-CUST-W4-021-HISTORY",
+          "title": "TC-CUST-W4-021-HISTORY: 完了画面から注文詳細と本人の注文履歴に同じ注文番号で到達",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-62c0b1e028b0193c9aba",
+          "status": "PASS",
+          "test_definition_line": 89,
+          "raw_report_sha256": "40a09e69b16c0e859deabadb7cf5355ee03f87248012952e86d4db76027df461",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4/customer-wave4.json"
+        }
+      ]
+    },
+    "wave4-rank-retest": {
+      "exact_runtime": {
+        "buildSha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+        "browserVersion": "151.0.7922.34",
+        "mode": "automation",
+        "target": "loopback"
+      },
+      "selection_sha256": "50920eb3617fa3cae58d808f8d2dff4df29dccb690aea719f265d1a5f996e553",
+      "test_source_sha256": "661e6f507c05a698a81ec8cfd02ff7448790b57726af95eb758858280018e07d",
+      "raw_sha256": "1c060036f41359adc85a6cedec721f37430af4ef114b2377b92088a3baa7043e",
+      "endpoint_cleanup_verified": true,
+      "product_worktree_empty_before_and_after": true,
+      "results": [
+        {
+          "tc_id": "TC-CUST-W4-002-RANK",
+          "title": "TC-CUST-W4-002-RANK: ホームの三会員ランク案内とGuide導線",
+          "project": "customer-supplemental-chromium",
+          "framework_test_id": "a47e7b5d353475863a75-126ffce0b0cce44dab19",
+          "status": "PASS",
+          "test_definition_line": 3,
+          "raw_report_sha256": "1c060036f41359adc85a6cedec721f37430af4ef114b2377b92088a3baa7043e",
+          "active_browser_same_sha": true,
+          "layer": "desktop",
+          "receipt": "raw/wave4-rank-retest/customer-wave4-rank-retest.json"
+        }
+      ]
+    }
+  },
+  "independent_product_condition_states": {
+    "WEB_PARTIAL_REMAINDER_OPEN": 24,
+    "OBSERVED_WEB_REPRESENTATIVE": 73,
+    "LOWER_LAYER_ONLY": 11,
+    "OBSERVED_WEB_FAIL": 2
+  },
+  "product_discrepancies_unchanged": [
+    "CUST-FIND-001",
+    "CUST-FIND-002"
+  ],
+  "untested_condition_rows": [
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-01",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-001"
+      ],
+      "limitation": "公開商品購入は検索で実証済み、Home商品集合をロール別に検査した証拠にはならない"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-03",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-002"
+      ],
+      "limitation": "最新商品の8件選定はrepository実証のみ。Homeの新着群と順序を確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-HOME-A01-04",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:25–58",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-002"
+      ],
+      "limitation": "有効期間しか選ばないrepository実証あり。Homeの現在表示は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-01",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-003"
+      ],
+      "limitation": "公開商品の掲載と詳細遷移は実証済み、閲覧者別の除外集合は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-03",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-005"
+      ],
+      "limitation": "価格で0件後のresetは実証、同グループOR/グループANDの画面件数は未検査"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST-A01-04",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:59–99",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-005"
+      ],
+      "limitation": "価格/評価の絞込と決定的な並びはrepository。画面上の並び順は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-01",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "画像ロード証跡はあるがHome imgと静的配信。詳細の商品と一致する画像は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-02",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "Repositoryでセール基準は実証。詳細のランク・セール時刻と価格表示は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-03",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-007"
+      ],
+      "limitation": "評価リンクとアンカー遷移のみ。平均・件数・公開レビューの対応は未観測"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-04",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "Mが操作可能なのは実観測、12/13表示形式と無効SKU除外の全条件は追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A01-05",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "在庫更新後の表示数は実証、低在庫と購入上限の同時表示はcomponentまで"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL-A02-03",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:100–140",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-006"
+      ],
+      "limitation": "在庫ありでの購入上限超過をWebで拒否。在庫0のCTAはcomponentまで"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH-A01-03",
+      "current_authority": "docs/spec/features/storefront.md",
+      "authority_ref": "docs/spec/features/storefront.md:141–174",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-005"
+      ],
+      "limitation": "検索の最低評価フィルターと対象商品は観測、OR/AND決定表は追加"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN-A02-01",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:21–54",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-010"
+      ],
+      "limitation": "停止／退会の文言と状態不変は実証済み。誤入力の通常エラーは別"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE-A02-01",
+      "current_authority": "docs/spec/features/authentication.md",
+      "authority_ref": "docs/spec/features/authentication.md:85–111",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-012"
+      ],
+      "limitation": "本人画面のID非表示とstaff除外は別レイヤー。実Chromeで通常の表示対象を確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-01",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-013"
+      ],
+      "limitation": "ゲスト空と会員2商品を確認。ゲスト初期から本人分のみの排他を比較"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-02",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-013"
+      ],
+      "limitation": "数量更新実Web、Cart合計式はcomponentまで。カート画面の割引と合計を追加"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A01-03",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-014"
+      ],
+      "limitation": "理由と現価格表示は部分実証、Webで同意前後を確認"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART-A02-01",
+      "current_authority": "docs/spec/features/cart.md",
+      "authority_ref": "docs/spec/features/cart.md:25–65",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-014"
+      ],
+      "limitation": "不正明細の表示とstale Checkout拒否を観測。再計算前後とblock解除は追加"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A01-04",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-016"
+      ],
+      "limitation": "唯一の既定切替と旧版競合はowner層。実WebでA→Bへ排他的に移ることを確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES-A02-01",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:25–58",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-016"
+      ],
+      "limitation": "住所0件StatePanelと追加フォームの実DOMを確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS-A02-02",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:59–92",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-017"
+      ],
+      "limitation": "期限直前保持と24時間で旧確定不可を実証。期限由来の専用通知は未観測"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT-A02-02",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:93–119",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-018"
+      ],
+      "limitation": "決済画面でCart版が古い条件。確認画面での試験を同一視しない"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-01",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-019"
+      ],
+      "limitation": "注文内容画面と内訳は実証、商品・SKU選択肢・数量・明細をUIで突合"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A01-02",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-019"
+      ],
+      "limitation": "正式の住所スナップショット表示と住所複数行の画面を確認"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM-A02-02",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:120–153",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-019"
+      ],
+      "limitation": "エラーに価格またはCart文言、価格のみを変えた条件はowner層まで"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING-A02-01",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:154–180",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-020"
+      ],
+      "limitation": "二重確定ガードはcomponentまで。実UIの通常連続操作と注文数照合"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED-A02-02",
+      "current_authority": "docs/spec/features/checkout-and-payment.md",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md:207–233",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-022"
+      ],
+      "limitation": "通常失敗時に成功扱いなし。結果ルート名称と保存状態のクロス検証は追加"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-01",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-024"
+      ],
+      "limitation": "レビュー画面側の購入スナップショットとcomponentは通過。注文詳細自体の全項目を対象化"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-02",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-024"
+      ],
+      "limitation": "発送準備前後を観測、支払履歴・追跡・タイムラインを画面で追跡"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A01-03",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-024"
+      ],
+      "limitation": "投稿可/非公開編集の入口を確認。未配達・削除済の非表示条件も追加"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL-A02-02",
+      "current_authority": "docs/spec/features/orders.md",
+      "authority_ref": "docs/spec/features/orders.md:55–88",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-025"
+      ],
+      "limitation": "変更後に保存済み注文のDBスナップショット不変。現在商品変更前後の実表示は未観測"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE-A02-01",
+      "current_authority": "docs/spec/product-scope.md",
+      "authority_ref": "docs/spec/product-scope.md:36–62",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-027"
+      ],
+      "limitation": "仕様とシナリオの手順への入口を確認。仕様サイト側の成果物評価とは分ける"
+    },
+    {
+      "id": "UC-CART-ACCEPT-PRICES",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "BR-CART-003 / AC-CART-003",
+      "condition_state": "LOWER_LAYER_ONLY",
+      "next_case_ids": [
+        "TC-CUST-W3-014"
+      ],
+      "limitation": "正/負のApplication不変性実証。実画面の行金額・合計を検査"
+    },
+    {
+      "id": "UC-CATALOG-LIST-REVIEWS",
+      "current_authority": "see independent_use_case_authorities",
+      "authority_ref": "BR-STOREFRONT-003 / BR-REVIEW-002",
+      "condition_state": "WEB_PARTIAL_REMAINDER_OPEN",
+      "next_case_ids": [
+        "TC-CUST-W3-007"
+      ],
+      "limitation": "アンカーと管理非公開後の注文詳細は観測。公開リストから除外されサマリー一致は追加"
+    }
+  ],
+  "completion": "残っていた純NOT_RUNの独立製品行4件に代表Web証跡を付与した。部分24＋下位層のみ11は未確認条件を維持し、全条件QA完了・製品合格・正式視覚やネイティブの合格とはしない。"
+}
