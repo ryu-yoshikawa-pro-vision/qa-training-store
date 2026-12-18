@@ -1,0 +1,1848 @@
+{
+  "AC-ADMINCAT-001": [
+    {
+      "case": "TC-064",
+      "condition": "TCN-016",
+      "coverage_item": "TCN-016-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "必要条件をすべて満たす場合だけ許可済みの公開状態に進む"
+        }
+      ],
+      "requirement": "TR-016",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L210-L215",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-001 全条件を満たす"
+    },
+    {
+      "case": "TC-065",
+      "condition": "TCN-016",
+      "coverage_item": "TCN-016-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "必要条件をすべて満たす場合だけ許可済みの公開状態に進む"
+        }
+      ],
+      "requirement": "TR-016",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L210-L215",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-001 カテゴリーなし"
+    },
+    {
+      "case": "TC-066",
+      "condition": "TCN-016",
+      "coverage_item": "TCN-016-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "必要条件をすべて満たす場合だけ許可済みの公開状態に進む"
+        }
+      ],
+      "requirement": "TR-016",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L210-L215",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-001 ブランドなし"
+    },
+    {
+      "case": "TC-067",
+      "condition": "TCN-016",
+      "coverage_item": "TCN-016-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "必要条件をすべて満たす場合だけ許可済みの公開状態に進む"
+        }
+      ],
+      "requirement": "TR-016",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L210-L215",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-001 SKUなし"
+    },
+    {
+      "case": "TC-068",
+      "condition": "TCN-016",
+      "coverage_item": "TCN-016-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "必要条件をすべて満たす場合だけ許可済みの公開状態に進む"
+        }
+      ],
+      "requirement": "TR-016",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L210-L215",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-001 画像なし"
+    },
+    {
+      "case": "TC-069",
+      "condition": "TCN-016",
+      "coverage_item": "TCN-016-CI06",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "必要条件をすべて満たす場合だけ許可済みの公開状態に進む"
+        }
+      ],
+      "requirement": "TR-016",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L210-L215",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-001 プライマリ画像なし"
+    }
+  ],
+  "AC-ADMINCAT-002": [
+    {
+      "case": "TC-070",
+      "condition": "TCN-017",
+      "coverage_item": "TCN-017-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "プレビューは保存せず、保存は許された関連レコードを一貫して反映し、失敗は中途反映しない"
+        }
+      ],
+      "requirement": "TR-017",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L216-L221",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-002 プレビューのみ"
+    },
+    {
+      "case": "TC-071",
+      "condition": "TCN-017",
+      "coverage_item": "TCN-017-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "プレビューは保存せず、保存は許された関連レコードを一貫して反映し、失敗は中途反映しない"
+        }
+      ],
+      "requirement": "TR-017",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L216-L221",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-002 保存成功"
+    },
+    {
+      "case": "TC-072",
+      "condition": "TCN-017",
+      "coverage_item": "TCN-017-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-catalog.md"
+          ],
+          "number": 1,
+          "text": "プレビューは保存せず、保存は許された関連レコードを一貫して反映し、失敗は中途反映しない"
+        }
+      ],
+      "requirement": "TR-017",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-catalog.md#L216-L221",
+      "technique": "ep",
+      "title": "AC-ADMINCAT-002 保存失敗"
+    }
+  ],
+  "AC-ADMININV-001": [
+    {
+      "case": "TC-073",
+      "condition": "TCN-018",
+      "coverage_item": "TCN-018-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "在庫7を通常として一覧と概要の双方に集計する"
+        }
+      ],
+      "requirement": "TR-018",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L59-L64",
+      "technique": "bva",
+      "title": "AC-ADMININV-001 通常の下限=7"
+    },
+    {
+      "case": "TC-074",
+      "condition": "TCN-018",
+      "coverage_item": "TCN-018-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "在庫6を通常として一覧と概要の双方に集計する"
+        }
+      ],
+      "requirement": "TR-018",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L59-L64",
+      "technique": "bva",
+      "title": "AC-ADMININV-001 通常の下限=6"
+    },
+    {
+      "case": "TC-075",
+      "condition": "TCN-018",
+      "coverage_item": "TCN-018-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "在庫5を在庫少として一覧と概要の双方に集計する"
+        }
+      ],
+      "requirement": "TR-018",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L59-L64",
+      "technique": "bva",
+      "title": "AC-ADMININV-001 通常の下限=5"
+    },
+    {
+      "case": "TC-076",
+      "condition": "TCN-018",
+      "coverage_item": "TCN-018-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "在庫2を在庫少として一覧と概要の双方に集計する"
+        }
+      ],
+      "requirement": "TR-018",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L59-L64",
+      "technique": "bva",
+      "title": "AC-ADMININV-001 在庫少の下限=2"
+    },
+    {
+      "case": "TC-077",
+      "condition": "TCN-018",
+      "coverage_item": "TCN-018-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "在庫1を在庫少として一覧と概要の双方に集計する"
+        }
+      ],
+      "requirement": "TR-018",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L59-L64",
+      "technique": "bva",
+      "title": "AC-ADMININV-001 在庫少の下限=1"
+    },
+    {
+      "case": "TC-078",
+      "condition": "TCN-018",
+      "coverage_item": "TCN-018-CI06",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "在庫0を在庫切れとして一覧と概要の双方に集計する"
+        }
+      ],
+      "requirement": "TR-018",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L59-L64",
+      "technique": "bva",
+      "title": "AC-ADMININV-001 在庫少の下限=0"
+    }
+  ],
+  "AC-ADMININV-002": [
+    {
+      "case": "TC-079",
+      "condition": "TCN-019",
+      "coverage_item": "TCN-019-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "成功時のみ数量と対応履歴を反映し、失敗時は双方が変更前の状態を保持する"
+        }
+      ],
+      "requirement": "TR-019",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L65-L70",
+      "technique": "ep",
+      "title": "AC-ADMININV-002 在庫調整成功"
+    },
+    {
+      "case": "TC-080",
+      "condition": "TCN-019",
+      "coverage_item": "TCN-019-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "成功時のみ数量と対応履歴を反映し、失敗時は双方が変更前の状態を保持する"
+        }
+      ],
+      "requirement": "TR-019",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L65-L70",
+      "technique": "ep",
+      "title": "AC-ADMININV-002 購入成功"
+    },
+    {
+      "case": "TC-081",
+      "condition": "TCN-019",
+      "coverage_item": "TCN-019-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "成功時のみ数量と対応履歴を反映し、失敗時は双方が変更前の状態を保持する"
+        }
+      ],
+      "requirement": "TR-019",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L65-L70",
+      "technique": "ep",
+      "title": "AC-ADMININV-002 在庫調整失敗"
+    },
+    {
+      "case": "TC-082",
+      "condition": "TCN-019",
+      "coverage_item": "TCN-019-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-inventory.md"
+          ],
+          "number": 1,
+          "text": "成功時のみ数量と対応履歴を反映し、失敗時は双方が変更前の状態を保持する"
+        }
+      ],
+      "requirement": "TR-019",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-inventory.md#L65-L70",
+      "technique": "ep",
+      "title": "AC-ADMININV-002 購入失敗"
+    }
+  ],
+  "AC-ADMINORD-001": [
+    {
+      "case": "TC-083",
+      "condition": "TCN-020",
+      "coverage_item": "TCN-020-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-orders.md"
+          ],
+          "number": 1,
+          "text": "許された順序・版だけ実行でき、失敗時に注文だけまたは配送だけが更新されない"
+        }
+      ],
+      "requirement": "TR-020",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-orders.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINORD-001 正しい版・次状態"
+    },
+    {
+      "case": "TC-084",
+      "condition": "TCN-020",
+      "coverage_item": "TCN-020-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-orders.md"
+          ],
+          "number": 1,
+          "text": "許された順序・版だけ実行でき、失敗時に注文だけまたは配送だけが更新されない"
+        }
+      ],
+      "requirement": "TR-020",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-orders.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINORD-001 古い版"
+    },
+    {
+      "case": "TC-085",
+      "condition": "TCN-020",
+      "coverage_item": "TCN-020-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-orders.md"
+          ],
+          "number": 1,
+          "text": "許された順序・版だけ実行でき、失敗時に注文だけまたは配送だけが更新されない"
+        }
+      ],
+      "requirement": "TR-020",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-orders.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINORD-001 順序不適合"
+    }
+  ],
+  "AC-ADMINUSER-001": [
+    {
+      "case": "TC-086",
+      "condition": "TCN-021",
+      "coverage_item": "TCN-021-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-users.md"
+          ],
+          "number": 1,
+          "text": "許可されたランク・ロール・状態のみ反映され、制約に該当する操作は拒否し元値を保持する"
+        }
+      ],
+      "requirement": "TR-021",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-users.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINUSER-001 他顧客の許可変更"
+    },
+    {
+      "case": "TC-087",
+      "condition": "TCN-021",
+      "coverage_item": "TCN-021-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-users.md"
+          ],
+          "number": 1,
+          "text": "許可されたランク・ロール・状態のみ反映され、制約に該当する操作は拒否し元値を保持する"
+        }
+      ],
+      "requirement": "TR-021",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-users.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINUSER-001 最後の管理者"
+    },
+    {
+      "case": "TC-088",
+      "condition": "TCN-021",
+      "coverage_item": "TCN-021-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-users.md"
+          ],
+          "number": 1,
+          "text": "許可されたランク・ロール・状態のみ反映され、制約に該当する操作は拒否し元値を保持する"
+        }
+      ],
+      "requirement": "TR-021",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-users.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINUSER-001 自分自身"
+    },
+    {
+      "case": "TC-089",
+      "condition": "TCN-021",
+      "coverage_item": "TCN-021-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-users.md"
+          ],
+          "number": 1,
+          "text": "許可されたランク・ロール・状態のみ反映され、制約に該当する操作は拒否し元値を保持する"
+        }
+      ],
+      "requirement": "TR-021",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-users.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINUSER-001 退会ユーザー"
+    },
+    {
+      "case": "TC-090",
+      "condition": "TCN-021",
+      "coverage_item": "TCN-021-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/admin-users.md"
+          ],
+          "number": 1,
+          "text": "許可されたランク・ロール・状態のみ反映され、制約に該当する操作は拒否し元値を保持する"
+        }
+      ],
+      "requirement": "TR-021",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/admin-users.md#L75-L80",
+      "technique": "ep",
+      "title": "AC-ADMINUSER-001 ロールとランクの不整合"
+    }
+  ],
+  "AC-AUTH-001": [
+    {
+      "case": "TC-012",
+      "condition": "TCN-004",
+      "coverage_item": "TCN-004-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/authentication.md"
+          ],
+          "number": 1,
+          "text": "activeのみ承認され、停止・退会済みは拒否されエラーを表示し、認証済みセッションにならない"
+        }
+      ],
+      "requirement": "TR-004",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/authentication.md#L116-L121",
+      "technique": "ep",
+      "title": "AC-AUTH-001 active"
+    },
+    {
+      "case": "TC-013",
+      "condition": "TCN-004",
+      "coverage_item": "TCN-004-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/authentication.md"
+          ],
+          "number": 1,
+          "text": "activeのみ承認され、停止・退会済みは拒否されエラーを表示し、認証済みセッションにならない"
+        }
+      ],
+      "requirement": "TR-004",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/authentication.md#L116-L121",
+      "technique": "ep",
+      "title": "AC-AUTH-001 suspended"
+    },
+    {
+      "case": "TC-014",
+      "condition": "TCN-004",
+      "coverage_item": "TCN-004-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/authentication.md"
+          ],
+          "number": 1,
+          "text": "activeのみ承認され、停止・退会済みは拒否されエラーを表示し、認証済みセッションにならない"
+        }
+      ],
+      "requirement": "TR-004",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/authentication.md#L116-L121",
+      "technique": "ep",
+      "title": "AC-AUTH-001 withdrawn"
+    }
+  ],
+  "AC-AUTH-002": [
+    {
+      "case": "TC-015",
+      "condition": "TCN-005",
+      "coverage_item": "TCN-005-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/authentication.md"
+          ],
+          "number": 1,
+          "text": "閲覧ロールごとの許可済みメニュー・機能と、同一アプリ内の既定の遷移先だけが表示される"
+        }
+      ],
+      "requirement": "TR-005",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/authentication.md#L122-L127",
+      "technique": "ep",
+      "title": "AC-AUTH-002 customer"
+    },
+    {
+      "case": "TC-016",
+      "condition": "TCN-005",
+      "coverage_item": "TCN-005-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/authentication.md"
+          ],
+          "number": 1,
+          "text": "閲覧ロールごとの許可済みメニュー・機能と、同一アプリ内の既定の遷移先だけが表示される"
+        }
+      ],
+      "requirement": "TR-005",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/authentication.md#L122-L127",
+      "technique": "ep",
+      "title": "AC-AUTH-002 operator"
+    },
+    {
+      "case": "TC-017",
+      "condition": "TCN-005",
+      "coverage_item": "TCN-005-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/authentication.md"
+          ],
+          "number": 1,
+          "text": "閲覧ロールごとの許可済みメニュー・機能と、同一アプリ内の既定の遷移先だけが表示される"
+        }
+      ],
+      "requirement": "TR-005",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/authentication.md#L122-L127",
+      "technique": "ep",
+      "title": "AC-AUTH-002 admin"
+    }
+  ],
+  "AC-CART-001": [
+    {
+      "case": "TC-018",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "更新を拒否し、既存の数量が変わらない"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 絶対上限99だけ支配=100"
+    },
+    {
+      "case": "TC-019",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "指定数量99を反映しカートの表示と保存結果が一致する"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 絶対上限99だけ支配=99"
+    },
+    {
+      "case": "TC-020",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "指定数量98を反映しカートの表示と保存結果が一致する"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 絶対上限99だけ支配=98"
+    },
+    {
+      "case": "TC-021",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "更新を拒否し、既存の数量が変わらない"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 購入上限だけ支配=6"
+    },
+    {
+      "case": "TC-022",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "指定数量5を反映しカートの表示と保存結果が一致する"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 購入上限だけ支配=5"
+    },
+    {
+      "case": "TC-023",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI06",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "指定数量4を反映しカートの表示と保存結果が一致する"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 購入上限だけ支配=4"
+    },
+    {
+      "case": "TC-024",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI07",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "更新を拒否し、既存の数量が変わらない"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 在庫上限だけ支配=4"
+    },
+    {
+      "case": "TC-025",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI08",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "指定数量3を反映しカートの表示と保存結果が一致する"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 在庫上限だけ支配=3"
+    },
+    {
+      "case": "TC-026",
+      "condition": "TCN-006",
+      "coverage_item": "TCN-006-CI09",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "指定数量2を反映しカートの表示と保存結果が一致する"
+        }
+      ],
+      "requirement": "TR-006",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L70-L75",
+      "technique": "bva",
+      "title": "AC-CART-001 在庫上限だけ支配=2"
+    }
+  ],
+  "AC-CART-002": [
+    {
+      "case": "TC-027",
+      "condition": "TCN-007",
+      "coverage_item": "TCN-007-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "仕様の集約と除外処理だけが行われ、会員カート版とゲスト状態が正しく変化する"
+        }
+      ],
+      "requirement": "TR-007",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L76-L81",
+      "technique": "ep",
+      "title": "AC-CART-002 異なるSKU"
+    },
+    {
+      "case": "TC-028",
+      "condition": "TCN-007",
+      "coverage_item": "TCN-007-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "仕様の集約と除外処理だけが行われ、会員カート版とゲスト状態が正しく変化する"
+        }
+      ],
+      "requirement": "TR-007",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L76-L81",
+      "technique": "ep",
+      "title": "AC-CART-002 同一SKU上限内"
+    },
+    {
+      "case": "TC-029",
+      "condition": "TCN-007",
+      "coverage_item": "TCN-007-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "仕様の集約と除外処理だけが行われ、会員カート版とゲスト状態が正しく変化する"
+        }
+      ],
+      "requirement": "TR-007",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L76-L81",
+      "technique": "ep",
+      "title": "AC-CART-002 同一SKU超過"
+    },
+    {
+      "case": "TC-030",
+      "condition": "TCN-007",
+      "coverage_item": "TCN-007-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "仕様の集約と除外処理だけが行われ、会員カート版とゲスト状態が正しく変化する"
+        }
+      ],
+      "requirement": "TR-007",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L76-L81",
+      "technique": "ep",
+      "title": "AC-CART-002 非公開・在庫切れのゲスト明細"
+    }
+  ],
+  "AC-CART-003": [
+    {
+      "case": "TC-031",
+      "condition": "TCN-008",
+      "coverage_item": "TCN-008-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "問題がある明細について理由が表示され、必要な承認・明細修正を終えない限り開始できない"
+        }
+      ],
+      "requirement": "TR-008",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L82-L87",
+      "technique": "ep",
+      "title": "AC-CART-003 価格変更"
+    },
+    {
+      "case": "TC-032",
+      "condition": "TCN-008",
+      "coverage_item": "TCN-008-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "問題がある明細について理由が表示され、必要な承認・明細修正を終えない限り開始できない"
+        }
+      ],
+      "requirement": "TR-008",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L82-L87",
+      "technique": "ep",
+      "title": "AC-CART-003 在庫切れ"
+    },
+    {
+      "case": "TC-033",
+      "condition": "TCN-008",
+      "coverage_item": "TCN-008-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "問題がある明細について理由が表示され、必要な承認・明細修正を終えない限り開始できない"
+        }
+      ],
+      "requirement": "TR-008",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L82-L87",
+      "technique": "ep",
+      "title": "AC-CART-003 公開停止"
+    },
+    {
+      "case": "TC-034",
+      "condition": "TCN-008",
+      "coverage_item": "TCN-008-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "問題がある明細について理由が表示され、必要な承認・明細修正を終えない限り開始できない"
+        }
+      ],
+      "requirement": "TR-008",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L82-L87",
+      "technique": "ep",
+      "title": "AC-CART-003 ランク不足"
+    },
+    {
+      "case": "TC-035",
+      "condition": "TCN-008",
+      "coverage_item": "TCN-008-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/cart.md"
+          ],
+          "number": 1,
+          "text": "問題がある明細について理由が表示され、必要な承認・明細修正を終えない限り開始できない"
+        }
+      ],
+      "requirement": "TR-008",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/cart.md#L82-L87",
+      "technique": "ep",
+      "title": "AC-CART-003 全有効"
+    }
+  ],
+  "AC-CHECKOUT-001": [
+    {
+      "case": "TC-036",
+      "condition": "TCN-009",
+      "coverage_item": "TCN-009-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "条件に応じた再開・置換・失効を区別し、削除・変更された保存住所を別の住所として黙って採用しない"
+        }
+      ],
+      "requirement": "TR-009",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L238-L243",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-001 同一カート・同一版"
+    },
+    {
+      "case": "TC-037",
+      "condition": "TCN-009",
+      "coverage_item": "TCN-009-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "条件に応じた再開・置換・失効を区別し、削除・変更された保存住所を別の住所として黙って採用しない"
+        }
+      ],
+      "requirement": "TR-009",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L238-L243",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-001 版更新"
+    },
+    {
+      "case": "TC-038",
+      "condition": "TCN-009",
+      "coverage_item": "TCN-009-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "条件に応じた再開・置換・失効を区別し、削除・変更された保存住所を別の住所として黙って採用しない"
+        }
+      ],
+      "requirement": "TR-009",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L238-L243",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-001 有効期限切れ"
+    },
+    {
+      "case": "TC-039",
+      "condition": "TCN-009",
+      "coverage_item": "TCN-009-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "条件に応じた再開・置換・失効を区別し、削除・変更された保存住所を別の住所として黙って採用しない"
+        }
+      ],
+      "requirement": "TR-009",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L238-L243",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-001 再ログイン"
+    },
+    {
+      "case": "TC-040",
+      "condition": "TCN-009",
+      "coverage_item": "TCN-009-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "条件に応じた再開・置換・失効を区別し、削除・変更された保存住所を別の住所として黙って採用しない"
+        }
+      ],
+      "requirement": "TR-009",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L238-L243",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-001 保存住所変更・削除"
+    }
+  ],
+  "AC-CHECKOUT-002": [
+    {
+      "case": "TC-041",
+      "condition": "TCN-010",
+      "coverage_item": "TCN-010-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "注文・決済は作成されず、必要なステップまたはカートへ戻る"
+        }
+      ],
+      "requirement": "TR-010",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L244-L249",
+      "technique": "decision",
+      "title": "AC-CHECKOUT-002 版一致=False / 価格一致=True"
+    },
+    {
+      "case": "TC-042",
+      "condition": "TCN-010",
+      "coverage_item": "TCN-010-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "注文・決済は作成されず、必要なステップまたはカートへ戻る"
+        }
+      ],
+      "requirement": "TR-010",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L244-L249",
+      "technique": "decision",
+      "title": "AC-CHECKOUT-002 版一致=True / 価格一致=False"
+    },
+    {
+      "case": "TC-043",
+      "condition": "TCN-010",
+      "coverage_item": "TCN-010-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "他の条件を満たす場合、古さを理由に拒否せず正規手順を継続する"
+        }
+      ],
+      "requirement": "TR-010",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L244-L249",
+      "technique": "decision",
+      "title": "AC-CHECKOUT-002 版一致=True / 価格一致=True"
+    },
+    {
+      "case": "TC-044",
+      "condition": "TCN-010",
+      "coverage_item": "TCN-010-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "注文・決済は作成されず、必要なステップまたはカートへ戻る"
+        }
+      ],
+      "requirement": "TR-010",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L244-L249",
+      "technique": "decision",
+      "title": "AC-CHECKOUT-002 版一致=False / 価格一致=False"
+    }
+  ],
+  "AC-CHECKOUT-003": [
+    {
+      "case": "TC-045",
+      "condition": "TCN-011",
+      "coverage_item": "TCN-011-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "画面、注文、決済、在庫と履歴が条件に従い一度だけ確定し、拒否や在庫不足で余分な出荷や在庫更新を生成しない"
+        }
+      ],
+      "requirement": "TR-011",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L250-L255",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-003 成功"
+    },
+    {
+      "case": "TC-046",
+      "condition": "TCN-011",
+      "coverage_item": "TCN-011-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "画面、注文、決済、在庫と履歴が条件に従い一度だけ確定し、拒否や在庫不足で余分な出荷や在庫更新を生成しない"
+        }
+      ],
+      "requirement": "TR-011",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L250-L255",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-003 明確な拒否"
+    },
+    {
+      "case": "TC-047",
+      "condition": "TCN-011",
+      "coverage_item": "TCN-011-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "画面、注文、決済、在庫と履歴が条件に従い一度だけ確定し、拒否や在庫不足で余分な出荷や在庫更新を生成しない"
+        }
+      ],
+      "requirement": "TR-011",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L250-L255",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-003 処理中・再開"
+    },
+    {
+      "case": "TC-048",
+      "condition": "TCN-011",
+      "coverage_item": "TCN-011-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/checkout-and-payment.md"
+          ],
+          "number": 1,
+          "text": "画面、注文、決済、在庫と履歴が条件に従い一度だけ確定し、拒否や在庫不足で余分な出荷や在庫更新を生成しない"
+        }
+      ],
+      "requirement": "TR-011",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/checkout-and-payment.md#L250-L255",
+      "technique": "ep",
+      "title": "AC-CHECKOUT-003 最終在庫不足"
+    }
+  ],
+  "AC-NATIVE-001": [
+    {
+      "case": "TC-091",
+      "condition": "TCN-022",
+      "coverage_item": "TCN-022-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "共有仕様に従った結果と永続性を表示し、顧客に管理の操作を表示しない"
+        }
+      ],
+      "requirement": "TR-022",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L25-L30",
+      "technique": "ep",
+      "title": "AC-NATIVE-001 購入"
+    },
+    {
+      "case": "TC-092",
+      "condition": "TCN-022",
+      "coverage_item": "TCN-022-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "共有仕様に従った結果と永続性を表示し、顧客に管理の操作を表示しない"
+        }
+      ],
+      "requirement": "TR-022",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L25-L30",
+      "technique": "ep",
+      "title": "AC-NATIVE-001 注文確認"
+    },
+    {
+      "case": "TC-093",
+      "condition": "TCN-022",
+      "coverage_item": "TCN-022-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "共有仕様に従った結果と永続性を表示し、顧客に管理の操作を表示しない"
+        }
+      ],
+      "requirement": "TR-022",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L25-L30",
+      "technique": "ep",
+      "title": "AC-NATIVE-001 レビュー"
+    },
+    {
+      "case": "TC-094",
+      "condition": "TCN-022",
+      "coverage_item": "TCN-022-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "共有仕様に従った結果と永続性を表示し、顧客に管理の操作を表示しない"
+        }
+      ],
+      "requirement": "TR-022",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L25-L30",
+      "technique": "ep",
+      "title": "AC-NATIVE-001 エラーと再試行"
+    },
+    {
+      "case": "TC-095",
+      "condition": "TCN-022",
+      "coverage_item": "TCN-022-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "共有仕様に従った結果と永続性を表示し、顧客に管理の操作を表示しない"
+        }
+      ],
+      "requirement": "TR-022",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L25-L30",
+      "technique": "ep",
+      "title": "AC-NATIVE-001 再起動後のSQLite復元"
+    }
+  ],
+  "AC-NATIVE-002": [
+    {
+      "case": "TC-096",
+      "condition": "TCN-023",
+      "coverage_item": "TCN-023-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "テスト機能は自動化環境にのみ存在し、本番用バンドルには存在しない。iOS操作合格は判断しない"
+        }
+      ],
+      "requirement": "TR-023",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L31-L36",
+      "technique": "ep",
+      "title": "AC-NATIVE-002 Android自動化ビルド"
+    },
+    {
+      "case": "TC-097",
+      "condition": "TCN-023",
+      "coverage_item": "TCN-023-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "テスト機能は自動化環境にのみ存在し、本番用バンドルには存在しない。iOS操作合格は判断しない"
+        }
+      ],
+      "requirement": "TR-023",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L31-L36",
+      "technique": "ep",
+      "title": "AC-NATIVE-002 Android本番バンドル"
+    },
+    {
+      "case": "TC-098",
+      "condition": "TCN-023",
+      "coverage_item": "TCN-023-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "テスト機能は自動化環境にのみ存在し、本番用バンドルには存在しない。iOS操作合格は判断しない"
+        }
+      ],
+      "requirement": "TR-023",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L31-L36",
+      "technique": "ep",
+      "title": "AC-NATIVE-002 iOS自動化ビルド"
+    },
+    {
+      "case": "TC-099",
+      "condition": "TCN-023",
+      "coverage_item": "TCN-023-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/native-customer.md"
+          ],
+          "number": 1,
+          "text": "テスト機能は自動化環境にのみ存在し、本番用バンドルには存在しない。iOS操作合格は判断しない"
+        }
+      ],
+      "requirement": "TR-023",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/native-customer.md#L31-L36",
+      "technique": "ep",
+      "title": "AC-NATIVE-002 iOS本番バンドル"
+    }
+  ],
+  "AC-ORDER-001": [
+    {
+      "case": "TC-049",
+      "condition": "TCN-012",
+      "coverage_item": "TCN-012-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文詳細は購入時の値と明細順を保持する"
+        }
+      ],
+      "requirement": "TR-012",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L93-L98",
+      "technique": "ep",
+      "title": "AC-ORDER-001 商品更新"
+    },
+    {
+      "case": "TC-050",
+      "condition": "TCN-012",
+      "coverage_item": "TCN-012-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文詳細は購入時の値と明細順を保持する"
+        }
+      ],
+      "requirement": "TR-012",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L93-L98",
+      "technique": "ep",
+      "title": "AC-ORDER-001 価格更新"
+    },
+    {
+      "case": "TC-051",
+      "condition": "TCN-012",
+      "coverage_item": "TCN-012-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文詳細は購入時の値と明細順を保持する"
+        }
+      ],
+      "requirement": "TR-012",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L93-L98",
+      "technique": "ep",
+      "title": "AC-ORDER-001 ランク更新"
+    },
+    {
+      "case": "TC-052",
+      "condition": "TCN-012",
+      "coverage_item": "TCN-012-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文詳細は購入時の値と明細順を保持する"
+        }
+      ],
+      "requirement": "TR-012",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L93-L98",
+      "technique": "ep",
+      "title": "AC-ORDER-001 配送先更新"
+    },
+    {
+      "case": "TC-053",
+      "condition": "TCN-012",
+      "coverage_item": "TCN-012-CI05",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文詳細は購入時の値と明細順を保持する"
+        }
+      ],
+      "requirement": "TR-012",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L93-L98",
+      "technique": "ep",
+      "title": "AC-ORDER-001 複数明細"
+    }
+  ],
+  "AC-ORDER-002": [
+    {
+      "case": "TC-054",
+      "condition": "TCN-013",
+      "coverage_item": "TCN-013-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文・配送が揃って{'label': 'preparing', 'state_key': 'preparing'}になる"
+        }
+      ],
+      "requirement": "TR-013",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L99-L104",
+      "technique": "state",
+      "title": "AC-ORDER-002 {'label': 'paid', 'state_key': 'paid'}から{'label': 'preparing', 'state_key': 'preparing'}"
+    },
+    {
+      "case": "TC-055",
+      "condition": "TCN-013",
+      "coverage_item": "TCN-013-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文・配送が揃って{'label': 'shipped', 'state_key': 'shipped'}になる"
+        }
+      ],
+      "requirement": "TR-013",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L99-L104",
+      "technique": "state",
+      "title": "AC-ORDER-002 {'label': 'preparing', 'state_key': 'preparing'}から{'label': 'shipped', 'state_key': 'shipped'}"
+    },
+    {
+      "case": "TC-056",
+      "condition": "TCN-013",
+      "coverage_item": "TCN-013-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "注文・配送が揃って{'label': 'delivered', 'state_key': 'delivered'}になる"
+        }
+      ],
+      "requirement": "TR-013",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L99-L104",
+      "technique": "state",
+      "title": "AC-ORDER-002 {'label': 'shipped', 'state_key': 'shipped'}から{'label': 'delivered', 'state_key': 'delivered'}"
+    },
+    {
+      "case": "TC-100",
+      "condition": "TCN-024",
+      "coverage_item": "TCN-024-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/orders.md"
+          ],
+          "number": 1,
+          "text": "発送への直接進行は拒否され、注文・配送は元の状態を保持する"
+        }
+      ],
+      "requirement": "TR-013",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L99-L104",
+      "technique": "state",
+      "title": "AC-ORDER-002 paidからshippedへ飛び越し"
+    }
+  ],
+  "AC-REVIEW-001": [
+    {
+      "case": "TC-057",
+      "condition": "TCN-014",
+      "coverage_item": "TCN-014-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "本人の配達済で投稿資格がある明細だけが一度投稿できる"
+        }
+      ],
+      "requirement": "TR-014",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L86-L91",
+      "technique": "ep",
+      "title": "AC-REVIEW-001 本人・配達済・未投稿"
+    },
+    {
+      "case": "TC-058",
+      "condition": "TCN-014",
+      "coverage_item": "TCN-014-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "本人の配達済で投稿資格がある明細だけが一度投稿できる"
+        }
+      ],
+      "requirement": "TR-014",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L86-L91",
+      "technique": "ep",
+      "title": "AC-REVIEW-001 未配達"
+    },
+    {
+      "case": "TC-059",
+      "condition": "TCN-014",
+      "coverage_item": "TCN-014-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "本人の配達済で投稿資格がある明細だけが一度投稿できる"
+        }
+      ],
+      "requirement": "TR-014",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L86-L91",
+      "technique": "ep",
+      "title": "AC-REVIEW-001 本人・既存レビュー"
+    },
+    {
+      "case": "TC-060",
+      "condition": "TCN-014",
+      "coverage_item": "TCN-014-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "本人の配達済で投稿資格がある明細だけが一度投稿できる"
+        }
+      ],
+      "requirement": "TR-014",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L86-L91",
+      "technique": "ep",
+      "title": "AC-REVIEW-001 削除明細"
+    }
+  ],
+  "AC-REVIEW-002": [
+    {
+      "case": "TC-061",
+      "condition": "TCN-015",
+      "coverage_item": "TCN-015-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "状態ごとの表示・編集・管理操作が一致し、商品集計は公開レビューだけから算出される"
+        }
+      ],
+      "requirement": "TR-015",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L92-L97",
+      "technique": "ep",
+      "title": "AC-REVIEW-002 published"
+    },
+    {
+      "case": "TC-062",
+      "condition": "TCN-015",
+      "coverage_item": "TCN-015-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "状態ごとの表示・編集・管理操作が一致し、商品集計は公開レビューだけから算出される"
+        }
+      ],
+      "requirement": "TR-015",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L92-L97",
+      "technique": "ep",
+      "title": "AC-REVIEW-002 hidden"
+    },
+    {
+      "case": "TC-063",
+      "condition": "TCN-015",
+      "coverage_item": "TCN-015-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/reviews.md"
+          ],
+          "number": 1,
+          "text": "状態ごとの表示・編集・管理操作が一致し、商品集計は公開レビューだけから算出される"
+        }
+      ],
+      "requirement": "TR-015",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/reviews.md#L92-L97",
+      "technique": "ep",
+      "title": "AC-REVIEW-002 deleted"
+    }
+  ],
+  "AC-STOREFRONT-001": [
+    {
+      "case": "TC-001",
+      "condition": "TCN-001",
+      "coverage_item": "TCN-001-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "公開と閲覧条件を共に満たす商品だけが表示され、他は仕様どおり利用不可となる"
+        }
+      ],
+      "requirement": "TR-001",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L206-L211",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-001 公開中かつゲスト閲覧可"
+    },
+    {
+      "case": "TC-002",
+      "condition": "TCN-001",
+      "coverage_item": "TCN-001-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "公開と閲覧条件を共に満たす商品だけが表示され、他は仕様どおり利用不可となる"
+        }
+      ],
+      "requirement": "TR-001",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L206-L211",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-001 草案・非公開"
+    },
+    {
+      "case": "TC-003",
+      "condition": "TCN-001",
+      "coverage_item": "TCN-001-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "公開と閲覧条件を共に満たす商品だけが表示され、他は仕様どおり利用不可となる"
+        }
+      ],
+      "requirement": "TR-001",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L206-L211",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-001 閲覧者が制限ランク未満"
+    },
+    {
+      "case": "TC-004",
+      "condition": "TCN-001",
+      "coverage_item": "TCN-001-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "公開と閲覧条件を共に満たす商品だけが表示され、他は仕様どおり利用不可となる"
+        }
+      ],
+      "requirement": "TR-001",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L206-L211",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-001 許可された閲覧者"
+    }
+  ],
+  "AC-STOREFRONT-002": [
+    {
+      "case": "TC-005",
+      "condition": "TCN-002",
+      "coverage_item": "TCN-002-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "総件数、ページ番号、関連ファセット、ソート順が同一の閲覧条件に一致し同じ入力で順序が変わらない"
+        }
+      ],
+      "requirement": "TR-002",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L212-L217",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-002 通常の絞込"
+    },
+    {
+      "case": "TC-006",
+      "condition": "TCN-002",
+      "coverage_item": "TCN-002-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "総件数、ページ番号、関連ファセット、ソート順が同一の閲覧条件に一致し同じ入力で順序が変わらない"
+        }
+      ],
+      "requirement": "TR-002",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L212-L217",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-002 該当0件"
+    },
+    {
+      "case": "TC-007",
+      "condition": "TCN-002",
+      "coverage_item": "TCN-002-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "総件数、ページ番号、関連ファセット、ソート順が同一の閲覧条件に一致し同じ入力で順序が変わらない"
+        }
+      ],
+      "requirement": "TR-002",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L212-L217",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-002 複数ページ・同順位"
+    }
+  ],
+  "AC-STOREFRONT-003": [
+    {
+      "case": "TC-008",
+      "condition": "TCN-003",
+      "coverage_item": "TCN-003-CI01",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "各SKU在庫とランク価格、セール期間の条件に応じ、購入可否とその理由を表示する"
+        }
+      ],
+      "requirement": "TR-003",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L218-L223",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-003 期間外セール"
+    },
+    {
+      "case": "TC-009",
+      "condition": "TCN-003",
+      "coverage_item": "TCN-003-CI02",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "各SKU在庫とランク価格、セール期間の条件に応じ、購入可否とその理由を表示する"
+        }
+      ],
+      "requirement": "TR-003",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L218-L223",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-003 在庫0"
+    },
+    {
+      "case": "TC-010",
+      "condition": "TCN-003",
+      "coverage_item": "TCN-003-CI03",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "各SKU在庫とランク価格、セール期間の条件に応じ、購入可否とその理由を表示する"
+        }
+      ],
+      "requirement": "TR-003",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L218-L223",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-003 バリエーション未選択"
+    },
+    {
+      "case": "TC-011",
+      "condition": "TCN-003",
+      "coverage_item": "TCN-003-CI04",
+      "expected": [
+        {
+          "authority_refs": [
+            "docs/spec/features/storefront.md"
+          ],
+          "number": 1,
+          "text": "各SKU在庫とランク価格、セール期間の条件に応じ、購入可否とその理由を表示する"
+        }
+      ],
+      "requirement": "TR-003",
+      "source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/storefront.md#L218-L223",
+      "technique": "ep",
+      "title": "AC-STOREFRONT-003 選択後のランク別価格"
+    }
+  ]
+}
