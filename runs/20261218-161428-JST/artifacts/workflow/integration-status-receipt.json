@@ -1,0 +1,326 @@
+{
+  "branch": "qa/scenario-shop-full-20261218",
+  "defects": [
+    {
+      "candidate_ref": "DEFC-eab5dac3416401dc7c37d4cb2cd04bf62056e22b",
+      "description": "決済失敗の具体的な理由が失敗画面にない",
+      "evidence_unit": "追加2条件、1製品差",
+      "id": "CUST-FIND-001",
+      "state": "ready_for_external_handoff"
+    },
+    {
+      "candidate_ref": "DEFC-2bf4d910e84424ebb7db5d95e37b0fdec4d1abd6",
+      "description": "注文一覧には以前の進捗が出ず、同じ注文の詳細には2履歴ある",
+      "evidence_unit": "第3波で独立した1条件、履歴不足の初回は除外",
+      "id": "CUST-FIND-002",
+      "state": "ready_for_external_handoff"
+    },
+    {
+      "candidate_ref": "DEFC-12cc5208f47be1612550ce79dba7ba00e414ca72",
+      "description": "管理注文一覧で決済と配送の状態を別々に判別できない",
+      "evidence_unit": "同一固定版で管理担当と独立確認",
+      "id": "ADM-F01",
+      "state": "ready_for_external_handoff"
+    },
+    {
+      "candidate_ref": "DEFC-c1fea4947486effc6481de45f4e5354c562660ad",
+      "description": "キーボード検索で商品詳細へ移動した後に主要見出しへフォーカスしない",
+      "evidence_unit": "3ブラウザー、1製品差",
+      "id": "XF-A11Y-001",
+      "state": "ready_for_external_handoff"
+    }
+  ],
+  "dependency": {
+    "approval": "環境別の管理4計画の同じrevとscopeに束縛した認証済み正式承認が必要。サブエージェントの内容承認では代用不可。",
+    "branch_ci_handoff": "リポジトリの実行権限者によるMobile App CIの隔離QAブランチへの1回起動待ち。Android全視覚の指定はcapture_spec_visuals=true、capture_case_key=all。開始後に一致する対象版と各結果・成果物を再照合。",
+    "native_ci_check": {
+      "branch": "qa/scenario-shop-full-20261218",
+      "checked_at_utc": "2026-12-18T08:03:56.855Z",
+      "checks": [
+        {
+          "commit_sha": "503d70da6f4c14653da952137a90d4bb6c6d404d",
+          "event": "workflow_dispatch",
+          "recorded": true,
+          "runs": []
+        },
+        {
+          "commit_sha": "503d70da6f4c14653da952137a90d4bb6c6d404d",
+          "event": "pull_request",
+          "recorded": true,
+          "runs": []
+        },
+        {
+          "commit_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+          "event": "workflow_dispatch",
+          "recorded": true,
+          "runs": []
+        }
+      ],
+      "head_sha": "503d70da6f4c14653da952137a90d4bb6c6d404d"
+    },
+    "native_runtime_and_build": "NOT_RUN/BLOCKED: Android APK/実操作/視覚25とiOS simulator 2-build/メタデータ/guard未取得。iOS実操作は正式範囲外。",
+    "next_local_work": "残る条件を部分/下位層に分けてケースごとに実証。製品修正先は別承認で4件を引き継いだ後、固定仕様の同条件・関連回帰を新しい成果物版で照合。"
+  },
+  "evidence": {
+    "admin_behavior_disposition": {
+      "filename": "admin-current-behavior-disposition.csv",
+      "sha256": "d4c3134ae533ebebdc9a790fcbc757e6869d464b7142cff6bfd7dabd4913fb25"
+    },
+    "admin_report_final": {
+      "filename": "admin-result-brief.md",
+      "sha256": "be58bfdf2a1fd1349af89a9978ab7ebf9958c557867fa62d45e3647a745a4f2d"
+    },
+    "auxiliary_admin_spec_status": {
+      "filename": "admin-filter-selection-result.json",
+      "sha256": "aa3f8b5dd9a290253fcdc5ed85009db0415be0461c16da4fca3e1064f88fbb93"
+    },
+    "cross_verification": {
+      "filename": "cross-defect-final-receipt.json",
+      "sha256": "c5897e4f424d5e54da137bbeda247fd881bc99840f45800de6d305d91b43871c"
+    },
+    "customer_browser_wave1": {
+      "filename": "customer-exact-web-report-receipt.json",
+      "sha256": "fedf5a8185891b24a78e6a7b3fca703efc6aa43f2bdd4c7c2bc4cdf1cbcce2ed"
+    },
+    "customer_browser_wave3": {
+      "filename": "customer-wave3-defect-report-receipt.json",
+      "sha256": "ecadc4472fae62b0e52e893faf70b1e9570225f6297f2163e6b4025a6012eb85"
+    },
+    "customer_browser_wave4": {
+      "filename": "customer-wave4-execution-results.json",
+      "sha256": "7caddda2e90968acb5fef82ca787853d63581a3e46bc4060cadc9a6c0651291e"
+    },
+    "customer_current_scope": {
+      "filename": "customer-wave4-crosswalk-reviewed.json",
+      "sha256": "089552f142d01c12ac33bef63922be4e0bd1f14eed45794db4b5d1bf9b5c50b0"
+    },
+    "formal_workflow": {
+      "filename": "workflow-closure-summary.json",
+      "sha256": "d84fd89d6eda64d0004664042ce9d20a061dcf7e43a61eae0c9fa7d266799fa4"
+    },
+    "local_content_adoption": {
+      "filename": "local-content-adoption.json",
+      "sha256": "e859cf19983c9d0e93c82ceff3f8b8ab4c16d9b30215d1f4ecd3f59ed250b449"
+    },
+    "local_requirement_owner": {
+      "filename": "test-requirements-analysis-owner.json",
+      "sha256": "2ba5d21e1a93c7390f8957a5dbf6c249c4fc3ae460f32201b7dccd506e145316"
+    },
+    "mechanical_design": {
+      "filename": "design-gates-receipt.json",
+      "sha256": "87114fd26ed8571a30a6fb40571b874d2045a06fc03d8d06c00a7bee5be5fca3"
+    },
+    "native_ci_readonly": {
+      "filename": "native-ci-readonly-receipt.json",
+      "sha256": "4c1d9e8387941ee6846701310b3489a65ffb20ab09c1a12b6cbbe83a28ade18a"
+    },
+    "native_report": {
+      "filename": "NATIVE-REPORT.md",
+      "sha256": "c37fe8a64593b5667d12287ebf1ddbf4f7cfa098545fc6ff787a41f40411d18f"
+    },
+    "non_e2e_identity_overlap": {
+      "filename": "vitest-domain-crosscheck.json",
+      "sha256": "6429901ffdfe3dbb49cb82c51122147e2d5ff64ad7d63206a4558520e4556120"
+    },
+    "reuse_and_regression": {
+      "filename": "regression-knowledge-receipt.json",
+      "sha256": "d74c3d1350ea085d70a4bd315f2bd592220a5609f6f81045ba3841fcf3d390c2"
+    },
+    "visual-wave2-cleanup.txt": {
+      "filename": "visual-wave2-cleanup.txt",
+      "sha256": "b28060e187e9e5c7d14c28405fed4cc2645d3c4e028b9031742974537365646b"
+    },
+    "visual-wave3-cleanup.txt": {
+      "filename": "visual-wave3-cleanup.txt",
+      "sha256": "b28060e187e9e5c7d14c28405fed4cc2645d3c4e028b9031742974537365646b"
+    },
+    "visual_final_official_runner": {
+      "filename": "visual-web-69-receipt.json",
+      "sha256": "883dcc5b408f8901a9e6f5b7df33f8f42bdebe09487ead514f3410eaf83d73c4"
+    },
+    "visual_first_ten": {
+      "filename": "visual-wave2-difference.json",
+      "sha256": "c1a096f34cfaf5d11f608d2ab06152409d42d37c3d95339a919295495f6f5d1b"
+    },
+    "visual_frozen_population": {
+      "filename": "visual-scope-index.json",
+      "sha256": "ee9a99cd5623b8e37890b9d1e5e0a7cda177720098110814fba73428ec911b2b"
+    },
+    "visual_next_fifty_nine": {
+      "filename": "visual-wave3-difference.json",
+      "sha256": "d8682a96c114c3193740628cb208f6d2b52acc4c7afc8fe87c840368762ff1b8"
+    }
+  },
+  "layers": {
+    "admin": {
+      "additional_full_conditions_pending": true,
+      "awaiting_formal_spec_basis": 1,
+      "formal_spec_gap": 1,
+      "normal_PASS": 40,
+      "product_cases": 42,
+      "supplementary_PASS": 2
+    },
+    "cross": {
+      "chromium_existing": {
+        "PASS": 9
+      },
+      "docs_test_failures_are_product_defects": false,
+      "firefox_docs_and_training": {
+        "FAIL": 1,
+        "PASS": 3
+      },
+      "firefox_product": {
+        "PASS": 1
+      },
+      "local_test_fix_trial": {
+        "PASS": 2,
+        "is_existing_product_run": false
+      },
+      "product_defects_from_three_a11y_assertions": 1,
+      "supplemental": {
+        "FAIL": 3,
+        "PASS": 9
+      },
+      "unchanged_docs_failures_preserved": 2,
+      "webkit_docs_and_training": {
+        "FAIL": 1,
+        "PASS": 3
+      },
+      "webkit_product": {
+        "PASS": 1
+      }
+    },
+    "customer": {
+      "additional1": {
+        "FAIL": 2,
+        "PASS": 20,
+        "logical_count": 22,
+        "two_failing_conditions_one_gap": true
+      },
+      "additional2": {
+        "FAIL": 1,
+        "PASS": 12,
+        "logical_count": 13
+      },
+      "additional3": {
+        "PASS": 4,
+        "logical_count": 4
+      },
+      "existing": {
+        "desktop_PASS": 30,
+        "mobile_web_PASS": 18,
+        "role_cross_PASS": 23
+      },
+      "latest_conditions_with_web_or_lower_layer_evidence_are_not_full_coverage": true,
+      "latest_distinct_independent_conditions": {
+        "LOWER_LAYER_ONLY": 11,
+        "OBSERVED_WEB_FAIL": 2,
+        "OBSERVED_WEB_REPRESENTATIVE": 73,
+        "WEB_PARTIAL_REMAINDER_OPEN": 24
+      },
+      "legacy_first_diagnostic": {
+        "FAIL": 1,
+        "NOT_RUN": 85,
+        "PASS": 31,
+        "population": 117
+      }
+    },
+    "host_non_e2e": {
+      "admin_vitest_PASS": 88,
+      "customer_admin_same_identity_count": 40,
+      "customer_vitest_PASS": 306,
+      "native_host_vitest_PASS": 174,
+      "native_jest_PASS": 92,
+      "unit_populations_must_not_be_added": true
+    },
+    "visual": {
+      "all_formal_combinations": 94,
+      "android_runtime_not_run": 25,
+      "official_capture_batches_PASS": 15,
+      "pixel_approval": false,
+      "priority": 10,
+      "remaining_semantic_visual_criteria": "正式な許容基準がなく、画像は診断。既存画像にも本文との相違があり、画像一致は動作合格の代用ではない。",
+      "second_batch": 59,
+      "semantic_approval": false,
+      "web_capture_distribution": {
+        "web-desktop": 55,
+        "web-mobile": 1,
+        "web-small-mobile": 1,
+        "web-tablet": 12
+      },
+      "web_captured_and_compared": 69
+    }
+  },
+  "machine": {
+    "additional_blocked": [
+      {
+        "execution_range": null,
+        "reason": "completion_not_met",
+        "skill": "test-architecture-design",
+        "target": "artifact:arch-scenario-shop-full-feature"
+      },
+      {
+        "execution_range": null,
+        "reason": "approval_not_satisfied",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-web"
+      },
+      {
+        "execution_range": null,
+        "reason": "approval_not_satisfied",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-integration"
+      },
+      {
+        "execution_range": null,
+        "reason": "approval_not_satisfied",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-android"
+      },
+      {
+        "execution_range": null,
+        "reason": "approval_not_satisfied",
+        "skill": "test-management",
+        "target": "tm-plan:scenario-shop-full-feature-ios-build"
+      },
+      {
+        "execution_range": null,
+        "reason": "selection_not_ready",
+        "skill": "e2e-test-selection",
+        "target": "E2ESEL-002"
+      },
+      {
+        "execution_range": null,
+        "reason": "owner_verification_missing",
+        "skill": "test-reporting",
+        "target": "RPT-c636082f1a2c476717e34b0e9b187e1bac129760"
+      }
+    ],
+    "approval_scope": "ローカルQRA rev2採用。方式案の4割当はreadiness未確定。正式管理計画4件とは別。",
+    "can_complete": false,
+    "design_case_count": 100,
+    "design_owner_valid_count": 6,
+    "eligible_regression_candidates": 23,
+    "formal_regression_executed": 0,
+    "integrated_draft_snapshot_ref": "RPT-c636082f1a2c476717e34b0e9b187e1bac129760",
+    "knowledge_entry_saved": false,
+    "report_readback": "現時点で別領域の個別報告は検証済。全体reportは未完、reportの長い正本JSON入力がworkflow owner transport制限も超過。",
+    "workflow_verifier_valid": true
+  },
+  "not_a_fifth_defect": {
+    "comparison_basis": "補助仕様・既存XFAIL。正式本文は絞込後の選択解除を指定しない。",
+    "id": "ADM-F02",
+    "state": "needs_spec_basis"
+  },
+  "overall": {
+    "aggregate_pass_rate": null,
+    "all_qa_complete": false,
+    "no_product_fix_or_external_issues": true,
+    "qc_exit": "undetermined",
+    "quality_release_approved": false,
+    "reason": "既知製品不一致と未確認条件が残り、Native正式実証と正式管理承認も未取得"
+  },
+  "repo": "ryu-yoshikawa-pro-vision/qa-training-store",
+  "skills": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "sut": "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+}
