@@ -1,0 +1,674 @@
+{
+  "source_sha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "purpose": "正式画面と明示BR/ACの索引。旧台帳の網羅、テスト設計、実行判定とは別。",
+  "screens": [
+    {
+      "id": "SCREEN-STOREFRONT-HOME",
+      "name": "ホーム",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 16,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-LIST",
+      "name": "商品一覧",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 17,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-PRODUCT-DETAIL",
+      "name": "商品詳細",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 18,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-SEARCH",
+      "name": "検索",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 19,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CATEGORY",
+      "name": "カテゴリ",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 20,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/features/storefront.md"
+    },
+    {
+      "id": "SCREEN-STOREFRONT-CART",
+      "name": "カート",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 21,
+      "roles": "Guest / Customer",
+      "source": "docs/spec/features/cart.md"
+    },
+    {
+      "id": "SCREEN-AUTH-LOGIN",
+      "name": "ログイン",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 22,
+      "roles": "Guest",
+      "source": "docs/spec/features/authentication.md"
+    },
+    {
+      "id": "SCREEN-AUTH-SIGNUP",
+      "name": "アカウント登録",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 23,
+      "roles": "Guest",
+      "source": "docs/spec/features/authentication.md"
+    },
+    {
+      "id": "SCREEN-AUTH-ACCOUNT-PROFILE",
+      "name": "アカウント情報",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 24,
+      "roles": "Customer",
+      "source": "docs/spec/features/authentication.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESSES",
+      "name": "お届け先一覧",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 25,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-ADDRESS",
+      "name": "お届け先指定",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 26,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PAYMENT",
+      "name": "決済方法指定",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 27,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-CONFIRM",
+      "name": "注文確認",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 28,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-PROCESSING",
+      "name": "注文処理中",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 29,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-COMPLETE",
+      "name": "注文完了",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 30,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-CHECKOUT-FAILED",
+      "name": "注文失敗",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 31,
+      "roles": "Customer",
+      "source": "docs/spec/features/checkout-and-payment.md"
+    },
+    {
+      "id": "SCREEN-ORDERS-LIST",
+      "name": "注文履歴",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 32,
+      "roles": "Customer",
+      "source": "docs/spec/features/orders.md"
+    },
+    {
+      "id": "SCREEN-ORDERS-DETAIL",
+      "name": "注文詳細",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 33,
+      "roles": "Customer",
+      "source": "docs/spec/features/orders.md"
+    },
+    {
+      "id": "SCREEN-REVIEWS-EDITOR",
+      "name": "レビュー編集",
+      "kind": "Product",
+      "web": true,
+      "android": true,
+      "catalog_line": 34,
+      "roles": "Customer",
+      "source": "docs/spec/features/reviews.md"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-GUIDE",
+      "name": "ご利用ガイド",
+      "kind": "Supporting",
+      "web": true,
+      "android": true,
+      "catalog_line": 40,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/product-scope.md"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-TERMS",
+      "name": "利用規約",
+      "kind": "Supporting",
+      "web": true,
+      "android": true,
+      "catalog_line": 41,
+      "roles": "All",
+      "source": "docs/spec/product-scope.md"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-PRIVACY",
+      "name": "プライバシーポリシー",
+      "kind": "Supporting",
+      "web": true,
+      "android": true,
+      "catalog_line": 42,
+      "roles": "All",
+      "source": "docs/spec/product-scope.md"
+    },
+    {
+      "id": "SCREEN-SUPPORTING-COMMERCE",
+      "name": "特定商取引法に基づく表記",
+      "kind": "Supporting",
+      "web": true,
+      "android": true,
+      "catalog_line": 43,
+      "roles": "All",
+      "source": "docs/spec/product-scope.md"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-FORBIDDEN",
+      "name": "アクセス禁止",
+      "kind": "Boundary",
+      "web": true,
+      "android": true,
+      "catalog_line": 49,
+      "roles": "Guest / Customer / Operator / Admin",
+      "source": "docs/spec/roles-and-permissions.md"
+    },
+    {
+      "id": "SCREEN-BOUNDARY-NOT-FOUND",
+      "name": "ページが見つかりません",
+      "kind": "Boundary",
+      "web": true,
+      "android": true,
+      "catalog_line": 50,
+      "roles": "All",
+      "source": "docs/spec/ui-ux-contract.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-DASHBOARD",
+      "name": "管理ダッシュボード",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 58,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-catalog.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-PRODUCTS",
+      "name": "管理：商品一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 59,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-catalog.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-PRODUCT-NEW",
+      "name": "管理：商品新規登録",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 60,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-catalog.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-PRODUCT-DETAIL",
+      "name": "管理：商品詳細・編集",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 61,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-catalog.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-CATEGORIES",
+      "name": "管理：カテゴリ一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 62,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-catalog.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-BRANDS",
+      "name": "管理：ブランド一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 63,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-catalog.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-INVENTORIES",
+      "name": "管理：在庫一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 64,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-inventory.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-ORDERS",
+      "name": "管理：注文一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 65,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-orders.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-ORDER-DETAIL",
+      "name": "管理：注文詳細",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 66,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/admin-orders.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-REVIEWS",
+      "name": "管理：レビュー一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 67,
+      "roles": "Operator / Admin",
+      "source": "docs/spec/features/reviews.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-USERS",
+      "name": "管理：ユーザー一覧",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 68,
+      "roles": "Admin",
+      "source": "docs/spec/features/admin-users.md"
+    },
+    {
+      "id": "SCREEN-ADMIN-USER-DETAIL",
+      "name": "管理：ユーザー詳細",
+      "kind": "Product",
+      "web": true,
+      "android": false,
+      "catalog_line": 69,
+      "roles": "Admin",
+      "source": "docs/spec/features/admin-users.md"
+    },
+    {
+      "id": "SCREEN-TEST-CONTROL",
+      "name": "管理：テスト制御",
+      "kind": "Test-only",
+      "web": false,
+      "android": false,
+      "catalog_line": 75,
+      "roles": "Admin",
+      "source": "docs/spec/state-and-scenarios.md"
+    }
+  ],
+  "explicit_rules": [
+    {
+      "id": "BR-ADMINCAT-001",
+      "title": "商品の公開可否と状態遷移を検証する",
+      "source": "docs/spec/features/admin-catalog.md",
+      "line": 9
+    },
+    {
+      "id": "BR-ADMINCAT-002",
+      "title": "商品集約とアセット関連をトランザクションで更新する",
+      "source": "docs/spec/features/admin-catalog.md",
+      "line": 13
+    },
+    {
+      "id": "AC-ADMINCAT-001",
+      "title": "不完全な商品を公開しない",
+      "source": "docs/spec/features/admin-catalog.md",
+      "line": 210
+    },
+    {
+      "id": "AC-ADMINCAT-002",
+      "title": "プレビューと保存の責務を分離する",
+      "source": "docs/spec/features/admin-catalog.md",
+      "line": 216
+    },
+    {
+      "id": "BR-ADMININV-001",
+      "title": "在庫はSKU単位の非負整数として調整する",
+      "source": "docs/spec/features/admin-inventory.md",
+      "line": 9
+    },
+    {
+      "id": "BR-ADMININV-002",
+      "title": "すべての在庫変更を履歴と一緒に保存する",
+      "source": "docs/spec/features/admin-inventory.md",
+      "line": 13
+    },
+    {
+      "id": "AC-ADMININV-001",
+      "title": "在庫状態を正しく分類する",
+      "source": "docs/spec/features/admin-inventory.md",
+      "line": 59
+    },
+    {
+      "id": "AC-ADMININV-002",
+      "title": "在庫履歴をアトミックに保存する",
+      "source": "docs/spec/features/admin-inventory.md",
+      "line": 65
+    },
+    {
+      "id": "BR-ADMINORD-001",
+      "title": "注文と配送情報を同じ状態順で進める",
+      "source": "docs/spec/features/admin-orders.md",
+      "line": 9
+    },
+    {
+      "id": "AC-ADMINORD-001",
+      "title": "配送操作をバージョン付きで実行する",
+      "source": "docs/spec/features/admin-orders.md",
+      "line": 75
+    },
+    {
+      "id": "BR-ADMINUSER-001",
+      "title": "ユーザー変更はロール、ステータス、最終管理者保護を守る",
+      "source": "docs/spec/features/admin-users.md",
+      "line": 9
+    },
+    {
+      "id": "AC-ADMINUSER-001",
+      "title": "ユーザー変更の境界を守る",
+      "source": "docs/spec/features/admin-users.md",
+      "line": 75
+    },
+    {
+      "id": "BR-AUTH-001",
+      "title": "ログイン時はアカウント状態とロールを検証してセッションを生成する",
+      "source": "docs/spec/features/authentication.md",
+      "line": 9
+    },
+    {
+      "id": "BR-AUTH-002",
+      "title": "顧客以外の権限を購入導線へ渡さない",
+      "source": "docs/spec/features/authentication.md",
+      "line": 13
+    },
+    {
+      "id": "AC-AUTH-001",
+      "title": "ログイン拒否時にセッションを作成しない",
+      "source": "docs/spec/features/authentication.md",
+      "line": 116
+    },
+    {
+      "id": "AC-AUTH-002",
+      "title": "ロール境界と安全なリダイレクト先を保護する",
+      "source": "docs/spec/features/authentication.md",
+      "line": 122
+    },
+    {
+      "id": "BR-CART-001",
+      "title": "カート内の数量は「在庫数」「購入上限数」「99」のうち最小値を超えない",
+      "source": "docs/spec/features/cart.md",
+      "line": 9
+    },
+    {
+      "id": "BR-CART-002",
+      "title": "ログイン時は会員カートを基準としてゲストカートを統合する",
+      "source": "docs/spec/features/cart.md",
+      "line": 13
+    },
+    {
+      "id": "BR-CART-003",
+      "title": "カート画面の表示時およびチェックアウト開始時に商品状態を再検証する",
+      "source": "docs/spec/features/cart.md",
+      "line": 17
+    },
+    {
+      "id": "AC-CART-001",
+      "title": "上限超過時の操作を拒否すること",
+      "source": "docs/spec/features/cart.md",
+      "line": 70
+    },
+    {
+      "id": "AC-CART-002",
+      "title": "ゲストカートを会員カートへ統合できること",
+      "source": "docs/spec/features/cart.md",
+      "line": 76
+    },
+    {
+      "id": "AC-CART-003",
+      "title": "問題のある明細が含まれる場合はチェックアウトへ進めないこと",
+      "source": "docs/spec/features/cart.md",
+      "line": 82
+    },
+    {
+      "id": "BR-CHECKOUT-001",
+      "title": "顧客ごとのチェックアウトセッションを再開または置換する",
+      "source": "docs/spec/features/checkout-and-payment.md",
+      "line": 9
+    },
+    {
+      "id": "BR-CHECKOUT-002",
+      "title": "カートバージョンと価格を注文作成直前に再検証する",
+      "source": "docs/spec/features/checkout-and-payment.md",
+      "line": 13
+    },
+    {
+      "id": "BR-CHECKOUT-003",
+      "title": "モック決済結果を注文・在庫と一貫して確定する",
+      "source": "docs/spec/features/checkout-and-payment.md",
+      "line": 17
+    },
+    {
+      "id": "AC-CHECKOUT-001",
+      "title": "セッションを再開・置換する",
+      "source": "docs/spec/features/checkout-and-payment.md",
+      "line": 238
+    },
+    {
+      "id": "AC-CHECKOUT-002",
+      "title": "古いカート情報を確定しない",
+      "source": "docs/spec/features/checkout-and-payment.md",
+      "line": 244
+    },
+    {
+      "id": "AC-CHECKOUT-003",
+      "title": "決済結果を一度だけ確定する",
+      "source": "docs/spec/features/checkout-and-payment.md",
+      "line": 250
+    },
+    {
+      "id": "BR-NATIVE-001",
+      "title": "ネイティブ顧客機能は共有アプリケーション契約に従う",
+      "source": "docs/spec/features/native-customer.md",
+      "line": 9
+    },
+    {
+      "id": "BR-NATIVE-002",
+      "title": "ネイティブ実行環境と本番機能を分離する",
+      "source": "docs/spec/features/native-customer.md",
+      "line": 13
+    },
+    {
+      "id": "AC-NATIVE-001",
+      "title": "Web共有契約をネイティブで維持する",
+      "source": "docs/spec/features/native-customer.md",
+      "line": 25
+    },
+    {
+      "id": "AC-NATIVE-002",
+      "title": "自動化環境と本番環境を隔離する",
+      "source": "docs/spec/features/native-customer.md",
+      "line": 31
+    },
+    {
+      "id": "BR-ORDER-001",
+      "title": "注文は作成時点の購入情報をスナップショット保存する",
+      "source": "docs/spec/features/orders.md",
+      "line": 9
+    },
+    {
+      "id": "BR-ORDER-002",
+      "title": "注文と配送は許可された順序に従い同一トランザクションで更新する",
+      "source": "docs/spec/features/orders.md",
+      "line": 13
+    },
+    {
+      "id": "AC-ORDER-001",
+      "title": "注文履歴をスナップショットとして表示する",
+      "source": "docs/spec/features/orders.md",
+      "line": 93
+    },
+    {
+      "id": "AC-ORDER-002",
+      "title": "配送ステータス遷移を飛び越さない",
+      "source": "docs/spec/features/orders.md",
+      "line": 99
+    },
+    {
+      "id": "BR-REVIEW-001",
+      "title": "配達完了注文の本人明細のみがレビュー対象となる",
+      "source": "docs/spec/features/reviews.md",
+      "line": 9
+    },
+    {
+      "id": "BR-REVIEW-002",
+      "title": "レビュー状態と商品サマリーを一貫して更新する",
+      "source": "docs/spec/features/reviews.md",
+      "line": 13
+    },
+    {
+      "id": "AC-REVIEW-001",
+      "title": "レビュー投稿資格を制限する",
+      "source": "docs/spec/features/reviews.md",
+      "line": 86
+    },
+    {
+      "id": "AC-REVIEW-002",
+      "title": "公開集計と状態遷移を分ける",
+      "source": "docs/spec/features/reviews.md",
+      "line": 92
+    },
+    {
+      "id": "BR-STOREFRONT-001",
+      "title": "閲覧者条件を満たす公開商品だけを表示する",
+      "source": "docs/spec/features/storefront.md",
+      "line": 9
+    },
+    {
+      "id": "BR-STOREFRONT-002",
+      "title": "検索とファセットは同じ閲覧者条件で決定的に絞り込む",
+      "source": "docs/spec/features/storefront.md",
+      "line": 13
+    },
+    {
+      "id": "BR-STOREFRONT-003",
+      "title": "バリエーションと価格を現在時刻・閲覧者に合わせて表示する",
+      "source": "docs/spec/features/storefront.md",
+      "line": 17
+    },
+    {
+      "id": "AC-STOREFRONT-001",
+      "title": "公開条件を満たさない商品を除外する",
+      "source": "docs/spec/features/storefront.md",
+      "line": 206
+    },
+    {
+      "id": "AC-STOREFRONT-002",
+      "title": "ファセットとページネーションが一貫する",
+      "source": "docs/spec/features/storefront.md",
+      "line": 212
+    },
+    {
+      "id": "AC-STOREFRONT-003",
+      "title": "バリエーションと価格の境界値を表示する",
+      "source": "docs/spec/features/storefront.md",
+      "line": 218
+    }
+  ],
+  "historical_baseline": {
+    "source_sha": "383efc9107ef3d5f78c5659473277166c1bba2de",
+    "counts": {
+      "action": 172,
+      "state": 20,
+      "use_case": 16
+    },
+    "cross_cutting": 79,
+    "independent_mapping": 76
+  }
+}
