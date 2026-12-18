@@ -1,0 +1,113 @@
+{
+  "source_verification": {
+    "before_sha256": "863ed32bf2a752e677e411fe16917f81ac4af070481210061a3840dd50b8a876",
+    "after_sha256": "5235a05f273f4c50cf7a2c8df39e7cee6878e5ab1ece52c58c72571b3c556f69",
+    "comparison_sha256": "d6d34de381c583f13cd5ce30ff0f2a8da0787a0ce63ebd9a2aedc82c77ef2ee2",
+    "additional_source_diff_count": 0,
+    "passed": true
+  },
+  "runtime": {
+    "exact": {
+      "buildSha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "browserVersion": "151.0.7922.34",
+      "mode": "automation",
+      "target": "loopback"
+    },
+    "retest": {
+      "buildSha": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+      "browserVersion": "151.0.7922.34",
+      "mode": "automation",
+      "target": "loopback"
+    }
+  },
+  "loopback_cleanup": {
+    "exact": "PASS: owned server stopped, fixture contexts per test, isolated endpoint unreachable",
+    "retest": "PASS: owned server stopped, fixture contexts per test, isolated endpoint unreachable"
+  },
+  "counts_by_layer": {
+    "desktop": {
+      "PASS": 30
+    },
+    "mobile": {
+      "PASS": 18
+    },
+    "role": {
+      "PASS": 23
+    }
+  },
+  "supplemental": {
+    "PASS": 20,
+    "FAIL": 2
+  },
+  "owner_testware_runs": [
+    {
+      "group": "component",
+      "counts": {
+        "PASS": 68
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "component-gap",
+      "counts": {
+        "PASS": 48
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "integration",
+      "counts": {
+        "PASS": 93
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "integration-gap",
+      "counts": {
+        "PASS": 47
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "repository",
+      "counts": {
+        "PASS": 11
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "repository-gap",
+      "counts": {
+        "PASS": 6
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "unit",
+      "counts": {
+        "PASS": 13
+      },
+      "collection_verified": true
+    },
+    {
+      "group": "unit-gap",
+      "counts": {
+        "PASS": 20
+      },
+      "collection_verified": true
+    }
+  ],
+  "raw_sources": {
+    "desktop": "9d2311e240dbb9ed0a52c3f46320a3a22c9d55fc1b064b879fb876ccd2ae3b6c",
+    "mobile": "9d383ca11cd8761f38187058d8f3e944cbd20b3bc339129b015ffb5de09ef2ac",
+    "role": "afd331a2bfef3720cef22250f4eacb59b5bf3b0e873c23374412068b070553f5",
+    "additional": "2f13bcacbb48e196a80ee998075972931815a9c2126be299ab45c5990f1774ff",
+    "additional-retest": "827875336c671d68bd19f4186a2a2c384ff56b06e522f8c69d3db413362845bf"
+  },
+  "official_product_exit": "not_decided_by_customer_execution",
+  "limitations": [
+    "Scope covers named cases and does not prove every combination or actual visual conformance.",
+    "Planned and executed status are distinct.",
+    "Old initial outcomes are preserved."
+  ]
+}
