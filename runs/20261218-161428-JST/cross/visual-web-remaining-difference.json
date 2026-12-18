@@ -1,0 +1,1927 @@
+{
+  "expected": 59,
+  "observed": 59,
+  "exactKeyMatches": 59,
+  "note": "Pixel numbers are diagnostic only; official numeric tolerance is not specified.",
+  "batchReports": {
+    "b01": {
+      "status": "passed",
+      "runnerResultSha256": "b183c395bf6960d7b5aaaafb2c5e26be0b85d299b24d292b70610498e7e23c46",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-BOUNDARY-FORBIDDEN/default/web-desktop",
+        "SCREEN-CHECKOUT-ADDRESS/default/web-desktop",
+        "SCREEN-CHECKOUT-PAYMENT/default/web-desktop",
+        "SCREEN-CHECKOUT-CONFIRM/default/web-desktop",
+        "SCREEN-CHECKOUT-COMPLETE/default/web-desktop",
+        "SCREEN-CHECKOUT-ADDRESSES/default/web-desktop",
+        "SCREEN-ADMIN-ORDER-DETAIL/default/web-desktop",
+        "SCREEN-ADMIN-ORDER-DETAIL/default/web-tablet",
+        "SCREEN-CHECKOUT-ADDRESSES/empty/web-desktop"
+      ]
+    },
+    "b02": {
+      "status": "passed",
+      "runnerResultSha256": "644dd84414422a48cb1124f16199b73822de66faeb9e6f480fc768a20553d6bb",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-CHECKOUT-PROCESSING/default/web-desktop",
+        "SCREEN-ORDERS-DETAIL/default/web-desktop",
+        "SCREEN-ORDERS-LIST/empty/web-desktop",
+        "SCREEN-ORDERS-DETAIL/reviewable/web-desktop"
+      ]
+    },
+    "b03": {
+      "status": "passed",
+      "runnerResultSha256": "87edc7eaec155578999d86c20dc12b61b32c9c06533559dcd02eb2f9f26e321a",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-ADMIN-ORDER-DETAIL/default/web-desktop",
+        "SCREEN-ADMIN-ORDER-DETAIL/default/web-tablet"
+      ]
+    },
+    "b04": {
+      "status": "passed",
+      "runnerResultSha256": "59cf94e7e9db1815950007b3ab31c5f861d417f8310710a44f03fd4d1d8f814c",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-ADMIN-DASHBOARD/default/web-desktop",
+        "SCREEN-ADMIN-DASHBOARD/default/web-tablet",
+        "SCREEN-ADMIN-DASHBOARD/admin-mobile-warning/web-mobile",
+        "SCREEN-ADMIN-DASHBOARD/admin-mobile-warning/web-small-mobile",
+        "SCREEN-ADMIN-PRODUCT-NEW/default/web-desktop",
+        "SCREEN-ADMIN-PRODUCT-NEW/default/web-tablet",
+        "SCREEN-ADMIN-PRODUCT-DETAIL/default/web-desktop",
+        "SCREEN-ADMIN-PRODUCT-DETAIL/default/web-tablet",
+        "SCREEN-ADMIN-CATEGORIES/default/web-desktop",
+        "SCREEN-ADMIN-CATEGORIES/default/web-tablet",
+        "SCREEN-ADMIN-BRANDS/default/web-desktop",
+        "SCREEN-ADMIN-BRANDS/default/web-tablet",
+        "SCREEN-ADMIN-INVENTORIES/default/web-desktop",
+        "SCREEN-ADMIN-INVENTORIES/default/web-tablet",
+        "SCREEN-ADMIN-PRODUCT-DETAIL/discontinue-confirm/web-desktop",
+        "SCREEN-ADMIN-INVENTORIES/stock-boundaries/web-desktop"
+      ]
+    },
+    "b05": {
+      "status": "passed",
+      "runnerResultSha256": "9f546e166bac901b23c6be0a57dd3a87887d38534ee565fae0aa5052494e3106",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-ADMIN-PRODUCTS/default/web-desktop",
+        "SCREEN-ADMIN-PRODUCTS/default/web-tablet",
+        "SCREEN-ADMIN-REVIEWS/default/web-desktop",
+        "SCREEN-ADMIN-REVIEWS/default/web-tablet",
+        "SCREEN-ADMIN-USERS/default/web-desktop",
+        "SCREEN-ADMIN-USERS/default/web-tablet",
+        "SCREEN-ADMIN-USER-DETAIL/default/web-desktop",
+        "SCREEN-ADMIN-USER-DETAIL/default/web-tablet",
+        "SCREEN-STOREFRONT-HOME/empty-catalog/web-desktop",
+        "SCREEN-STOREFRONT-CART/empty/web-desktop",
+        "SCREEN-AUTH-LOGIN/validation-error/web-desktop",
+        "SCREEN-ADMIN-PRODUCTS/many-products/web-desktop"
+      ]
+    },
+    "b06": {
+      "status": "passed",
+      "runnerResultSha256": "1e1330ab0bad6a4f78cb44814109c1d7fc4696ac32f942062dde0b18b5190e92",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-STOREFRONT-PRODUCT-LIST/empty/web-desktop",
+        "SCREEN-STOREFRONT-PRODUCT-DETAIL/low-stock/web-desktop",
+        "SCREEN-STOREFRONT-PRODUCT-DETAIL/out-of-stock/web-desktop"
+      ]
+    },
+    "b07": {
+      "status": "passed",
+      "runnerResultSha256": "e652bf0c2a109c67ceb9b2773445fe8e1a932534652a33212b98c262d32ab011",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-ADMIN-DASHBOARD/default/web-desktop",
+        "SCREEN-ADMIN-DASHBOARD/default/web-tablet",
+        "SCREEN-ADMIN-DASHBOARD/admin-mobile-warning/web-mobile",
+        "SCREEN-ADMIN-DASHBOARD/admin-mobile-warning/web-small-mobile",
+        "SCREEN-ADMIN-PRODUCTS/default/web-desktop",
+        "SCREEN-ADMIN-PRODUCTS/default/web-tablet",
+        "SCREEN-ADMIN-PRODUCT-NEW/default/web-desktop",
+        "SCREEN-ADMIN-PRODUCT-NEW/default/web-tablet",
+        "SCREEN-ADMIN-PRODUCT-DETAIL/default/web-desktop",
+        "SCREEN-ADMIN-PRODUCT-DETAIL/default/web-tablet",
+        "SCREEN-ADMIN-CATEGORIES/default/web-desktop",
+        "SCREEN-ADMIN-CATEGORIES/default/web-tablet",
+        "SCREEN-ADMIN-BRANDS/default/web-desktop",
+        "SCREEN-ADMIN-BRANDS/default/web-tablet",
+        "SCREEN-ADMIN-INVENTORIES/default/web-desktop",
+        "SCREEN-ADMIN-INVENTORIES/default/web-tablet",
+        "SCREEN-ADMIN-REVIEWS/default/web-desktop",
+        "SCREEN-ADMIN-REVIEWS/default/web-tablet"
+      ]
+    },
+    "b08": {
+      "status": "passed",
+      "runnerResultSha256": "22c366f352dbcb81674fed8a2af123dbc918ad904e7261b9e6bf226bad141445",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-ADMIN-USERS/default/web-desktop",
+        "SCREEN-ADMIN-USERS/default/web-tablet",
+        "SCREEN-ADMIN-USER-DETAIL/default/web-desktop",
+        "SCREEN-ADMIN-USER-DETAIL/default/web-tablet"
+      ]
+    },
+    "b09": {
+      "status": "passed",
+      "runnerResultSha256": "c918d714680b8207bc83eadff9eb159edf3a419a580e9085a3375b8abea6200c",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-STOREFRONT-CATEGORY/default/web-desktop",
+        "SCREEN-AUTH-LOGIN/default/web-desktop",
+        "SCREEN-AUTH-SIGNUP/default/web-desktop",
+        "SCREEN-STOREFRONT-CART/default/web-desktop",
+        "SCREEN-REVIEWS-EDITOR/default/web-desktop",
+        "SCREEN-AUTH-ACCOUNT-PROFILE/default/web-desktop",
+        "SCREEN-REVIEWS-EDITOR/published/web-desktop",
+        "SCREEN-STOREFRONT-CART/invalid-items/web-desktop"
+      ]
+    },
+    "b10": {
+      "status": "passed",
+      "runnerResultSha256": "8a95d868051a2d4b6aeeac919ad3facdaa1d6358a928e910a5d8bb17140122fa",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-STOREFRONT-HOME/default/web-desktop",
+        "SCREEN-STOREFRONT-PRODUCT-LIST/default/web-desktop",
+        "SCREEN-STOREFRONT-SEARCH/default/web-desktop",
+        "SCREEN-SUPPORTING-GUIDE/default/web-desktop",
+        "SCREEN-SUPPORTING-PRIVACY/default/web-desktop",
+        "SCREEN-SUPPORTING-COMMERCE/default/web-desktop",
+        "SCREEN-STOREFRONT-SEARCH/no-results/web-desktop",
+        "SCREEN-STOREFRONT-PRODUCT-LIST/many-products/web-desktop"
+      ]
+    },
+    "b11": {
+      "status": "passed",
+      "runnerResultSha256": "6c14ba77bf844a3f1a6ffe4ffa4c710c45abd51a07ee693bcc85b357091e00a8",
+      "plannedCount": 1,
+      "resultCount": 1,
+      "buildShaMetadata": [
+        "8791a11fcfe3618fe6984ae3a775453fdf76fa74"
+      ],
+      "observedCaptureCaseKeys": [
+        "SCREEN-SUPPORTING-TERMS/default/web-desktop"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "key": "SCREEN-ADMIN-ORDER-DETAIL/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "ae063e6454db174c4200813389fdb5451b763124f4d0877e849e8d18a9a5723e",
+      "referenceWebpSha256": "a3432be8585a918ae26a0394128ce1780153237ade5ea9e4a57be1e5becc84e3",
+      "dimensions": {
+        "current": [
+          1440,
+          1087
+        ],
+        "reference": [
+          1440,
+          1089
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1087
+        ],
+        "fractionAnyChannelOver20": 0.04445,
+        "meanChannelAbsoluteDiff": 4.174
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-ORDER-DETAIL/default/web-tablet",
+      "batch": "b03",
+      "attempt": "b03",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "a770e729fd60b8a11acac4de02a181ece67ca4992ee54bc4122c9c190bebbfea",
+      "referenceWebpSha256": "9887c680f943ca5ec4435217d4f8a8bacf4eb8d5a87b2f3f2627e88e97b9c7df",
+      "dimensions": {
+        "current": [
+          1024,
+          1056
+        ],
+        "reference": [
+          1024,
+          1058
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          1056
+        ],
+        "fractionAnyChannelOver20": 0.05406,
+        "meanChannelAbsoluteDiff": 5.322
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-BOUNDARY-FORBIDDEN/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "448060897058357cefe2ae9a402ae6580f5830a53aea65ef47b648a80cec4877",
+      "referenceWebpSha256": "3163b3ef4e68cd0a1de00a8afa849f692f0844c13a0b74d60af3c5e3e16c3e6c",
+      "dimensions": {
+        "current": [
+          1440,
+          1200
+        ],
+        "reference": [
+          1440,
+          1200
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1200
+        ],
+        "fractionAnyChannelOver20": 0.01339,
+        "meanChannelAbsoluteDiff": 1.0882
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-ADDRESS/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "53e8c3c983c8fefe6dfe08a1d78772b47c992701e071c129dcd72e52e486de9c",
+      "referenceWebpSha256": "c08037d76d282d574d2f39815ee87b9fe12077b259fb48226c62289baa062c69",
+      "dimensions": {
+        "current": [
+          1440,
+          1268
+        ],
+        "reference": [
+          1440,
+          1195
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1195
+        ],
+        "fractionAnyChannelOver20": 0.11963,
+        "meanChannelAbsoluteDiff": 22.0861
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-ADDRESSES/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "b2b14759fd16e7ceccc8eba2e9d93717229aeaad1b47e90dc2a9223cc487302a",
+      "referenceWebpSha256": "d09e1b1b600440703c6e4b83a22b4ffc89310ac4c892bb89e80e69466bfbee98",
+      "dimensions": {
+        "current": [
+          1440,
+          1976
+        ],
+        "reference": [
+          1440,
+          1976
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1976
+        ],
+        "fractionAnyChannelOver20": 0.01231,
+        "meanChannelAbsoluteDiff": 0.8923
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-ADDRESSES/empty/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "998a970a58be8327721586a1b3e2ffba7da5bd85193fb5e0d977a044322afe35",
+      "referenceWebpSha256": "06166e25e42ecc29db4eec5417a942df5e051aefbd06d4f3460d944a68b23c09",
+      "dimensions": {
+        "current": [
+          1440,
+          1976
+        ],
+        "reference": [
+          1440,
+          1976
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1976
+        ],
+        "fractionAnyChannelOver20": 0.01269,
+        "meanChannelAbsoluteDiff": 0.8877
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-COMPLETE/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "e8aaa066ce9330e8b4e3d121b60560b4529802f756391ac93bc3ac7e0d7ff5c9",
+      "referenceWebpSha256": "34c9c16cf87f1b0d926f5ce19c6ddb6a0fb244f168bd3a9a503ca5d8e4e1eb62",
+      "dimensions": {
+        "current": [
+          1440,
+          1136
+        ],
+        "reference": [
+          1440,
+          1136
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1136
+        ],
+        "fractionAnyChannelOver20": 0.01532,
+        "meanChannelAbsoluteDiff": 1.1539
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-CONFIRM/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "ead38a83a98e0296b8ceccdbf862e59c4403a9fe6a80e3963eaa5f90c9f81d36",
+      "referenceWebpSha256": "ac6dac59998e4c72bbe7f7159d92c498de363cd30d566d711a588567e78cd098",
+      "dimensions": {
+        "current": [
+          1440,
+          1774
+        ],
+        "reference": [
+          1440,
+          1774
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1774
+        ],
+        "fractionAnyChannelOver20": 0.01418,
+        "meanChannelAbsoluteDiff": 0.9787
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-PAYMENT/default/web-desktop",
+      "batch": "b01",
+      "attempt": "b01",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "70b7a4882288b6886ddec91459cddeb016f29f524a858d1136bd383f437b38e9",
+      "referenceWebpSha256": "fe3ee7654bf247a970156b3c07b6ec1372b80fa2c8a328993d958eef56491704",
+      "dimensions": {
+        "current": [
+          1440,
+          1428
+        ],
+        "reference": [
+          1440,
+          1428
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1428
+        ],
+        "fractionAnyChannelOver20": 0.02563,
+        "meanChannelAbsoluteDiff": 1.4736
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-CHECKOUT-PROCESSING/default/web-desktop",
+      "batch": "b02",
+      "attempt": "b02",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "623365b77c241ae0bc9755f89d04b79df88e3241487d952ac64d0672106933fe",
+      "referenceWebpSha256": "03e6b8957236e757ee39cb69ec9b45ab416e417eb36e27f8d380bde2e44551da",
+      "dimensions": {
+        "current": [
+          1440,
+          1136
+        ],
+        "reference": [
+          1440,
+          1136
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1136
+        ],
+        "fractionAnyChannelOver20": 0.01438,
+        "meanChannelAbsoluteDiff": 1.1359
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ORDERS-DETAIL/default/web-desktop",
+      "batch": "b02",
+      "attempt": "b02",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "fab9c07ae175a518d920beac07dc4714668398bdd350fc5389026ce4deb8ea94",
+      "referenceWebpSha256": "354c1079924d8000008a5c22ae0e76fc90da389bbca6106e8bf0b39f7f89f34e",
+      "dimensions": {
+        "current": [
+          1440,
+          3327
+        ],
+        "reference": [
+          1440,
+          3329
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          3327
+        ],
+        "fractionAnyChannelOver20": 0.03014,
+        "meanChannelAbsoluteDiff": 2.8427
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ORDERS-DETAIL/reviewable/web-desktop",
+      "batch": "b02",
+      "attempt": "b02",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "616ee60ff63092c1435a16475f24dc06a73be96a4286737c40c63421ba084d07",
+      "referenceWebpSha256": "172280187ebdb0cfde432b65b037fcd20c6e5f9ecb9457e073455af9a7692ecb",
+      "dimensions": {
+        "current": [
+          1440,
+          3350
+        ],
+        "reference": [
+          1440,
+          3351
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          3350
+        ],
+        "fractionAnyChannelOver20": 0.02942,
+        "meanChannelAbsoluteDiff": 2.7744
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ORDERS-LIST/empty/web-desktop",
+      "batch": "b02",
+      "attempt": "b02",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "56e56f53be34799687a0725f643def4659d8ffb6af87bf64cbf35af899824448",
+      "referenceWebpSha256": "1f18002bf6e1ed39ddca406081c80cc5d064f0db7ab6a91b514962a4cd53c9df",
+      "dimensions": {
+        "current": [
+          1440,
+          1263
+        ],
+        "reference": [
+          1440,
+          1263
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1263
+        ],
+        "fractionAnyChannelOver20": 0.0141,
+        "meanChannelAbsoluteDiff": 1.0873
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-BRANDS/default/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "4bde5393f59b68e86a6a525c2efea8e1310092cab546f14ff92508e5bf654f55",
+      "referenceWebpSha256": "96348696ebbb32a30958c032a0397501438dbb0327e2b89e0b18bd694727f368",
+      "dimensions": {
+        "current": [
+          1440,
+          1000
+        ],
+        "reference": [
+          1440,
+          1000
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1000
+        ],
+        "fractionAnyChannelOver20": 0.04485,
+        "meanChannelAbsoluteDiff": 3.6416
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-BRANDS/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "815757dfa93364e67e07b3d0f6ab59fb823656540d1f84cb26bfff6894ea2fc6",
+      "referenceWebpSha256": "4682286c5f1abdbdcc87a635fb5e40d360f5bfc3aed05726ca6c9986da12dc17",
+      "dimensions": {
+        "current": [
+          1024,
+          900
+        ],
+        "reference": [
+          1024,
+          900
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          900
+        ],
+        "fractionAnyChannelOver20": 0.05615,
+        "meanChannelAbsoluteDiff": 4.5617
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-CATEGORIES/default/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "47a8189ad04c88286d09dd2f0da72916c4858da726448e6c32d1bd57c14f728e",
+      "referenceWebpSha256": "4ce2ee51050ec6ef23b8db0322030b994b6b4b221bc50d9c348bd8d094833ff2",
+      "dimensions": {
+        "current": [
+          1440,
+          1443
+        ],
+        "reference": [
+          1440,
+          1445
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1443
+        ],
+        "fractionAnyChannelOver20": 0.04713,
+        "meanChannelAbsoluteDiff": 3.8267
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-CATEGORIES/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "1766acd74e57ed16ce44ae6a537653ec5b51b21bf4aaa724c1c8a654c9a6bae6",
+      "referenceWebpSha256": "3d05b2243116cc97ddbed8a8e520d14c06908533f493e21ca0a84ac6aab6f7d8",
+      "dimensions": {
+        "current": [
+          1024,
+          1483
+        ],
+        "reference": [
+          1024,
+          1485
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          1483
+        ],
+        "fractionAnyChannelOver20": 0.05357,
+        "meanChannelAbsoluteDiff": 4.3151
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-DASHBOARD/default/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "b65933c4110872fab3de0f6960e06e450a9eb20c8f13a24f3b870641cec6c1df",
+      "referenceWebpSha256": "102d821f8150acd6b0f3d140fcd5f84a5ceeec15f98679ed877e9b42dbdecfcd",
+      "dimensions": {
+        "current": [
+          1440,
+          1023
+        ],
+        "reference": [
+          1440,
+          1023
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1023
+        ],
+        "fractionAnyChannelOver20": 0.03815,
+        "meanChannelAbsoluteDiff": 3.5176
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-DASHBOARD/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "2a133b4c220b0fd8d03b713044c58ee2a9f8cfccdf367ef84e5021589548ab5e",
+      "referenceWebpSha256": "bac5a423bdbbce1d966315795e4c637f6a8fb61290cf913c5b223f637f2d5b39",
+      "dimensions": {
+        "current": [
+          1024,
+          1035
+        ],
+        "reference": [
+          1024,
+          1035
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          1035
+        ],
+        "fractionAnyChannelOver20": 0.04438,
+        "meanChannelAbsoluteDiff": 4.1898
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-INVENTORIES/default/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "7cc8e59457e2db363862a5d260f3500f1a88aa2679824f7428d3b1208210fbb3",
+      "referenceWebpSha256": "f620c72625293c89d0ec5e64ca8d1f211d404154dd8e8e1328c4df05f347264f",
+      "dimensions": {
+        "current": [
+          1440,
+          2152
+        ],
+        "reference": [
+          1440,
+          2154
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2152
+        ],
+        "fractionAnyChannelOver20": 0.05402,
+        "meanChannelAbsoluteDiff": 4.0238
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-INVENTORIES/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "2a1a9acf87332b8c4b49f4b743fc21304047f82b4a08464ff2c43ba1a7587016",
+      "referenceWebpSha256": "088e35014b9e740d346266353ee36777af03ecbb356a8967b69f42dcd0df27db",
+      "dimensions": {
+        "current": [
+          1024,
+          2164
+        ],
+        "reference": [
+          1024,
+          2166
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          2164
+        ],
+        "fractionAnyChannelOver20": 0.05643,
+        "meanChannelAbsoluteDiff": 4.4051
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-INVENTORIES/stock-boundaries/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "7cc8e59457e2db363862a5d260f3500f1a88aa2679824f7428d3b1208210fbb3",
+      "referenceWebpSha256": "f620c72625293c89d0ec5e64ca8d1f211d404154dd8e8e1328c4df05f347264f",
+      "dimensions": {
+        "current": [
+          1440,
+          2152
+        ],
+        "reference": [
+          1440,
+          2154
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2152
+        ],
+        "fractionAnyChannelOver20": 0.05402,
+        "meanChannelAbsoluteDiff": 4.0238
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCT-DETAIL/default/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "b50e87ed1d590b50f2685c90759b64c43c833ad79b5ba5083959a64307a51ab0",
+      "referenceWebpSha256": "8ee5184469ea3713c3b77e3a40cfda3abece2547a3f490adca878ac851278b13",
+      "dimensions": {
+        "current": [
+          1440,
+          2589
+        ],
+        "reference": [
+          1440,
+          2591
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2589
+        ],
+        "fractionAnyChannelOver20": 0.04842,
+        "meanChannelAbsoluteDiff": 3.8723
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCT-DETAIL/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "267f7a15745dbdf1c9bd9e566acad6430ab1ff8cd36b1289cf9c31c5a22d15b6",
+      "referenceWebpSha256": "edb155a5b116b7963282221befd1ca0bbfcafacbf99e62bfe4873af0274148d1",
+      "dimensions": {
+        "current": [
+          1024,
+          4130
+        ],
+        "reference": [
+          1024,
+          4132
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          4130
+        ],
+        "fractionAnyChannelOver20": 0.04533,
+        "meanChannelAbsoluteDiff": 3.6824
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCT-DETAIL/discontinue-confirm/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "4236516a30a34e4a97340a095e38f9edb617fd31ff773e231b2619d467a381fe",
+      "referenceWebpSha256": "657949f26330dcc5a50f862a4388464f9ec9942e82a9a1453125ff9a1f162a03",
+      "dimensions": {
+        "current": [
+          1440,
+          2589
+        ],
+        "reference": [
+          1440,
+          2591
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2589
+        ],
+        "fractionAnyChannelOver20": 0.01125,
+        "meanChannelAbsoluteDiff": 0.9777
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCT-NEW/default/web-desktop",
+      "batch": "b04",
+      "attempt": "b04",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "f735af4eef0cfd53b765e47326857302fbdfe11143900b37d72638efa4ead668",
+      "referenceWebpSha256": "d4dca70d7a88d09cb14665d6568326d0cf524d361bdb5ca0075ed288511b584b",
+      "dimensions": {
+        "current": [
+          1440,
+          2056
+        ],
+        "reference": [
+          1440,
+          2058
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2056
+        ],
+        "fractionAnyChannelOver20": 0.0441,
+        "meanChannelAbsoluteDiff": 3.4676
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCT-NEW/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "f95e6132a80889ae24f91916c016a543c01f185c03fa8ee8f592c3e33717ee78",
+      "referenceWebpSha256": "efa77364e79bc3f896ee5193c1751b006da2a08b21023c94057b009f87e5f4f2",
+      "dimensions": {
+        "current": [
+          1024,
+          3170
+        ],
+        "reference": [
+          1024,
+          3171
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          3170
+        ],
+        "fractionAnyChannelOver20": 0.04201,
+        "meanChannelAbsoluteDiff": 3.3227
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCTS/default/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "c6db16b1b21e78dd2fa0bb414e65cb8decd75a3e724c34d32989a1857bd3d36e",
+      "referenceWebpSha256": "ea71f3e99d99a2a4bde379c1bc355bb44b112c1dd9af62dd0c3d3fe0dc146b15",
+      "dimensions": {
+        "current": [
+          1440,
+          1359
+        ],
+        "reference": [
+          1440,
+          1361
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1359
+        ],
+        "fractionAnyChannelOver20": 0.06362,
+        "meanChannelAbsoluteDiff": 5.2246
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCTS/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "4f37f16e7fe8542274a0a5d6fc7f4956cd9fd81c2d05e585f1f4a521bc13a8c1",
+      "referenceWebpSha256": "969d0f4c2f5e39a74ad47b54af4de41f7b7fe0cae48e667f654b4983431b8814",
+      "dimensions": {
+        "current": [
+          1024,
+          1371
+        ],
+        "reference": [
+          1024,
+          1373
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          1371
+        ],
+        "fractionAnyChannelOver20": 0.07372,
+        "meanChannelAbsoluteDiff": 6.3264
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-PRODUCTS/many-products/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "115b5ce47c63bc0d14a9854353999ac2b0132d5be0a7a5b8205d1b0df98a14c3",
+      "referenceWebpSha256": "7cb2e2e2ab677147ac88cf4a761f73312b71aeea30e4ae40053c7e9f3b913bcd",
+      "dimensions": {
+        "current": [
+          1440,
+          1980
+        ],
+        "reference": [
+          1440,
+          1982
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1980
+        ],
+        "fractionAnyChannelOver20": 0.07184,
+        "meanChannelAbsoluteDiff": 6.272
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-REVIEWS/default/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "096826f5c9f551c34d5bba550fe1679f3f5103bac53445c0e6b5c3d161520bbf",
+      "referenceWebpSha256": "94a509ec95df0f5831bc790d913e8c3a57aa134526b5a0a1994a4aa3c2c92a42",
+      "dimensions": {
+        "current": [
+          1440,
+          1460
+        ],
+        "reference": [
+          1440,
+          1462
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1460
+        ],
+        "fractionAnyChannelOver20": 0.06875,
+        "meanChannelAbsoluteDiff": 5.8993
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-REVIEWS/default/web-tablet",
+      "batch": "b07",
+      "attempt": "b07",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "3ce4fc93c18571b16ffbd51c15e16426ed2cfea20aa31076d2a93d995d3ff310",
+      "referenceWebpSha256": "8536ffd1a4fa20e8f754ddf85924fb16a0087c45df793a262ad0252b740b5263",
+      "dimensions": {
+        "current": [
+          1024,
+          1473
+        ],
+        "reference": [
+          1024,
+          1475
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          1473
+        ],
+        "fractionAnyChannelOver20": 0.07974,
+        "meanChannelAbsoluteDiff": 7.0319
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-USER-DETAIL/default/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "70df8274fe9427756df2e344ae9f8c5b183bf28afa84ef44f4ca188775eaddc1",
+      "referenceWebpSha256": "d922139e7b57f9f2487f6ff822d5a3ed45f2d6d05928fdc2a2f5c4334225537a",
+      "dimensions": {
+        "current": [
+          1440,
+          1000
+        ],
+        "reference": [
+          1440,
+          1000
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1000
+        ],
+        "fractionAnyChannelOver20": 0.0336,
+        "meanChannelAbsoluteDiff": 3.4478
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-USER-DETAIL/default/web-tablet",
+      "batch": "b08",
+      "attempt": "b08",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "4fb0825bc46566016cde7847e8a6e2b7d9b35cf405b5b521cda8d02c365995ce",
+      "referenceWebpSha256": "8e22b9248ad4066a641173d949994fcc38edd392d3a2e5a821f172e9ebc74656",
+      "dimensions": {
+        "current": [
+          1024,
+          900
+        ],
+        "reference": [
+          1024,
+          900
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          900
+        ],
+        "fractionAnyChannelOver20": 0.04329,
+        "meanChannelAbsoluteDiff": 4.4274
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-USERS/default/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "130355f6516374aa7e23ce85e3f97c1ffea21d59bebe253ff89781c3b7829d3c",
+      "referenceWebpSha256": "58e9a7c65152a71d58894303112b19294d8e0a44ba00f213f1f0095b9fd1bf29",
+      "dimensions": {
+        "current": [
+          1440,
+          1064
+        ],
+        "reference": [
+          1440,
+          1066
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1064
+        ],
+        "fractionAnyChannelOver20": 0.05891,
+        "meanChannelAbsoluteDiff": 4.7475
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-ADMIN-USERS/default/web-tablet",
+      "batch": "b08",
+      "attempt": "b08",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "6b987e889460ff4974a1c3407634e13a44a3d405581327e2e3dff4d1e2b16894",
+      "referenceWebpSha256": "b68a23edd7c0a64047f590b56b57f75c517cc1d4671877c561c4490847192675",
+      "dimensions": {
+        "current": [
+          1024,
+          1076
+        ],
+        "reference": [
+          1024,
+          1078
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1024,
+          1076
+        ],
+        "fractionAnyChannelOver20": 0.071,
+        "meanChannelAbsoluteDiff": 6.0306
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-AUTH-LOGIN/validation-error/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "7b5cfd66c29933f1b84f6bf8c9f541b8a9749488949d16dbf90371b418be3c37",
+      "referenceWebpSha256": "fb7107e9d3c94ab69d3949c1c1999815f28e2d2a1e98a9c478de9b1f495983ef",
+      "dimensions": {
+        "current": [
+          1440,
+          1507
+        ],
+        "reference": [
+          1440,
+          1507
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1507
+        ],
+        "fractionAnyChannelOver20": 0.01572,
+        "meanChannelAbsoluteDiff": 1.0841
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-CART/empty/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "ea5e4264e00fa8a06551cc4a335d2168e8f662afb756c52f93a7985971dea534",
+      "referenceWebpSha256": "e8490ce712e501c1c68ff0925be5314a2f8c94136abbea1c7465ba2cd7527015",
+      "dimensions": {
+        "current": [
+          1440,
+          1136
+        ],
+        "reference": [
+          1440,
+          1136
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1136
+        ],
+        "fractionAnyChannelOver20": 0.01396,
+        "meanChannelAbsoluteDiff": 1.0701
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-HOME/empty-catalog/web-desktop",
+      "batch": "b05",
+      "attempt": "b05",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "1aa2cad9c37773a71190e731d1dad472df9f4c2d0b92d62af79bd2cfa896baba",
+      "referenceWebpSha256": "50dff5073ff18d6f21e99ac48076803d72a55ba7ebb5fb5226c556b3a2d7c18d",
+      "dimensions": {
+        "current": [
+          1440,
+          2262
+        ],
+        "reference": [
+          1440,
+          2262
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2262
+        ],
+        "fractionAnyChannelOver20": 0.01741,
+        "meanChannelAbsoluteDiff": 1.2837
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-PRODUCT-DETAIL/low-stock/web-desktop",
+      "batch": "b06",
+      "attempt": "b06",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "1ff32adfadd5d6ca102573d222987b86519a57601d7d7f2245ebb9609ea122cd",
+      "referenceWebpSha256": "bd5cf799dc182d806f19214057e9562792b4b1743238725f2f15ab1be9db9862",
+      "dimensions": {
+        "current": [
+          1440,
+          2521
+        ],
+        "reference": [
+          1440,
+          2522
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2521
+        ],
+        "fractionAnyChannelOver20": 0.02944,
+        "meanChannelAbsoluteDiff": 2.8097
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-PRODUCT-DETAIL/out-of-stock/web-desktop",
+      "batch": "b06",
+      "attempt": "b06",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "ac022eb0b827990d922a7568de1a4e948490bd3496d05344912928a724c5ba4e",
+      "referenceWebpSha256": "5da06421d6f927a12c78e5866798c30d48bc99a8f8046cf61fd5afb8c9a8eae6",
+      "dimensions": {
+        "current": [
+          1440,
+          2030
+        ],
+        "reference": [
+          1440,
+          2032
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2030
+        ],
+        "fractionAnyChannelOver20": 0.02776,
+        "meanChannelAbsoluteDiff": 2.4126
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-PRODUCT-LIST/empty/web-desktop",
+      "batch": "b06",
+      "attempt": "b06",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "867afcc822bc46af60f2b91930f092db9dac5b03f470eed9a287030ce9fc5db6",
+      "referenceWebpSha256": "15db23891ddc2489f6c405a6783b548febea87f1a4bb75b07dfa1694630227e7",
+      "dimensions": {
+        "current": [
+          1440,
+          1436
+        ],
+        "reference": [
+          1440,
+          1465
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1436
+        ],
+        "fractionAnyChannelOver20": 0.05327,
+        "meanChannelAbsoluteDiff": 7.7938
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-AUTH-ACCOUNT-PROFILE/default/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "4387300b612a80b9c238fc94e70e7332e77deace1447118fe99afbb96759cb8b",
+      "referenceWebpSha256": "0d76d0508847d90cfb439307a2480eba26c71bab8e208671d84b6d8ad6b484b1",
+      "dimensions": {
+        "current": [
+          1440,
+          1536
+        ],
+        "reference": [
+          1440,
+          1536
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1536
+        ],
+        "fractionAnyChannelOver20": 0.0139,
+        "meanChannelAbsoluteDiff": 1.0442
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-AUTH-LOGIN/default/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "a135180699e16d230eeaca97458ba420372dc805408ce62966162e973ceba9a4",
+      "referenceWebpSha256": "cebe78a3697828540e518b6207dc2cf51318896f226cf2c808980e9b2e13a812",
+      "dimensions": {
+        "current": [
+          1440,
+          1354
+        ],
+        "reference": [
+          1440,
+          1354
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1354
+        ],
+        "fractionAnyChannelOver20": 0.01444,
+        "meanChannelAbsoluteDiff": 1.0736
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-AUTH-SIGNUP/default/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "1fc3204e019d24b880410eb30a2fdde51ae29a51ddbcf9d6ecabc77bdc6698ef",
+      "referenceWebpSha256": "c942452ad9adacfc3acc9bacd83545d5abd5d1261bbe6bf0fd135f8254c05e6a",
+      "dimensions": {
+        "current": [
+          1440,
+          1535
+        ],
+        "reference": [
+          1440,
+          1535
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1535
+        ],
+        "fractionAnyChannelOver20": 0.01358,
+        "meanChannelAbsoluteDiff": 0.9351
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-REVIEWS-EDITOR/default/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "ba4da6b5ff4b07b6af1f1845d4a689a0e424aeb271d2eac0f517d569d934a6da",
+      "referenceWebpSha256": "321851e6df4e4e1c74fde12898000aea59231d907197c5280d9cbdda0dfe5825",
+      "dimensions": {
+        "current": [
+          1440,
+          1597
+        ],
+        "reference": [
+          1440,
+          1599
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1597
+        ],
+        "fractionAnyChannelOver20": 0.02933,
+        "meanChannelAbsoluteDiff": 2.6368
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-REVIEWS-EDITOR/published/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "7e7eadfb25e6ba3833ff4dab5e5ba6350c922c6f8ab3e911461f5a243dc7edbb",
+      "referenceWebpSha256": "589ddd5a992535687b1e06c0746b2948b1dc908b0fe81c385d8c5feb2b646c69",
+      "dimensions": {
+        "current": [
+          1440,
+          1666
+        ],
+        "reference": [
+          1440,
+          1668
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1666
+        ],
+        "fractionAnyChannelOver20": 0.03201,
+        "meanChannelAbsoluteDiff": 2.9039
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-CART/default/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "fbcc40db3fbc2697e7ae7fe7819190b43723cac7cbeae7214af18dd3e1ff2290",
+      "referenceWebpSha256": "76a6729d7e54e70074a1f9b3893c5abdcbb870cffff81eacbe63cf24f067dacb",
+      "dimensions": {
+        "current": [
+          1440,
+          1196
+        ],
+        "reference": [
+          1440,
+          1198
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1196
+        ],
+        "fractionAnyChannelOver20": 0.03492,
+        "meanChannelAbsoluteDiff": 3.479
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-CART/invalid-items/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "a10655e558e9b0363e360766d989caae5597e7af1eb70d8517f7e9f4869c9863",
+      "referenceWebpSha256": "31dff39d39d22b996c1815d969ce78ed59dd0b2e6c36fcd17bf81f7ff0370bfe",
+      "dimensions": {
+        "current": [
+          1440,
+          2145
+        ],
+        "reference": [
+          1440,
+          2147
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2145
+        ],
+        "fractionAnyChannelOver20": 0.04355,
+        "meanChannelAbsoluteDiff": 3.4542
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-CATEGORY/default/web-desktop",
+      "batch": "b09",
+      "attempt": "b09",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "73cf8054af70435627a24859366e9f110aff0d6f3514c06c5a1c9acd78dea41e",
+      "referenceWebpSha256": "b735ecd3a7686c7ab5033efb7a1fd1c851df0e5e807e415cbb852e4d0db85d3a",
+      "dimensions": {
+        "current": [
+          1440,
+          1336
+        ],
+        "reference": [
+          1440,
+          1338
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1336
+        ],
+        "fractionAnyChannelOver20": 0.028,
+        "meanChannelAbsoluteDiff": 2.6621
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-HOME/default/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "d3ce0a1c4753e8e814b5f34da508b18f9eeb33af03a77073be3b883954e0433b",
+      "referenceWebpSha256": "fedb4347027a49fce7ff864dde9af10460cadbd0f5d00ec1099e9b798c4a1863",
+      "dimensions": {
+        "current": [
+          1440,
+          4605
+        ],
+        "reference": [
+          1440,
+          4605
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          4605
+        ],
+        "fractionAnyChannelOver20": 0.01112,
+        "meanChannelAbsoluteDiff": 0.9093
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-PRODUCT-LIST/default/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "67647f36fb74963c29ec54bdcf21cf87ceb1dc38b36cff4fe6cb7bf7c948e34d",
+      "referenceWebpSha256": "6ee11a5d0f30e89d2119b904bdcf9808aa3775568119d3798b102a18606c6306",
+      "dimensions": {
+        "current": [
+          1440,
+          1885
+        ],
+        "reference": [
+          1440,
+          1887
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1885
+        ],
+        "fractionAnyChannelOver20": 0.03245,
+        "meanChannelAbsoluteDiff": 3.0329
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-PRODUCT-LIST/many-products/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "510d0d27bc310a722e2143ab6c6993c804bbda25a443f7f5f749759a755043bc",
+      "referenceWebpSha256": "ce497bbf19f10a7e0122acec570e6239fd7e84787376bfb834f92b157a95940b",
+      "dimensions": {
+        "current": [
+          1440,
+          3624
+        ],
+        "reference": [
+          1440,
+          3626
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          3624
+        ],
+        "fractionAnyChannelOver20": 0.03128,
+        "meanChannelAbsoluteDiff": 3.0986
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-SEARCH/default/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "5719e44e8f921027c40ca8bba62e02e9f423b539f0306f33d404d0315bdb51ef",
+      "referenceWebpSha256": "d08c9c84e4f92b5e2cce6562b01dd96bb9ad991eae986ea10fed70c9ff20f1e2",
+      "dimensions": {
+        "current": [
+          1440,
+          2024
+        ],
+        "reference": [
+          1440,
+          2026
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          2024
+        ],
+        "fractionAnyChannelOver20": 0.03415,
+        "meanChannelAbsoluteDiff": 3.0641
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-STOREFRONT-SEARCH/no-results/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "2272be603fa66dfc9cc40a1282e585b981d546190806a87aba5899a95a1a6b59",
+      "referenceWebpSha256": "34139e1ef79af1a89199939e744e7bc232f6554ccedbd7523d24b14ce8900eff",
+      "dimensions": {
+        "current": [
+          1440,
+          1575
+        ],
+        "reference": [
+          1440,
+          1604
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1575
+        ],
+        "fractionAnyChannelOver20": 0.05535,
+        "meanChannelAbsoluteDiff": 7.616
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-SUPPORTING-COMMERCE/default/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "bd90b89911f0979e33b871323142ed6350f8cbda30b158b0eeb512c474d74558",
+      "referenceWebpSha256": "684bc999ec64d9c20f0ebb214ee22db94adde2c7eeacfbeb92e91dd031d08dd7",
+      "dimensions": {
+        "current": [
+          1440,
+          1184
+        ],
+        "reference": [
+          1440,
+          1184
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1184
+        ],
+        "fractionAnyChannelOver20": 0.01749,
+        "meanChannelAbsoluteDiff": 1.2352
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-SUPPORTING-GUIDE/default/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "8e4c53c81d1d946b6eb76a47fe5af940315a8b16f68dae70212015cd3768634b",
+      "referenceWebpSha256": "824f27ce94bb0e3a23c8303e63099288a3b6481e94ac7ca5536b2fd03f855dbb",
+      "dimensions": {
+        "current": [
+          1440,
+          1000
+        ],
+        "reference": [
+          1440,
+          1000
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1000
+        ],
+        "fractionAnyChannelOver20": 0.08818,
+        "meanChannelAbsoluteDiff": 15.5623
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-SUPPORTING-PRIVACY/default/web-desktop",
+      "batch": "b10",
+      "attempt": "b10",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "e6a66ec09c8717239a6b734de012cbf6310abfd18206319736407c1e4b3c0f6c",
+      "referenceWebpSha256": "c963af361656d4fd268d89b62ca7504bdcb11ff27a74db2bd8ebf26a07ebb9f5",
+      "dimensions": {
+        "current": [
+          1440,
+          1184
+        ],
+        "reference": [
+          1440,
+          1184
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1184
+        ],
+        "fractionAnyChannelOver20": 0.02013,
+        "meanChannelAbsoluteDiff": 1.487
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    },
+    {
+      "key": "SCREEN-SUPPORTING-TERMS/default/web-desktop",
+      "batch": "b11",
+      "attempt": "b11",
+      "capture": "CAPTURED",
+      "matchingOfficialCaptureKey": true,
+      "currentPngSha256": "fad92653bd922f00268e2a319da06eff3273d1f60c708dc9ad41e8eecf90994b",
+      "referenceWebpSha256": "91576a1a313f4cbf43adabf4066bdfabd2e506e96f569b1c5b970da4ae413041",
+      "dimensions": {
+        "current": [
+          1440,
+          1184
+        ],
+        "reference": [
+          1440,
+          1184
+        ]
+      },
+      "pixelDiagnostic": {
+        "sameEncodedWebp": false,
+        "overlap": [
+          1440,
+          1184
+        ],
+        "fractionAnyChannelOver20": 0.02082,
+        "meanChannelAbsoluteDiff": 1.4197
+      },
+      "semanticComparison": "REVIEW_SEPARATELY"
+    }
+  ]
+}
