@@ -1,0 +1,128 @@
+{
+  "baseline": {
+    "head": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+    "old_baseline": "383efc9107ef3d5f78c5659473277166c1bba2de",
+    "old_source_matches": true,
+    "catalog_size": 38,
+    "catalog_counts": {
+      "Product": 31,
+      "Supporting": 4,
+      "Boundary": 2,
+      "Test-only": 1
+    },
+    "android_applicable": 25,
+    "web_level": {
+      "〇": 37,
+      "Automation Web": 1
+    },
+    "spec_feature_files": 11,
+    "screen_action_bullets_not_same_as_old_items": 58,
+    "old_behavior_kind": {
+      "action": 172,
+      "state": 20,
+      "use_case": 16
+    },
+    "old_requirement_rows": 79,
+    "old_use_case_method_rows": 76,
+    "cumulative_id_duplicates": [],
+    "delta_files": {
+      "docs/spec": [
+        "docs/spec/assets/screens/SCREEN-CHECKOUT-ADDRESS/default/android.webp",
+        "docs/spec/features/checkout-and-payment.md"
+      ],
+      "app": [],
+      "src/application/use-cases": [
+        "src/application/use-cases/account-use-cases.ts",
+        "src/application/use-cases/admin-master-use-cases.ts",
+        "src/application/use-cases/admin-operations-use-cases.ts",
+        "src/application/use-cases/admin-product-use-cases.ts",
+        "src/application/use-cases/checkout-order-use-cases.ts",
+        "src/application/use-cases/review-user-use-cases.ts"
+      ],
+      "src/presentation": [
+        "src/presentation/native/native-purchase-screens.tsx",
+        "src/presentation/native/native-screens.tsx",
+        "src/presentation/pages/cart-page.tsx",
+        "src/presentation/pages/checkout-order-pages.tsx",
+        "src/presentation/pages/review-user-pages.tsx"
+      ],
+      "src/infrastructure": [
+        "src/infrastructure/database/dexie/basic-repositories.ts",
+        "src/infrastructure/database/dexie/cart-checkout-repositories.ts",
+        "src/infrastructure/database/dexie/product-repositories.ts",
+        "src/infrastructure/database/dexie/transaction-runner.ts",
+        "src/infrastructure/database/sqlite/native-customer-application-repositories.ts"
+      ],
+      "src/seeds": [],
+      "src/test-controls": [],
+      "e2e/web": [
+        "e2e/web/ai-assisted-qa-course.spec.ts",
+        "e2e/web/phase1-required.spec.ts",
+        "e2e/web/pr219-cross-role-lifecycle.spec.ts",
+        "e2e/web/ui-ux-improvements.spec.ts"
+      ],
+      "maestro": [
+        "maestro/native-payment-retry.yaml",
+        "maestro/native-purchase.yaml",
+        "maestro/native-session-checkout-restart.yaml"
+      ]
+    },
+    "catalog_screens_with_no_old_screen_action": [],
+    "old_actions_in_edited_formal_spec": 34,
+    "old_layer_task_extra": {
+      "storefront_filter_900_source": "e2e/web/mobile-boundary.spec.ts tests 1024/390; 899/900 not tested",
+      "docs_smoke_not_product_coverage": 4,
+      "native_iOS_runtime": "out of formal build-only scope"
+    }
+  },
+  "canonical_spec_validation": {
+    "specFeatures": 11,
+    "normativeBR": 23,
+    "normativeAC": 23,
+    "matrixScreens": 38,
+    "matrixScreenClass": {
+      "Product": 31,
+      "Supporting": 4,
+      "Boundary": 2,
+      "Test-only": 1
+    },
+    "matrixAndroid": {
+      "〇": 25,
+      "×": 13
+    },
+    "matrixWeb": {
+      "〇": 37,
+      "Automation Web": 1
+    },
+    "matrixStates": 58,
+    "visualRequirement": {
+      "required": 56,
+      "not-applicable": 2
+    },
+    "visualRequiredPairs": {
+      "web-desktop": 55,
+      "android": 25,
+      "web-tablet": 12,
+      "web-mobile": 1,
+      "web-small-mobile": 1
+    },
+    "visualRequiredOrSharedPairs": {
+      "web-desktop": 55,
+      "android": 25,
+      "web-tablet": 12,
+      "web-mobile": 1,
+      "web-small-mobile": 1
+    },
+    "visualStructureIssueCount": 0,
+    "markdownSpecIssueCount": 0
+  },
+  "interpretation": [
+    "正式な画面・状態・必須視覚の母集団。機能・役割・環境の実行件数と同一視しない。",
+    "旧台帳は歴史上の設計候補。旧版の動作数を現行製品の合否や状態数へ流用しない。",
+    "現行版では checkout の正式変更を照合し、以外のアプリ層・データ層・レビュー表示変更もテスト波及に含める。",
+    "Playwright Chromium代表22画面のaxeには必須視覚の対象外である自動化専用テスト制御1画面を含む。アプリ本対象21画面、実行観測してもWCAGやスクリーンリーダー実機を証明しない。",
+    "スマートフォン/タブレット幅と900pxフィルタの実装上の閾値は別で扱う。既存テスト名に900pxとあっても実測1024/390を899/900合格としない。",
+    "Firefox/WebKit の既存5件は製品画面1件と仕様・教材サイト4件。合計を全機能クロスブラウザ受入率として扱わない。",
+    "管理の1023/1024、顧客カタログ767/768、キーボード検索フォーカスの追加実行は代表横断範囲。"
+  ]
+}
