@@ -1,0 +1,154 @@
+{
+  "metrics": [
+    {
+      "axis": "traceability",
+      "metric_id": "selected-e2e-plan-identity-trace",
+      "unit": "ratio",
+      "direction": "higher_is_better",
+      "definition_version": "1",
+      "value": 1.0,
+      "numerator": 9,
+      "denominator": 9,
+      "source_refs": [
+        {
+          "ref": "execution-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475"
+        },
+        {
+          "ref": "reporting-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:a78bdcbf2fd490c0c095d1c863488b93b1365b3433457a54a1ce906f0a1d1be1"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "scenario-shop-purchase-qa",
+        "environment_ref": "dedicated-local-automation",
+        "population_ref": "selected-e2e-plan-identity-trace"
+      }
+    },
+    {
+      "axis": "quality",
+      "metric_id": "browser-selected-pass",
+      "unit": "ratio",
+      "direction": "higher_is_better",
+      "definition_version": "1",
+      "value": 1.0,
+      "numerator": 9,
+      "denominator": 9,
+      "source_refs": [
+        {
+          "ref": "execution-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "scenario-shop-purchase-qa",
+        "environment_ref": "dedicated-local-automation",
+        "population_ref": "browser-selected-pass"
+      }
+    },
+    {
+      "axis": "quality",
+      "metric_id": "vitest-selected-pass",
+      "unit": "ratio",
+      "direction": "higher_is_better",
+      "definition_version": "1",
+      "value": 1.0,
+      "numerator": 33,
+      "denominator": 33,
+      "source_refs": [
+        {
+          "ref": "execution-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "scenario-shop-purchase-qa",
+        "environment_ref": "dedicated-local-automation",
+        "population_ref": "vitest-selected-pass"
+      }
+    },
+    {
+      "axis": "efficiency",
+      "metric_id": "browser-run-elapsed",
+      "unit": "seconds",
+      "direction": "lower_is_better",
+      "definition_version": "1",
+      "value": 35.0,
+      "numerator": null,
+      "denominator": null,
+      "source_refs": [
+        {
+          "ref": "execution-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "scenario-shop-purchase-qa",
+        "environment_ref": "dedicated-local-automation",
+        "population_ref": "browser-run-elapsed"
+      }
+    },
+    {
+      "axis": "process",
+      "metric_id": "cleanup-owned-server",
+      "unit": "ratio",
+      "direction": "higher_is_better",
+      "definition_version": "1",
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1,
+      "source_refs": [
+        {
+          "ref": "execution-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "scenario-shop-purchase-qa",
+        "environment_ref": "dedicated-local-automation",
+        "population_ref": "cleanup-owned-server"
+      }
+    },
+    {
+      "axis": "reusability",
+      "metric_id": "reuse-existing-browser-spec",
+      "unit": "ratio",
+      "direction": "higher_is_better",
+      "definition_version": "1",
+      "value": 0.7777777777777778,
+      "numerator": 7,
+      "denominator": 9,
+      "source_refs": [
+        {
+          "ref": "execution-recheck.json",
+          "revision": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+          "content_hash": "sha256:172776acd2ae13e79b09bc83ff5da1dd7825966e9fe3f0518077dc000d26d475"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "scenario-shop-purchase-qa",
+        "environment_ref": "dedicated-local-automation",
+        "population_ref": "reuse-existing-browser-spec"
+      }
+    },
+    {
+      "axis": "reusability",
+      "metric_id": "other-project-reuse",
+      "direction": "higher_is_better",
+      "unmeasured_reason": "他案件の採用・再実行は未測定。"
+    },
+    {
+      "axis": "efficiency",
+      "metric_id": "human-time-saved",
+      "direction": "higher_is_better",
+      "unmeasured_reason": "同条件の手動時間を測定していない。"
+    }
+  ],
+  "claims": []
+}

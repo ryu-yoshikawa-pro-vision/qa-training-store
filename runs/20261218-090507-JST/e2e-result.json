@@ -1,0 +1,251 @@
+{
+  "training_sha": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+  "skills_sha": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+  "project": "chromium",
+  "origin": "http://127.0.0.1:18137",
+  "isolated_side_effect_limits": {
+    "browser_contexts": 7,
+    "scenario_reset_calls": 8,
+    "synthetic_shipping_address_creations": 2,
+    "test_payment_actions": 3,
+    "real_payments": 0
+  },
+  "run": {
+    "fullResultStatus": "passed",
+    "cliExitCode": 0,
+    "globalErrorCount": 0,
+    "runStartedUTC": "2026-12-18T00:09:34Z",
+    "runFinishedUTC": "2026-12-18T00:09:59Z",
+    "localServerCleanup": "success",
+    "trackedSourceChanges": 0,
+    "nativeReporterSHA256": "864bd19e4545dfced1c8a299cd45bc6af14472f552c3f7edd0b28befcdfc6af3",
+    "primaryTargets": 7,
+    "resolvedCases": 7,
+    "startedCases": 7,
+    "attemptCount": 7,
+    "passedCases": 7
+  },
+  "cases": [
+    {
+      "logical": "01",
+      "file": "phase1-required.spec.ts",
+      "title": "01 Guestの商品検索・Filter・商品詳細・Cart追加",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 2675,
+          "errorCount": 0
+        }
+      ]
+    },
+    {
+      "logical": "02",
+      "file": "phase1-required.spec.ts",
+      "title": "02 Guest Cartの数量変更・削除・上限拒否",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 3203,
+          "errorCount": 0
+        }
+      ]
+    },
+    {
+      "logical": "03",
+      "file": "phase1-required.spec.ts",
+      "title": "03 LoginとGuest Cart統合結果",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 2515,
+          "errorCount": 0
+        }
+      ]
+    },
+    {
+      "logical": "04",
+      "file": "phase1-required.spec.ts",
+      "title": "04 customerのCheckout・TEST-SUCCESS購入",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 3095,
+          "errorCount": 0
+        }
+      ]
+    },
+    {
+      "logical": "05",
+      "file": "phase1-required.spec.ts",
+      "title": "05 明確なPayment失敗・Order詳細から再試行",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 4131,
+          "errorCount": 0
+        }
+      ]
+    },
+    {
+      "logical": "06",
+      "file": "phase1-required.spec.ts",
+      "title": "06 価格・在庫・Rank変更でCheckout再確認",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 2971,
+          "errorCount": 0
+        }
+      ]
+    },
+    {
+      "logical": "07",
+      "file": "phase1-required.spec.ts",
+      "title": "07 Order一覧・詳細・処理中Route再読込",
+      "project": "chromium",
+      "repeatEachIndex": 0,
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration": 1993,
+          "errorCount": 0
+        }
+      ]
+    }
+  ],
+  "priorRun": {
+    "runStartedUTC": "2026-12-18T00:09:09Z",
+    "runFinishedUTC": "2026-12-18T00:09:18Z",
+    "fullResultStatus": "failed",
+    "cliExitCode": 1,
+    "nativeReporterSHA256": "1ac8ffe8e1222c8597b014d5f84cfd2a8ed94976d009ab02b33d306560bb8153",
+    "reason": "Playwright FFmpegが存在せず、全件がページ初期化で停止。業務操作は未到達。",
+    "localServerCleanup": "success",
+    "cases": [
+      {
+        "logical": "01",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 141,
+            "errorCount": 1
+          }
+        ]
+      },
+      {
+        "logical": "02",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 57,
+            "errorCount": 1
+          }
+        ]
+      },
+      {
+        "logical": "03",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 102,
+            "errorCount": 1
+          }
+        ]
+      },
+      {
+        "logical": "04",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 59,
+            "errorCount": 1
+          }
+        ]
+      },
+      {
+        "logical": "05",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 66,
+            "errorCount": 1
+          }
+        ]
+      },
+      {
+        "logical": "06",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 64,
+            "errorCount": 1
+          }
+        ]
+      },
+      {
+        "logical": "07",
+        "outcome": "unexpected",
+        "expectedStatus": "passed",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration": 104,
+            "errorCount": 1
+          }
+        ]
+      }
+    ]
+  }
+}

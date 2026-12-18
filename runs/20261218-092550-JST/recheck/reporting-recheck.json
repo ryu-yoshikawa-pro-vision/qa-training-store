@@ -1,0 +1,733 @@
+{
+  "input": {
+    "plan": {
+      "plan_ref": "purchase-qa-selected-plan",
+      "plan_revision": "sha256:c3f16bd8d0f2a365c0887b0ea5bbe8dd42ede84f8ade01f26ff5df54c84c34c9",
+      "approval_state": "draft",
+      "scope_ref": "scenario-shop-purchase-qa",
+      "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+      "environment_ref": "local",
+      "period": {
+        "from": "2026-12-18T01:30:23Z",
+        "to": "2026-12-18T01:33:13Z"
+      },
+      "planned_sources": [
+        {
+          "source_id": "browser",
+          "owner_skill": "e2e-test-execution",
+          "kind": "e2e",
+          "unit": "resolved_primary_testcase",
+          "expected_refs": [
+            "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-08 quantity at U-1, U and U+1",
+            "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-09 quantity at U-1, U and U+1",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込"
+          ],
+          "no_target_confirmed": false,
+          "environment_ref": "local-automation-chromium"
+        },
+        {
+          "source_id": "integration",
+          "owner_skill": "testware-execution",
+          "kind": "component",
+          "unit": "test",
+          "expected_refs": [
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects unsupported payment methods without advancing the checkout session",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > starts, resumes, replaces, and rejects a cart version changed after start",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > refuses the payment step until a shipping address is saved",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > refuses a stale Cart on the payment step without changing the chosen method",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > revalidates checkout address text limits at the Application boundary",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects incomplete checkout addresses and preserves the session",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects invalid checkout postal and phone characters without changing a saved snapshot",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a Cart version change immediately before the address repository save",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a Cart version change immediately before the payment repository save",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > normalizes checkout address input before persisting the snapshot",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-DECLINED deterministically without decrementing inventory",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-INSUFFICIENT deterministically without decrementing inventory",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-AUTH-FAILED deterministically without decrementing inventory",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > turns a post-submit stock change into the fourth explicit failure",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > finalizes one payment and one stock deduction for overlapping resume calls",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates a fresh attempt on retry and stores one result-clock value everywhere",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects an unsupported runtime retry method without changing order or payment state",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a stale cart version on confirmation and order creation without mutation",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a stale product price on confirmation and order creation without mutation",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects checkout and order creation after a purchase-limit reduction without state changes",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > does not create an order when price or rank revalidation fails",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > creates the first guest cart without requiring a parent version",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > uses a new generated ID when an existing user cart is no longer active",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > uses a new generated ID when an existing guest cart is abandoned",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > rejects stock or purchase-limit overflow without changing versions",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > blocks a stored cart line after its purchase limit is reduced without altering versions",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > accepts a price change using every item version and touches the parent once",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > rejects price acceptance when the current quantity exceeds stock without changing versions",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > forbids management roles from cart access"
+          ],
+          "no_target_confirmed": false,
+          "environment_ref": "local-vitest-integration"
+        }
+      ],
+      "exit_criteria": [
+        {
+          "criterion_id": "browser-executed",
+          "metric": "executed_rate",
+          "operator": "==",
+          "threshold": 1,
+          "source_ids": [
+            "browser"
+          ]
+        },
+        {
+          "criterion_id": "integration-executed",
+          "metric": "executed_rate",
+          "operator": "==",
+          "threshold": 1,
+          "source_ids": [
+            "integration"
+          ]
+        }
+      ]
+    },
+    "retrievals": [
+      {
+        "source_id": "browser",
+        "status": "complete",
+        "pagination_complete": true,
+        "permission_ok": true,
+        "source_revision": "sha256:f3edda505184f2f1d165916bb53b5a7a2f74a95861e11b7c87b0c3cf196cc9de",
+        "retrieved_at": "2026-12-18T01:33:13Z",
+        "records": [
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-08 quantity at U-1, U and U+1",
+            "unit_ref": "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-08 quantity at U-1, U and U+1",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-09 quantity at U-1, U and U+1",
+            "unit_ref": "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-09 quantity at U-1, U and U+1",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T01:33:13Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          }
+        ]
+      },
+      {
+        "source_id": "integration",
+        "status": "complete",
+        "pagination_complete": true,
+        "permission_ok": true,
+        "source_revision": "sha256:09e503ed5a3fd61091434928eef6c18dc14223d9c3468ab7e9b35cc2f2238bd3",
+        "retrieved_at": "2026-12-18T01:33:13Z",
+        "records": [
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > creates the first guest cart without requiring a parent version",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > creates the first guest cart without requiring a parent version",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > uses a new generated ID when an existing user cart is no longer active",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > uses a new generated ID when an existing user cart is no longer active",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > uses a new generated ID when an existing guest cart is abandoned",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > uses a new generated ID when an existing guest cart is abandoned",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > rejects stock or purchase-limit overflow without changing versions",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > rejects stock or purchase-limit overflow without changing versions",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > blocks a stored cart line after its purchase limit is reduced without altering versions",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > blocks a stored cart line after its purchase limit is reduced without altering versions",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > accepts a price change using every item version and touches the parent once",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > accepts a price change using every item version and touches the parent once",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > rejects price acceptance when the current quantity exceeds stock without changing versions",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > rejects price acceptance when the current quantity exceeds stock without changing versions",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > forbids management roles from cart access",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > forbids management roles from cart access",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects unsupported payment methods without advancing the checkout session",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects unsupported payment methods without advancing the checkout session",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > starts, resumes, replaces, and rejects a cart version changed after start",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > starts, resumes, replaces, and rejects a cart version changed after start",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > refuses the payment step until a shipping address is saved",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > refuses the payment step until a shipping address is saved",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > refuses a stale Cart on the payment step without changing the chosen method",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > refuses a stale Cart on the payment step without changing the chosen method",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > revalidates checkout address text limits at the Application boundary",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > revalidates checkout address text limits at the Application boundary",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects incomplete checkout addresses and preserves the session",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects incomplete checkout addresses and preserves the session",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects invalid checkout postal and phone characters without changing a saved snapshot",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects invalid checkout postal and phone characters without changing a saved snapshot",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a Cart version change immediately before the address repository save",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a Cart version change immediately before the address repository save",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a Cart version change immediately before the payment repository save",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a Cart version change immediately before the payment repository save",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > normalizes checkout address input before persisting the snapshot",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > normalizes checkout address input before persisting the snapshot",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-DECLINED deterministically without decrementing inventory",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-DECLINED deterministically without decrementing inventory",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-INSUFFICIENT deterministically without decrementing inventory",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-INSUFFICIENT deterministically without decrementing inventory",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-AUTH-FAILED deterministically without decrementing inventory",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > handles TEST-AUTH-FAILED deterministically without decrementing inventory",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > turns a post-submit stock change into the fourth explicit failure",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > turns a post-submit stock change into the fourth explicit failure",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > finalizes one payment and one stock deduction for overlapping resume calls",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > finalizes one payment and one stock deduction for overlapping resume calls",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates a fresh attempt on retry and stores one result-clock value everywhere",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates a fresh attempt on retry and stores one result-clock value everywhere",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects an unsupported runtime retry method without changing order or payment state",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects an unsupported runtime retry method without changing order or payment state",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a stale cart version on confirmation and order creation without mutation",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a stale cart version on confirmation and order creation without mutation",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a stale product price on confirmation and order creation without mutation",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects a stale product price on confirmation and order creation without mutation",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects checkout and order creation after a purchase-limit reduction without state changes",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > rejects checkout and order creation after a purchase-limit reduction without state changes",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > does not create an order when price or rank revalidation fails",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > does not create an order when price or rank revalidation fails",
+            "unit": "test",
+            "state": "PASS",
+            "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T01:32:17Z",
+            "result_finalized": true,
+            "cleanup_status": "対象なし"
+          }
+        ]
+      }
+    ],
+    "current_source_revisions": {
+      "browser": "sha256:f3edda505184f2f1d165916bb53b5a7a2f74a95861e11b7c87b0c3cf196cc9de",
+      "integration": "sha256:09e503ed5a3fd61091434928eef6c18dc14223d9c3468ab7e9b35cc2f2238bd3"
+    },
+    "current_plan_revision": "sha256:c3f16bd8d0f2a365c0887b0ea5bbe8dd42ede84f8ade01f26ff5df54c84c34c9",
+    "defects": []
+  },
+  "snapshot": {
+    "snapshot_ref": "RPT-9c2868248ecc444c728b37bbef0a0676292816f8",
+    "artifact_type": "report_snapshot",
+    "schema_version": "1",
+    "population_basis": "planned",
+    "plan_currentness": "current",
+    "period": {
+      "from": "2026-12-18T01:30:23Z",
+      "to": "2026-12-18T01:33:13Z"
+    },
+    "plan_ref": "purchase-qa-selected-plan",
+    "plan_revision": "sha256:c3f16bd8d0f2a365c0887b0ea5bbe8dd42ede84f8ade01f26ff5df54c84c34c9",
+    "plan_approval_state": "draft",
+    "scope_ref": "scenario-shop-purchase-qa",
+    "build_ref": "c508253aaccabbd24e403c0945f47ed8a1766cfe",
+    "sources": [
+      {
+        "source_id": "browser",
+        "owner_skill": "e2e-test-execution",
+        "kind": "e2e",
+        "unit": "resolved_primary_testcase",
+        "planned_total": 9,
+        "retrieved_total": 9,
+        "unretrieved": 0,
+        "missing_unit_refs": [],
+        "unplanned_unit_refs": [],
+        "conflicting_unit_refs": [],
+        "records_digest": "7a3e6968b12d15b01e6f374809a5255cc42cb7cb5a80e1e517decf07fdc4a79a",
+        "excluded": [],
+        "counts": {
+          "PASS": 9
+        },
+        "source_revision": "sha256:f3edda505184f2f1d165916bb53b5a7a2f74a95861e11b7c87b0c3cf196cc9de",
+        "retrieved_at": "2026-12-18T01:33:13Z",
+        "empty_set": "not_empty",
+        "closure": {
+          "population_complete": true,
+          "source_current": true,
+          "results_observable": true,
+          "cleanup_closed": true
+        },
+        "complete": true,
+        "issues": [],
+        "pass_rate": 1.0,
+        "executed_rate": 1.0,
+        "unexecuted": 0,
+        "pass_rate_basis": "planned_population",
+        "retrieved_only_pass_rate": 1.0
+      },
+      {
+        "source_id": "integration",
+        "owner_skill": "testware-execution",
+        "kind": "component",
+        "unit": "test",
+        "planned_total": 33,
+        "retrieved_total": 33,
+        "unretrieved": 0,
+        "missing_unit_refs": [],
+        "unplanned_unit_refs": [],
+        "conflicting_unit_refs": [],
+        "records_digest": "6d44e68791f45fda6de850063c257aba3bcdfa60522005a3782fabcde9d0e6e2",
+        "excluded": [],
+        "counts": {
+          "PASS": 33
+        },
+        "source_revision": "sha256:09e503ed5a3fd61091434928eef6c18dc14223d9c3468ab7e9b35cc2f2238bd3",
+        "retrieved_at": "2026-12-18T01:33:13Z",
+        "empty_set": "not_empty",
+        "closure": {
+          "population_complete": true,
+          "source_current": true,
+          "results_observable": true,
+          "cleanup_closed": true
+        },
+        "complete": true,
+        "issues": [],
+        "pass_rate": 1.0,
+        "executed_rate": 1.0,
+        "unexecuted": 0,
+        "pass_rate_basis": "planned_population",
+        "retrieved_only_pass_rate": 1.0
+      }
+    ],
+    "unplanned_retrieved_sources": [],
+    "by_unit": {
+      "resolved_primary_testcase": {
+        "planned": 9,
+        "PASS": 9,
+        "FAIL": 0,
+        "complete": true,
+        "source_ids": [
+          "browser"
+        ],
+        "pass_rate": 1.0
+      },
+      "test": {
+        "planned": 33,
+        "PASS": 33,
+        "FAIL": 0,
+        "complete": true,
+        "source_ids": [
+          "integration"
+        ],
+        "pass_rate": 1.0
+      }
+    },
+    "overall": {
+      "complete": true,
+      "population_known": true,
+      "pass_rate": null,
+      "pass_rate_note": "units_are_never_summed_see_by_unit"
+    },
+    "exit_criteria": [
+      {
+        "criterion_id": "browser-executed",
+        "status": "satisfied",
+        "value": 1.0,
+        "metric": "executed_rate",
+        "source_ids": [
+          "browser"
+        ]
+      },
+      {
+        "criterion_id": "integration-executed",
+        "status": "satisfied",
+        "value": 1.0,
+        "metric": "executed_rate",
+        "source_ids": [
+          "integration"
+        ]
+      }
+    ],
+    "exit_judgement": "undetermined",
+    "defect_projection": {
+      "count": 0,
+      "issue_refs": [],
+      "read_only": true
+    },
+    "release_decision": "not_determined_by_this_skill",
+    "issues": [
+      "plan_not_approved"
+    ]
+  }
+}

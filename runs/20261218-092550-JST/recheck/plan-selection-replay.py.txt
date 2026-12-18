@@ -1,0 +1,310 @@
+import copy
+import hashlib
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import UUID, uuid5
+B=Path(__file__).resolve().parent
+S=Path(sys.argv[1]).resolve()
+R=Path(sys.argv[2]).resolve()
+OUT=Path(sys.argv[3]).resolve(); OUT.mkdir(parents=True,exist_ok=True)
+T=B/"training"
+sys.path.insert(0,str(S/"skills/qa-workflow/scripts"))
+import owner_verifiers as ov
+import runtime_contract as workflow_contract
+rev=subprocess.check_output(["git","rev-parse","HEAD"],cwd=T,text=True).strip()
+assert rev=="6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+scope="scope:scenario-shop-purchase-local-qa"
+qaref="artifact:qra-scenario-shop-purchase"
+archref="artifact:arch-scenario-shop-purchase"
+qaowner="test-requirements-analysis"; archowner="test-architecture-design"; management="test-management"; selection="e2e-test-selection"
+specs=["storefront","cart","checkout-and-payment","orders"]
+def canon(v): return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
+def sha(x): return hashlib.sha256(x.encode() if isinstance(x,str) else x).hexdigest()
+def save(n,d): (OUT/(n+".json")).write_text(json.dumps(d,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+def saved(n,d):
+    p=OUT/(n+".json");p.write_text(canon(d)); got=p.read_text()
+    assert canon(json.loads(got))==got and json.loads(got)==d
+    return got
+def call(skill,script,tag,v):
+    p=subprocess.run([sys.executable,"-B",str(S/"skills"/skill/"scripts"/(script+".py"))],
+        input=canon(v).encode(),capture_output=True,cwd=S,check=True)
+    if p.stderr: raise ValueError(p.stderr.decode())
+    d=json.loads(p.stdout);save(tag,d);return d
+def refs(rows):
+    return [{k:r[k] for k in ("owner","scope","artifact_ref","revision","content_hash")} for r in rows]
+def owner(skill,ref,evidence,tag=None):
+    args=dict(skill=skill,target=ref,execution_range=None,input_mode="artifact",
+        normalized_input=dict(owner_verification=evidence),current_structure_state=None)
+    save((tag or skill)+"-scope-for-owner",args)
+    result=ov.verify(skill,args)
+    save((tag or skill)+"-owner",result); return result
+def verify_f(skill,script,packet,readback,current,tag=None,**extras):
+    label=tag or skill
+    text=saved(label+"-packet",packet)
+    readback=dict(owner=skill,scope=scope,artifact_ref=packet["artifact_ref"],content_hash=sha(text),**readback)
+    vst=call(skill,script,label+"-validate",dict(operation="validate",artifact=packet))
+    vrb=call(skill,script,label+"-readback",dict(operation="validate_readback",candidate_artifact=packet,readback=readback))
+    imp=call(skill,script,label+"-impact",dict(operation="impact",artifact=packet,current_source_refs=current))
+    req=dict(operation="completion_check",artifact=packet,**extras)
+    if skill!=management: req["current_source_refs"]=current
+    c=call(skill,script,label+"-completion",req)
+    e=dict(stored_content=text,readback=readback,current_source_refs=current,**extras)
+    o=owner(skill,packet["artifact_ref"],e,tag=label)
+    print(skill, "validate",vst.get("valid"),vst.get("issues"),"readback",vrb.get("valid"),vrb.get("issues"),
+          "impact",imp.get("status"), "complete",c.get("complete"), [i.get("code") for i in c.get("issues",[])], "owner",o.get("status"),o.get("reason"),flush=True)
+    return dict(valid=vst.get("valid"),readback_valid=vrb.get("valid"),currentness=imp.get("status"),
+                complete=c.get("complete"),issues=[i.get("code") for i in c.get("issues",[])],
+                status=o.get("status"),owner_reason=o.get("reason"),open=c.get("open"),counts=c.get("counts"))
+def gitfile(path):
+    b1=subprocess.check_output(["git","show",f"{rev}:{path}"],cwd=T)
+    assert b1==(T/path).read_bytes()
+    return b1
+docs=[f"docs/spec/features/{s}.md" for s in specs]
+def dref(i): return f"https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/{rev}/{docs[i]}"
+sources=[dict(owner="spec-analysis",scope=scope,artifact_ref=dref(i),revision=rev,
+            content_hash=sha(gitfile(docs[i])),acquisition="取得済",unacquired_reason=None) for i in range(4)]
+analysis_json=(R/"analysis_entities-result.json").read_bytes()
+case_json=(R/"case_structure-result.json").read_bytes()
+analysis_source=dict(owner="test-analysis",scope=scope,artifact_ref="artifact:ta-scenario-shop-purchase",
+             revision=sha(analysis_json),content_hash=sha(analysis_json))
+q= dict(schema="test-requirements-analysis-v1",owner=qaowner,artifact_ref=qaref,revision=1,scope=scope,
+    target_period="Scenario Shop 固定版・ローカル購入フローの再QA",
+    status="草案",approval=dict(state="未承認",not_required_reason=None,record=None),
+    sources=[*sources,{**analysis_source,"acquisition":"取得済","unacquired_reason":None}],
+    purpose=dict(qa_purpose="Scenario Shopの代表購入経路を仕様から実行結果まで追跡可能にする",
+      in_scope=["ゲストの商品発見・カートと会員への統合、注文とモック決済、注文参照","購入上限と在庫上限のUI境界および購入統合テスト"],
+      out_of_scope=["本番リリース・実決済、全ブラウザ、ネイティブ、上限99が単独支配するケース"],
+      quality_goals=["業務フローの整合性と異常時の状態保持","選択集合と結果の照合、環境の後処理"],
+      success_conditions=["準備した固定ケースを操作し、結果・残件を記録する"],
+      basis=[dref(i) for i in range(4)]),
+    requirements=[dict(requirement_id="QAR-001",statement="代表購入フローを実ブラウザと独立した統合テストで確認する",
+      priority="高",source_ref=dref(1),source_revision=rev,basis="依頼範囲と現行カート・決済仕様",requester="ローカルQA依頼者",
+      scope=scope,state="合意済み",open_item_id=None)],
+    open_items=[],downstream=[],history=[dict(revision=1,replaces_ref=None,replaces_revision=None,
+       change_reason="Scenario Shop 購入QAの草案",impact_scope=[scope],rechecks=[])])
+RESULT={}
+RESULT[qaowner]=verify_f(qaowner,"qa_requirement_runtime",q,{},refs(q["sources"]))
+qrbytes=(OUT/(qaowner+"-packet.json")).read_bytes()
+qs=dict(source_id="SRC-001",role="qa_requirement",owner=qaowner,scope=scope,artifact_ref=qaref,
+    revision="1",content_hash=sha(qrbytes),acquisition="取得済",approval_state="未承認",approval_evidence_ref=None,local_id="QAR-001")
+ars=dict(source_id="SRC-002",role="test_analysis",**analysis_source,acquisition="取得済",approval_state="不要",approval_evidence_ref=None,local_id=None)
+qident=qaref+"#QAR-001@1"
+assignment=[]
+priority=[]
+for i,(target,level,reason,test,runner,data) in enumerate([
+    ("item:browser-purchase","システム","主要経路の画面・状態・異常後復帰を業務単位で確認","業務フローと境界検証","Playwright / Chromium","固定シードと合成配送先"),
+    ("item:purchase-integration","別レベル","ブラウザでは観測しにくい注文・在庫副作用を合成データで確認","注文・在庫の整合性","Vitest","合成注文データ"),
+],1):
+    assignment.append(dict(assignment_id=f"ARCH-{i:03d}",target_ref=target,target_kind="test_item",
+       qa_requirement_ref=qident,level=level,test_type=test,method="自動実行",verification_responsibility="ローカルQA",
+       environment="ローカルautomation",data=data,runner_tool=runner,automation="自動",measurement=reason,
+       selection_basis="test-analysis既定値" if i==1 else "QA専門判断",
+       selection_reason=None if i==1 else reason,basis_source_ids=["SRC-002"],source_ids=["SRC-001","SRC-002"],
+       approval_id=None,disposition="未承認案",readiness="準備済み",exclusion_reason=None,downstream_refs=[]))
+    priority.append(dict(target_ref=target,explicit_levels=[],approved_levels=[],default_levels=[level] if i==1 else [],
+      specialist_levels=[] if i==1 else [level],specialist_reason=None if i==1 else reason,
+      levels=[level],decision="test-analysis既定値" if i==1 else "QA専門判断",conflict_resolution=None))
+arc=dict(schema="test-architecture-v2",owner=archowner,artifact_ref=archref,scope=scope,sources=[qs,ars],
+    assignments=assignment,level_priority=priority,change_impacts=[],constraints=[],open_items=[],
+    requirement_coverage=[dict(qa_requirement_ref=qident,coverage="割当済み",assignment_ids=[a["assignment_id"] for a in assignment],exclusion_reason=None)])
+arc["content_fingerprint"]=sha(canon(arc))
+RESULT[archowner]=verify_f(archowner,"architecture_runtime",arc,{},refs(arc["sources"]),approval_evidence=[])
+
+selection_ref="E2ESEL-001"
+section_rows=[
+    ("PUR-TC-01",0,"商品発見と商品詳細は購入開始の中核で、検索条件の反復検証価値が高い"),
+    ("PUR-TC-02",1,"カートの数量更新と削除は購入可否を直接左右する"),
+    ("PUR-TC-03",1,"ゲストから会員に移るときに商品選択が失われるリスクがある"),
+    ("PUR-TC-04",2,"一般会員の正常購入は主要な業務価値を満たす"),
+    ("PUR-TC-05",2,"決済拒否と再試行は重要な異常からの復帰経路"),
+    ("PUR-TC-06",2,"古い価格や版のまま確定しないことは注文の整合性に不可欠"),
+    ("PUR-TC-07",3,"注文参照と再読込後の復帰は利用者による購入状態確認に必要"),
+    ("PUR-TC-08",1,"購入制限が最小になる境界の退行で不正な注文数量を許可し得る"),
+    ("PUR-TC-09",1,"在庫制限が最小になる境界は購入制限の場合と別の業務リスクを持つ"),
+    ("limit-99-alone",1,"優先した購入・在庫制限の境界と別母集団のため、本反復回帰から切り分けた"),
+    ("stale-full-matrix-ui",2,"この反復は代表異常のみ。全確認条件は設計を保持し実画面の実行と区別する"),
+]
+s=dict(schema_version="e2e-selection-v1",selection_ref=selection_ref,revision=1,
+       change_reason="固定版Scenario Shopの購入経路を業務価値とリスクで選定",
+       scope_refs=sorted(dref(i) for i in range(4)),automation_goal="代表購入フローと数量境界の反復回帰",
+       population_complete=True,source_refs=[dict(ref=ref,revision=rev,currentness="current") for ref in sorted(dref(i) for i in range(4))],
+       candidates=[dict(candidate_id=f"E2E-CAND-{i:03d}",candidate_key=key.casefold(),source_refs=[dref(idx)],
+                decision="selected" if i<=9 else "not_selected",rationale=why) for i,(key,idx,why) in enumerate(section_rows,1)],
+       history=[],retired_candidates=[],blockers=[])
+txt=saved("e2e-selection-packet",s)
+current={dref(i):rev for i in range(4)}
+selv=call(selection,"selection_contract","e2e-selection-validate",dict(input=s))
+seli=call(selection,"selection_contract","e2e-selection-impact",dict(operation="impact",input=s,current_source_revisions=current))
+seo=owner(selection,selection_ref,dict(stored_content=txt,readback=dict(owner=selection,
+    artifact_ref=selection_ref,content_hash=sha(txt)),current_source_revisions=current))
+RESULT[selection]=dict(runtime=selv["runtime_status"],status=selv["result_status"],
+    currentness=seli["result_status"],selected_count=len(selv.get("payload",{}).get("selected_candidate_ids",[])),
+    owner=seo.get("status"),owner_reason=seo.get("reason"))
+print(selection,RESULT[selection],flush=True)
+
+source_hash=sha((OUT/(archowner+"-packet.json")).read_bytes())
+stored_sources=[dict(source_id="SRC-001",**{k:qs[k] for k in ("owner","scope","artifact_ref","revision","content_hash")}),
+   dict(source_id="SRC-002",owner=archowner,scope=scope,artifact_ref=archref,revision=arc["content_fingerprint"],content_hash=source_hash),
+   dict(source_id="SRC-003",owner=selection,scope=scope,artifact_ref=selection_ref,revision="1",content_hash=sha(txt)),
+   dict(source_id="SRC-004",owner="test-case-design",scope=scope,artifact_ref="artifact:scenario-shop-purchase-test-cases",
+        revision=sha(case_json),content_hash=sha(case_json))]
+tmref="tm-plan:scenario-shop-purchase-local"
+now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+p=dict(schema="test-management-plan-v1",owner=management,scope=scope,artifact_ref=tmref,revision="tm-rev-0001",plan_version="1",
+    approval=dict(state="未承認",record=None),target=dict(build=rev,environment="ローカルautomation",period=now[:10]),
+    plan_items=[dict(plan_id=f"PLAN-{i:03d}",qa_ref=qident,architecture_ref=f"{archref}#ARCH-{i:03d}@{arc['content_fingerprint']}",
+       level_type=level,owner="ローカルQA",resource=resources,effort=effort,suite_order=order,source_ids=["SRC-001","SRC-002",src])
+       for i,level,resources,effort,order,src in (
+        (1,"system / browser","Chromium、隔離したloopback環境","1worker、上限90秒/ケース","商品から注文参照","SRC-003"),
+        (2,"integration","Vitest、合成データ","1worker","選択2ファイル","SRC-004"))],
+    planned_sources=stored_sources,
+    planned_populations=[dict(population_id=f"POP-{i:03d}",source_id=src,query_range=r,
+      execution_unit=unit,environment="ローカルautomation",target_build=rev,required=True)
+      for i,(src,r,unit) in enumerate([("SRC-003","phase1-requiredと補助数量境界9件","resolved_primary_testcase"),
+          ("SRC-004","購入ユースケースの統合2ファイル","test")],1)],
+    readbacks=[],criteria=[],project_risks=[],corrective_actions=[],differences=[],
+    history=[dict(reason="Scenario Shop 購入QAの草案",replaces_revision=None,revision="tm-rev-0001",scope=scope)],
+    monitoring=dict(counts={},measured_at=now,snapshot_ref="snapshot:scenario-shop-purchase-planned"))
+example=json.loads((S/"skills/test-management/assets/plan-packet.example.json").read_text())
+p["monitoring"]["counts"]={k:0 for k in example["monitoring"]["counts"]}
+p["criteria"]=[
+    dict(criterion_id="CRIT-001",criterion="固定版、対象、合成データとローカル環境を指定",evidence_ref="reference:scenario-shop-purchase-pinned-plan",
+         judgment="達成",kind="開始",scope=scope),
+    dict(criterion_id="CRIT-002",criterion="選択集合、実行結果、片付け、未確認範囲を照合",evidence_ref=None,
+         judgment="未判定",kind="終了",scope=scope)]
+if len(sys.argv)>4:
+    receipts=Path(sys.argv[4]).resolve()
+    rb=json.loads((receipts/"reporting-recheck.json").read_text())
+    ex=json.loads((receipts/"execution-recheck.json").read_text())
+    plan=rb["input"]["plan"]
+    snap=rb["snapshot"]
+    tested_sha=ex["run_source_revision"]
+    assert ex["tracked_source_changes"]==0 and ex["product_base_revision"]==rev
+    assert tested_sha==snap["build_ref"]==plan["build_ref"]
+    assert subprocess.check_output(
+        ["git","diff","--name-only",rev,tested_sha,"--",".",":(exclude)runs/**"],cwd=T).strip()==b""
+    assert plan["approval_state"]=="draft" and snap["exit_judgement"]=="undetermined" and snap["overall"]["complete"]
+    assert plan["plan_revision"]=="sha256:"+sha((receipts/"PLAN.md").read_bytes())
+    native_keys={"browser":("browser","playwright-raw.json",9),"integration":("integration","vitest-raw.json",33)}
+    source_revisions={}
+    planned={r["source_id"]:r for r in plan["planned_sources"]}
+    captured={r["source_id"]:r for r in rb["input"]["retrievals"]}
+    p["target"]["build"]=tested_sha
+    for i,(sid,(execution_key,native_file,n)) in enumerate(native_keys.items(),1):
+        rc=ex[execution_key]
+        rs=next(r for r in snap["sources"] if r["source_id"]==sid)
+        rt=captured[sid]
+        rp=planned[sid]
+        actual_rev="sha256:"+sha((receipts/native_file).read_bytes())
+        assert actual_rev==rc["rec"]["raw_ref"]==rs["source_revision"]==rt["source_revision"]
+        assert rc["exit_code"]==0 and rc["rec"]["collection_complete"] and rc["rec"]["reporter_consistent"]
+        assert rc["rec"]["selected_count"]==rs["planned_total"]==rs["retrieved_total"]==len(rt["records"])==n
+        assert rs["complete"] and rs["counts"]=={"PASS":n}
+        assert {r["unit_ref"] for r in rt["records"]}==set(rp["expected_refs"])
+        assert all(r["state"]=="PASS" and r["result_finalized"] and r["build_ref"]==tested_sha
+                   and r["environment_ref"]==rp["environment_ref"] and r["unit"]==rp["unit"] for r in rt["records"])
+        if sid=="browser":
+            assert rc["cleanup"]=="success"
+        source_revisions[sid]=actual_rev
+        read_source=dict(source_id=f"SRC-{4+i:03d}",owner=rp["owner_skill"],scope=scope,
+             artifact_ref="receipt:scenario-shop-purchase:"+sid,revision=actual_rev,content_hash=actual_rev.split(":")[1])
+        p["planned_sources"].append(read_source)
+        p["plan_items"][i-1]["source_ids"].append(read_source["source_id"])
+        pop=p["planned_populations"][i-1]
+        # Keep the human-authored prior query range; the execution receipt proves its exact members.
+        pop.update(source_id=read_source["source_id"],environment=rp["environment_ref"],target_build=tested_sha,execution_unit=rp["unit"])
+        p["readbacks"].append(dict(population_id=pop["population_id"],acquisition_state="取得済",currentness="current",
+            execution_state="実行済み",outcome="PASS",readback_ref=f"{snap['snapshot_ref']}#source:{sid}",
+            reason=None,zero_check=None,actual=dict(owner=read_source["owner"],scope=scope,source_ref=read_source["artifact_ref"],
+                revision=actual_rev,range=pop["query_range"],build=tested_sha,environment=pop["environment"],execution_unit=pop["execution_unit"])))
+    o=owner("test-reporting",snap["snapshot_ref"],dict(build_input_content=canon(rb["input"]),
+       stored_snapshot_content=canon(snap),current=dict(plan_revision=plan["plan_revision"],source_revisions=source_revisions)))
+    assert o["status"]=="verified",o
+    RESULT["test-reporting"]=dict(owner=o["status"],snapshot_ref=snap["snapshot_ref"],by_unit=snap["by_unit"],
+          exit_judgement=snap["exit_judgement"],plan_approval_state=snap["plan_approval_state"],issues=snap["issues"])
+    p["criteria"][1].update(judgment="達成",evidence_ref=snap["snapshot_ref"])
+    p["monitoring"]["measured_at"]=max(rc["retrieved_at"] for rc in captured.values())
+if len(sys.argv)>4:
+    # The management owner contract has one target environment per packet.
+    # Keep the distinct environment identities rather than flattening to one.
+    stages={}
+    for i,sid in enumerate(("browser","integration")):
+        tag=management+"-"+sid
+        narrowed=copy.deepcopy(p)
+        narrowed["artifact_ref"] += "-"+sid
+        pop=p["planned_populations"][i]
+        narrowed["target"]["environment"]=pop["environment"]
+        narrowed["planned_populations"]=[pop]
+        narrowed["readbacks"]=[p["readbacks"][i]]
+        narrowed["plan_items"]=[p["plan_items"][i]]
+        narrowed["planned_sources"]=[src for src in p["planned_sources"] if src["source_id"] in p["plan_items"][i]["source_ids"]]
+        narrowed["monitoring"]["snapshot_ref"] += "-"+sid
+        generated=call(management,"management_runtime",tag+"-recount",dict(operation="build_snapshot",artifact=narrowed))
+        narrowed["monitoring"]["counts"]=generated["counts"]
+        item=verify_f(management,"management_runtime",narrowed,{},refs(narrowed["planned_sources"]),tag=tag)
+        assert item["valid"] and item["readback_valid"] and item["currentness"]=="current"
+        assert item["complete"] is False and item["open"]=={"approval_not_effective":[]},item
+        stages[sid]=item
+    RESULT[management]={"state":"draft","plans":stages,"note":"One target environment per plan; combined evidence is in test-reporting."}
+else:
+    counts=call(management,"management_runtime","test-management-recount",dict(operation="build_snapshot",artifact=p))
+    p["monitoring"]["counts"]=counts.get("counts") or p["monitoring"]["counts"]
+    RESULT[management]=verify_f(management,"management_runtime",p,{},refs(p["planned_sources"]))
+def run_combined(extra_tags,name):
+    original=json.loads((R/"workflow-input.json").read_text())
+    frozen_design=json.loads((R/"started-requested-scopes.json").read_text())
+    assert original["input"]["started_requested_scopes"]==frozen_design
+    roles={"e2e-test-selection":selection,"test-reporting":"test-reporting",qaowner:qaowner,archowner:archowner,
+           "test-management-browser":management,"test-management-integration":management}
+    extra=[]
+    for tag in extra_tags:
+        exact=(OUT/(tag+"-scope-for-owner.json")).read_bytes()
+        row=json.loads(exact)
+        assert row["skill"]==roles[tag] and row["input_mode"]=="artifact"
+        extra.append(row)
+    # An additional post-run acceptance check, not the original QA kickoff declaration.
+    # The previous frozen machine design plan stays intact; additional required gates are
+    # independently fixed from each exact readback's store identity before this invocation.
+    start=frozen_design+[dict(skill=roles[tag],target=row["target"],execution_range=None,requirement="required")
+          for tag,row in zip(extra_tags,extra,strict=True)]
+    save(name+"-started-requested-scopes",start)
+    normalized=original["input"]
+    normalized.update(workflow_ref=str(uuid5(UUID(original["input"]["workflow_ref"]),name)),
+                      started_requested_scopes=json.loads((OUT/(name+"-started-requested-scopes.json")).read_text()),
+                      requested_scopes=[*frozen_design, *[dict(skill=row["skill"],target=row["target"],execution_range=row["execution_range"],requirement="required") for row in extra]],
+                      workflow_scopes=[*normalized["workflow_scopes"],*extra])
+    save(name+"-input",original)
+    val=call("qa-workflow","workflow_runtime",name+"-result",original)
+    summ=dict(runtime_status=val["runtime_status"],result_status=val["result_status"],issues=val["issues"],
+              can_complete=val.get("payload",{}).get("can_complete"),
+              verified_owner_scopes=val.get("payload",{}).get("verified_owner_scopes"),
+              unverified_scopes=val.get("payload",{}).get("unverified_scopes"),
+              input_sha256=sha((OUT/(name+"-input.json")).read_bytes()),
+              output_sha256=sha((OUT/(name+"-result.json")).read_bytes()))
+    if summ["can_complete"]:
+        parts=[workflow_contract.render_runtime_input("qa-workflow",original["metadata"],normalized),workflow_contract.render_runtime_result("qa-workflow",val)]
+        for skill in sorted({r["skill"] for r in normalized["current_entities"]}):
+            parts.append(workflow_contract.render_machine_entities(skill,[r for r in normalized["current_entities"] if r["skill"]==skill]))
+        req=dict(operation="verify_runtime_evidence",skill="qa-workflow",normalized_skill_input=normalized,
+                 artifact_markdown="\n".join(parts),previous_artifact_markdown=None,partial_rerun=False)
+        ver=call("qa-workflow","runtime_contract",name+"-owner-evidence-result",req)
+        summ["final_verify_runtime_evidence"]=dict(valid=ver["valid"],issues=ver["issues"],
+                    sha256=sha((OUT/(name+"-owner-evidence-result.json")).read_bytes()))
+        assert ver["valid"],[(r.get("issue_type"),r.get("message")) for r in ver["issues"]]
+    return summ
+if len(sys.argv)>4:
+    additional=("e2e-test-selection","test-reporting")
+    combined=run_combined(additional,"combined-registered-ready-owners")
+    assert combined["can_complete"] and len(combined["verified_owner_scopes"])==2,combined
+    f=("test-requirements-analysis","test-architecture-design","test-management-browser","test-management-integration")
+    control=run_combined((*additional,*f),"combined-requires-formal-f-negative")
+    assert not control["can_complete"] and len(control["unverified_scopes"])==4,control
+    assert {r["skill"] for r in control["unverified_scopes"]}=={qaowner,archowner,management},control
+    RESULT["combined_machine_acceptance"]=combined
+    RESULT["combined_machine_formal_f_negative_control"]=control
+    print("combined machine ready:",combined["can_complete"],"verified additional owners:",
+          [r["skill"] for r in combined["verified_owner_scopes"]],"required formal F negative:",control["can_complete"],flush=True)
+save("phase-owner-summary",RESULT)

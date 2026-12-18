@@ -1,0 +1,362 @@
+{
+  "projection": "Public generator results, fingerprints and verifier outcomes; not canonical full owner runtime artifacts.",
+  "skillsRevision": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+  "records": [
+    {
+      "name": "authority",
+      "generator": null,
+      "skill": "spec-analysis",
+      "input_sha256": "428fd87feab92ae7bd72ecda0997a0630a3f58db588c411a9d0711ff1d1eb57a",
+      "result_sha256": "20ccd4779b27e111ea9c07292b6e74cd082d035ecfe655341748a14e2ab98fb7",
+      "generation_fingerprint": null,
+      "status": null,
+      "payload_counts": {},
+      "issues": null
+    },
+    {
+      "name": "risk",
+      "generator": "risk_matrix",
+      "skill": "test-analysis",
+      "input_sha256": "dc0d59b60f778f2db768f7ea9ef477852479fcd1e38443c296565455610f2b9c",
+      "result_sha256": "30de9482ca6a2b08030405948a14402b9aef5c58b9e0758ee7c1564519427d32",
+      "generation_fingerprint": "sha256:1ff9ad35ca3007dcda3635e0d0828e7a80d8229b5a80704c2b7caedf2c628c5b",
+      "status": "ok",
+      "payload_counts": {
+        "risks": 6
+      },
+      "issues": []
+    },
+    {
+      "name": "analysis",
+      "generator": "analysis_entities",
+      "skill": "test-analysis",
+      "input_sha256": "51cbe9e0ccbab7d8043e6e17c9db85bc7839ab1b5d97bbda374ab1f2604f47b0",
+      "result_sha256": "ee84f73c9c48e11447d92d4399cf2bdca55877ff07ef865eb2b9ab8f101c0f48",
+      "generation_fingerprint": "sha256:3a2bfd93e81abdfd9146c67f65d0d7652f63cbeaa3f9b9c79ddfb9ef18b7a049",
+      "status": "ok",
+      "payload_counts": {
+        "expected_entity_identities": 9,
+        "machine_entities": 9
+      },
+      "issues": []
+    },
+    {
+      "name": "requirement",
+      "generator": "requirement_structure",
+      "skill": "test-requirement-design",
+      "input_sha256": "776313f4ce6463756e5f48be658470a7817abc8ab3b8749c9d10814e240eea09",
+      "result_sha256": "f1f0559c89ffbd4a3baaa78e9c7a9142a392ab993dfbb964d56a5f8c25f8fd7c",
+      "generation_fingerprint": "sha256:7a9de69c318d8fc3ece75c139423e3ffb4abebb77f5eff2031f9f4e6e99ec92f",
+      "status": "ok",
+      "payload_counts": {
+        "entities": 6,
+        "inactive_tr_history": 0,
+        "tr_id_map": 6,
+        "tr_id_state": 6,
+        "violations": 0
+      },
+      "issues": []
+    },
+    {
+      "name": "condition",
+      "generator": "condition_structure",
+      "skill": "test-condition-design",
+      "input_sha256": "3c0e2e568bcd3a81e06d3e7ea1a15c84b4cfbb12f98697d9aa60d28eb0e96f81",
+      "result_sha256": "8141186bc4102bb0cef0d56da37944f5889d6eaad6ad65a4f520ce925105646c",
+      "generation_fingerprint": "sha256:fb61d30406d4fea2f8bdae8516bfb247ca0639f6667a1ee483c44dd151b9eb10",
+      "status": "ok",
+      "payload_counts": {
+        "active_model_metadata": 3,
+        "entities": 9,
+        "expected_entity_identities": 9,
+        "inactive_materialize_history": 0,
+        "inactive_model_history": 0,
+        "inactive_tcn_history": 0,
+        "model_key_map": 3,
+        "model_key_state": 3,
+        "tcn_id_map": 6,
+        "tcn_id_state": 6,
+        "violations": 0
+      },
+      "issues": []
+    },
+    {
+      "name": "linked-ep",
+      "generator": "equivalence_partitions",
+      "skill": "test-condition-design",
+      "input_sha256": "62de0299332c510fe824b7b1246e8e25613dde3b021c0b52bbca94f21818d305",
+      "result_sha256": "dd56e177f3ac7af00ebd78cfb6e1f5058103ec2a7ce4d4ec00f092d2913557da",
+      "generation_fingerprint": "sha256:f407f5712d7e01cd3795c618a609a9aeda78e2730d36fdd6b4a00cb966ed7abb",
+      "status": "ok",
+      "payload_counts": {
+        "targets": 6
+      },
+      "issues": []
+    },
+    {
+      "name": "linked-bva",
+      "generator": "bva",
+      "skill": "test-condition-design",
+      "input_sha256": "cc22d0dae843a5290b62723a7676aae44df6e00f706c1200a378ebcd36f88cc1",
+      "result_sha256": "f4b254f342ec6a401487c713134d8862b326aedd38145c36bbd4279cbc743abd",
+      "generation_fingerprint": "sha256:aff931f99f4adca1c8e15d87570178660480301e9be4d43cfb9d05df9415bb67",
+      "status": "ok",
+      "payload_counts": {
+        "targets": 6
+      },
+      "issues": []
+    },
+    {
+      "name": "linked-decision",
+      "generator": "decision_table",
+      "skill": "test-condition-design",
+      "input_sha256": "3d581654ad7385d420657e2779a2bcbb8b9351125ca4937bde7ad09dfcbc3a09",
+      "result_sha256": "514a8a04eeee399f0307c18dc3469096e693c3bbd12a577052a208c4d22f6f1f",
+      "generation_fingerprint": "sha256:957037fa7c52db1fafd637a265360e6428280342525278a6cacd776722c2155f",
+      "status": "ok",
+      "payload_counts": {
+        "accepted_merges": 0,
+        "actions": 3,
+        "conditions": 2,
+        "constraints": 0,
+        "contradictions": 0,
+        "dont_care_candidates": 2,
+        "dont_care_rules": 0,
+        "known_rules": 4,
+        "targets": 4,
+        "unspecified_assignments": 0
+      },
+      "issues": []
+    },
+    {
+      "name": "materialized-TCN-002",
+      "generator": "materialize_coverage",
+      "skill": "test-condition-design",
+      "input_sha256": "06d64496c1a1e15b8ab468441db4aee36a2f648250faa9db9cface5a5d978896",
+      "result_sha256": "71633c29aec3eb42c4fad576beca01f168ec7dff89e49f48989736ad9d59e225",
+      "generation_fingerprint": "sha256:e135d759666678b6062a0c69ac43b19d65c718635cf3a703d4a47fa43e73335f",
+      "status": "ok",
+      "payload_counts": {
+        "ci_id_state": 12,
+        "coverage_item_rows": 12,
+        "disposed_target_refs": 0,
+        "entities": 12,
+        "expected_result_root_state": 12,
+        "model_completion": 2,
+        "semantic_ci_mapping_state": 0,
+        "stale_ci_ids": 0,
+        "target_id_map": 12,
+        "target_mapping_state": 12,
+        "test_data_requirements": 0
+      },
+      "issues": []
+    },
+    {
+      "name": "materialized-TCN-004",
+      "generator": "materialize_coverage",
+      "skill": "test-condition-design",
+      "input_sha256": "e462b50fcd6cf93ed2f64f9c122b9c576dfb7b664e88ac7f7e7a33957714b16b",
+      "result_sha256": "a14a4186e924b159307de437c89f40ec6d382d6098c93a118c6f78f9e9e987e0",
+      "generation_fingerprint": "sha256:57b9cfc1700a588ccd001c8b57b747945367d738b179bb06af64162be53ecd8a",
+      "status": "ok",
+      "payload_counts": {
+        "ci_id_state": 4,
+        "coverage_item_rows": 4,
+        "disposed_target_refs": 0,
+        "entities": 4,
+        "expected_result_root_state": 4,
+        "model_completion": 1,
+        "semantic_ci_mapping_state": 0,
+        "stale_ci_ids": 0,
+        "target_id_map": 4,
+        "target_mapping_state": 4,
+        "test_data_requirements": 0
+      },
+      "issues": []
+    },
+    {
+      "name": "case",
+      "generator": "case_structure",
+      "skill": "test-case-design",
+      "input_sha256": "b9b4f7214cd886d4a2730e4e79a5c88c07423008ac18fdeeb67cc579b2742084",
+      "result_sha256": "71fca55761546cfadbe10f08042b6f738741420a41bfa8a9fcfe1a7f3f0a4f1c",
+      "generation_fingerprint": "sha256:c49e7f0f68280f09ac5b494e58bb7dfa9ebbcb6bf9b96e82569ed88549ce3b57",
+      "status": "ok",
+      "payload_counts": {
+        "coverage_items": 16,
+        "dispositions": 0,
+        "entities": 16,
+        "environment_requirements": 0,
+        "expected_entity_identities": 16,
+        "inactive_tc_history": 0,
+        "tc_id_map": 16,
+        "tc_id_state": 16,
+        "test_cases": 16,
+        "test_conditions": 2,
+        "test_data_requirements": 0,
+        "violations": 0
+      },
+      "issues": []
+    },
+    {
+      "name": "coverage",
+      "generator": "traceability",
+      "skill": "coverage-analysis",
+      "input_sha256": "86fc6b7bfd9d42708c72911875782a248595e2b8b85e0b5a4f681d724f4c8470",
+      "result_sha256": "1037f9012aad77f3bf296aca61e43ef5f553e66f9532bc7aaeea319d418fca9f",
+      "generation_fingerprint": "sha256:9ded81fa29468600122cdca0f8b8f22583cdc0397fbdb338a481ad73ef7221ec",
+      "status": "invalid_input",
+      "payload_counts": {},
+      "issues": [
+        {
+          "blocking": true,
+          "generation_fingerprint": "sha256:9ded81fa29468600122cdca0f8b8f22583cdc0397fbdb338a481ad73ef7221ec",
+          "issue_type": "invalid_input",
+          "message": "materialize runtime unitが重複しています",
+          "model_key": null,
+          "runtime_unit_key": "artifact:traceability:all",
+          "skill": "coverage-analysis",
+          "target_key": null
+        }
+      ]
+    }
+  ],
+  "verifiers": [
+    {
+      "skill": "spec-analysis",
+      "valid": true,
+      "issues": [],
+      "result_sha256": "4db6d4dc795d3a183344fec9565c49f89b3c455839eff5e412a988c9b9e75153",
+      "actual_runtime_units": [],
+      "actual_entities_count": 4
+    },
+    {
+      "skill": "test-analysis",
+      "valid": true,
+      "issues": [],
+      "result_sha256": "a9ee9bdb0193e241f9ffcadf46ab4f2ce87f21f8c7abfe904ae052788d19385a",
+      "actual_runtime_units": [
+        "test-analysis::artifact:analysis_entities:all",
+        "test-analysis::artifact:risk_matrix:all",
+        "test-analysis::artifact:technique_candidates:cart-quantity",
+        "test-analysis::artifact:technique_candidates:checkout-stale"
+      ],
+      "actual_entities_count": 9
+    },
+    {
+      "skill": "test-requirement-design",
+      "valid": true,
+      "issues": [],
+      "result_sha256": "339b68fc22ee9ad2bce75b1941821df2fcd90230279b13e53b6e57fbf428f9d1",
+      "actual_runtime_units": [
+        "test-requirement-design::artifact:requirement_structure:all"
+      ],
+      "actual_entities_count": 6
+    },
+    {
+      "skill": "test-condition-design",
+      "valid": true,
+      "issues": [],
+      "result_sha256": "f2c54ef93fdc682572068e5ec6c27f121c3430d23d5a4469fc7ca8a320f95018",
+      "actual_runtime_units": [
+        "test-condition-design::artifact:condition_structure:all",
+        "test-condition-design::artifact:materialize_coverage:TCN-002",
+        "test-condition-design::artifact:materialize_coverage:TCN-004",
+        "test-condition-design::model:bva-001",
+        "test-condition-design::model:decision-001",
+        "test-condition-design::model:ep-001"
+      ],
+      "actual_entities_count": 25
+    },
+    {
+      "skill": "test-case-design",
+      "valid": true,
+      "issues": [],
+      "result_sha256": "b4b4762b2b14ed68978cfb7d5a06a6ad8abfcbd42b9c0851081c4101978b0c4b",
+      "actual_runtime_units": [
+        "test-case-design::artifact:case_structure:all"
+      ],
+      "actual_entities_count": 16
+    },
+    {
+      "skill": "coverage-analysis",
+      "valid": null,
+      "state": "not_run"
+    },
+    {
+      "skill": "qa-workflow",
+      "valid": null,
+      "state": "not_run"
+    }
+  ],
+  "authorityAliases": {
+    "AC-001": {
+      "official_id": "AC-STOREFRONT-002",
+      "authority_ref": "docs/spec/features/storefront.md"
+    },
+    "AC-002": {
+      "official_id": "AC-STOREFRONT-003",
+      "authority_ref": "docs/spec/features/storefront.md"
+    },
+    "AC-003": {
+      "official_id": "AC-CART-001",
+      "authority_ref": "docs/spec/features/cart.md"
+    },
+    "AC-004": {
+      "official_id": "AC-CART-002",
+      "authority_ref": "docs/spec/features/cart.md"
+    },
+    "AC-005": {
+      "official_id": "AC-CART-003",
+      "authority_ref": "docs/spec/features/cart.md"
+    },
+    "AC-006": {
+      "official_id": "AC-CHECKOUT-002",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md"
+    },
+    "AC-007": {
+      "official_id": "AC-CHECKOUT-003",
+      "authority_ref": "docs/spec/features/checkout-and-payment.md"
+    },
+    "AC-008": {
+      "official_id": "AC-ORDER-001",
+      "authority_ref": "docs/spec/features/orders.md"
+    }
+  },
+  "workflow-result": {
+    "deterministic_generated": false,
+    "envelope_version": "1",
+    "fallback_reason": null,
+    "generation_fingerprint": "sha256:e168ce02803f040cdae356237e0c9edcc1216b946a6f368cc7b9d9adeba09bbf",
+    "generator": "workflow_runtime",
+    "generator_contract_version": "workflow-runtime-v2",
+    "generator_implementation_fingerprint": "sha256:21a901f942d5308af2b41e36df23f80a72b2c2afbf46e893313638aeb11b78ae",
+    "input_fingerprint": "sha256:0d9f2ec7f24102cc53fd97f7a9bd4320679cffabc7c1b5c86ea650348fadb957",
+    "issues": [
+      {
+        "blocking": true,
+        "generation_fingerprint": "sha256:e168ce02803f040cdae356237e0c9edcc1216b946a6f368cc7b9d9adeba09bbf",
+        "issue_type": "invalid_input",
+        "message": "materialize runtime unitが重複しています",
+        "model_key": null,
+        "runtime_unit_key": "artifact:workflow_runtime:all",
+        "skill": "qa-workflow",
+        "target_key": null
+      }
+    ],
+    "model_fingerprint": null,
+    "model_key": null,
+    "payload": {},
+    "result_status": "blocked",
+    "runtime_contract_version": "runtime-v2",
+    "runtime_implementation_fingerprint": "sha256:60a3ca25f2e3d9433e44efe237224b0c499838039bfcb540f1a829d7ce99787c",
+    "runtime_required": true,
+    "runtime_status": "invalid_input",
+    "runtime_unit_key": "artifact:workflow_runtime:all",
+    "skill": "qa-workflow",
+    "static_data_versions": {},
+    "support_status": "unknown",
+    "upstream_entity_fingerprints": [],
+    "upstream_runtime_units": []
+  }
+}

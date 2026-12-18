@@ -1,0 +1,184 @@
+{
+  "formal_test_management_approval_changed": false,
+  "reporting_exit_judgement_changed": false,
+  "test-architecture-design": {
+    "owner": {
+      "record": {
+        "execution_range": null,
+        "skill": "test-architecture-design",
+        "target": "artifact:arch-scenario-shop-purchase",
+        "verified_artifact": {
+          "approval_authenticity": "not_established_by_this_validator",
+          "artifact_ref": "artifact:arch-scenario-shop-purchase",
+          "artifact_revision": "e30131b3b8d5326c9b84aa3e5bad21b11bb7c64458af7df3219036c0f9f3f77e",
+          "content_hash": "b9d4567f5591bc1339e7951f70d2c3b1a70a16cbbf28339a1643aacdcb6ab09f"
+        }
+      },
+      "status": "verified"
+    },
+    "readback_sha256": "b9d4567f5591bc1339e7951f70d2c3b1a70a16cbbf28339a1643aacdcb6ab09f",
+    "results": {
+      "completion": {
+        "approval_authenticity": "not_established_by_this_validator",
+        "approved_assignment_ids": [],
+        "blocked_assignment_ids": [],
+        "complete": true,
+        "confirmed_assignment_ids": [
+          "ARCH-001",
+          "ARCH-002"
+        ],
+        "issues": [],
+        "status": "complete",
+        "unapproved_assignment_ids": [],
+        "valid": true
+      },
+      "impact": {
+        "impacted_assignment_ids": [],
+        "issues": [],
+        "reconfirm_refs": [],
+        "retained_assignment_ids": [
+          "ARCH-001",
+          "ARCH-002"
+        ],
+        "source_states": [
+          {
+            "currentness": "current",
+            "source_id": "SRC-001"
+          },
+          {
+            "currentness": "current",
+            "source_id": "SRC-002"
+          }
+        ],
+        "stale_source_ids": [],
+        "status": "current",
+        "unconfirmed_assignment_ids": [],
+        "unconfirmed_source_ids": [],
+        "unknown_source_ids": [],
+        "valid": true
+      },
+      "readback": {
+        "candidate_fingerprint": "e30131b3b8d5326c9b84aa3e5bad21b11bb7c64458af7df3219036c0f9f3f77e",
+        "current_file_content_hash": "b9d4567f5591bc1339e7951f70d2c3b1a70a16cbbf28339a1643aacdcb6ab09f",
+        "issues": [],
+        "readback": {
+          "artifact_ref": "artifact:arch-scenario-shop-purchase",
+          "content_hash": "b9d4567f5591bc1339e7951f70d2c3b1a70a16cbbf28339a1643aacdcb6ab09f",
+          "owner": "test-architecture-design",
+          "scope": "scope:scenario-shop-purchase-local-qa"
+        },
+        "readback_authenticity": "not_established_by_this_validator",
+        "status": "readback_matches",
+        "storage_content_encoding": "canonical-json-utf8",
+        "storage_content_sha256": "b9d4567f5591bc1339e7951f70d2c3b1a70a16cbbf28339a1643aacdcb6ab09f",
+        "valid": true
+      },
+      "validate": {
+        "assignment_ids": [
+          "ARCH-001",
+          "ARCH-002"
+        ],
+        "content_fingerprint": "e30131b3b8d5326c9b84aa3e5bad21b11bb7c64458af7df3219036c0f9f3f77e",
+        "issues": [],
+        "status": "valid",
+        "valid": true
+      }
+    }
+  },
+  "test-requirements-analysis": {
+    "owner": {
+      "record": {
+        "execution_range": null,
+        "skill": "test-requirements-analysis",
+        "target": "artifact:qra-scenario-shop-purchase",
+        "verified_artifact": {
+          "approval_authenticity": "not_established_by_this_validator",
+          "artifact_ref": "artifact:qra-scenario-shop-purchase",
+          "artifact_revision": 1,
+          "content_hash": "f766fbfc4edc9b2829dcbea14ebc2b8da5ac6bd455a6a4d1cb36240e589b4fd4"
+        }
+      },
+      "status": "verified"
+    },
+    "readback_sha256": "f766fbfc4edc9b2829dcbea14ebc2b8da5ac6bd455a6a4d1cb36240e589b4fd4",
+    "results": {
+      "completion": {
+        "approval_authenticity": "not_established_by_this_validator",
+        "approval_state": "承認済み",
+        "artifact_ref": "artifact:qra-scenario-shop-purchase",
+        "complete": true,
+        "issues": [],
+        "requirement_semantic_fingerprints": [
+          {
+            "requirement_id": "QAR-001",
+            "semantic_fingerprint": "0731f31220a58531da9055ff3e0f3bb0b71bd1db62510c513ec94519c1763106"
+          }
+        ],
+        "revision": 1,
+        "source_currentness": "current",
+        "status": "complete",
+        "valid": true
+      },
+      "impact": {
+        "artifact_ref": "artifact:qra-scenario-shop-purchase",
+        "impacted_requirement_ids": [],
+        "issues": [],
+        "requirement_semantic_fingerprints": [
+          {
+            "requirement_id": "QAR-001",
+            "semantic_fingerprint": "0731f31220a58531da9055ff3e0f3bb0b71bd1db62510c513ec94519c1763106"
+          }
+        ],
+        "revision": 1,
+        "source_states": [
+          {
+            "artifact_ref": "artifact:ta-scenario-shop-purchase",
+            "currentness": "current"
+          },
+          {
+            "artifact_ref": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md",
+            "currentness": "current"
+          },
+          {
+            "artifact_ref": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md",
+            "currentness": "current"
+          },
+          {
+            "artifact_ref": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/orders.md",
+            "currentness": "current"
+          },
+          {
+            "artifact_ref": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/storefront.md",
+            "currentness": "current"
+          }
+        ],
+        "stale_source_refs": [],
+        "status": "current",
+        "unaffected_requirement_ids": [
+          "QAR-001"
+        ],
+        "unknown_source_refs": [],
+        "valid": true
+      },
+      "readback": {
+        "artifact_ref": "artifact:qra-scenario-shop-purchase",
+        "issues": [],
+        "readback_authenticity": "not_established_by_this_validator",
+        "revision": 1,
+        "scope": "scope:scenario-shop-purchase-local-qa",
+        "status": "readback_matches",
+        "storage_content_encoding": "canonical-json-utf8",
+        "storage_content_sha256": "f766fbfc4edc9b2829dcbea14ebc2b8da5ac6bd455a6a4d1cb36240e589b4fd4",
+        "valid": true
+      },
+      "validate": {
+        "artifact_ref": "artifact:qra-scenario-shop-purchase",
+        "issues": [],
+        "revision": 1,
+        "scope": "scope:scenario-shop-purchase-local-qa",
+        "status": "valid",
+        "valid": true
+      }
+    }
+  }
+}

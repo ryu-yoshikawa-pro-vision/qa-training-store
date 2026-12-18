@@ -1,0 +1,1971 @@
+{
+  "skillsRevision": "7557eb3c4eedcedbb9bb018de1afa16f8ac16908",
+  "source": "Direct CLI inputs, native result status and targets. Chained verifier evidence in workflow-evidence.json.",
+  "models": [
+    {
+      "slug": "ep",
+      "input": {
+        "metadata": {
+          "envelope_version": "1",
+          "skill": "test-condition-design",
+          "runtime_contract_version": "runtime-v2",
+          "generator_contract_version": "equivalence-partitions-v1",
+          "runtime_unit_key": "model:ep-001",
+          "model_key": "ep-001",
+          "model_type": "ep",
+          "technique_slug": "ep",
+          "selection_source": "condition_design",
+          "selection_key": null,
+          "scope_key": null,
+          "input_mode": "direct",
+          "upstream_entities": [],
+          "upstream_runtime_units": [],
+          "static_data_versions": {},
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "reference_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/src/seeds/default-dataset.ts#L90-L101",
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/src/seeds/default-dataset.ts#L310-L330",
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/src/seeds/default-dataset.ts#L138-L150"
+          ]
+        },
+        "input": {
+          "sets": [
+            {
+              "set_key": "mug",
+              "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99",
+              "partitions": [
+                {
+                  "partition_key": "removed",
+                  "label": "0：数量更新では削除",
+                  "validity": "valid",
+                  "definition": {
+                    "type": "enum",
+                    "values": [
+                      {
+                        "type": "integer",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "representative": {
+                    "type": "integer",
+                    "value": 0
+                  },
+                  "authority_refs": [
+                    "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+                  ]
+                },
+                {
+                  "partition_key": "within",
+                  "label": "1～U：当該上限内",
+                  "validity": "valid",
+                  "definition": {
+                    "type": "range",
+                    "minimum": {
+                      "type": "integer",
+                      "value": 1
+                    },
+                    "maximum": {
+                      "type": "integer",
+                      "value": 5
+                    },
+                    "minimum_inclusive": true,
+                    "maximum_inclusive": true
+                  },
+                  "representative": {
+                    "type": "integer",
+                    "value": 1
+                  },
+                  "authority_refs": [
+                    "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+                  ]
+                },
+                {
+                  "partition_key": "above",
+                  "label": "U+1～99：現上限超過、操作拒否・元の数量を維持",
+                  "validity": "invalid",
+                  "definition": {
+                    "type": "range",
+                    "minimum": {
+                      "type": "integer",
+                      "value": 6
+                    },
+                    "maximum": {
+                      "type": "integer",
+                      "value": 99
+                    },
+                    "minimum_inclusive": true,
+                    "maximum_inclusive": true
+                  },
+                  "representative": {
+                    "type": "integer",
+                    "value": 6
+                  },
+                  "authority_refs": [
+                    "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+                  ]
+                }
+              ]
+            },
+            {
+              "set_key": "shirt-m",
+              "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99",
+              "partitions": [
+                {
+                  "partition_key": "removed",
+                  "label": "0：数量更新では削除",
+                  "validity": "valid",
+                  "definition": {
+                    "type": "enum",
+                    "values": [
+                      {
+                        "type": "integer",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "representative": {
+                    "type": "integer",
+                    "value": 0
+                  },
+                  "authority_refs": [
+                    "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+                  ]
+                },
+                {
+                  "partition_key": "within",
+                  "label": "1～U：当該上限内",
+                  "validity": "valid",
+                  "definition": {
+                    "type": "range",
+                    "minimum": {
+                      "type": "integer",
+                      "value": 1
+                    },
+                    "maximum": {
+                      "type": "integer",
+                      "value": 3
+                    },
+                    "minimum_inclusive": true,
+                    "maximum_inclusive": true
+                  },
+                  "representative": {
+                    "type": "integer",
+                    "value": 1
+                  },
+                  "authority_refs": [
+                    "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+                  ]
+                },
+                {
+                  "partition_key": "above",
+                  "label": "U+1～99：現上限超過、操作拒否・元の数量を維持",
+                  "validity": "invalid",
+                  "definition": {
+                    "type": "range",
+                    "minimum": {
+                      "type": "integer",
+                      "value": 4
+                    },
+                    "maximum": {
+                      "type": "integer",
+                      "value": 99
+                    },
+                    "minimum_inclusive": true,
+                    "maximum_inclusive": true
+                  },
+                  "representative": {
+                    "type": "integer",
+                    "value": 4
+                  },
+                  "authority_refs": [
+                    "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "sha256_out": "24b8b27a6182d33303a815051a08d9291e8c4c4e1c394b317a1d0c5be537babd",
+      "coverage_summary": {
+        "complete": true,
+        "covered": 6,
+        "criterion": "each-choice",
+        "required": 6
+      },
+      "native_targets": [
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "execution": {
+            "partition": {
+              "key": "above",
+              "label": "U+1～99：現上限超過、操作拒否・元の数量を維持"
+            },
+            "representative": {
+              "type": "integer",
+              "value": 6
+            },
+            "set": {
+              "key": "mug",
+              "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99"
+            }
+          },
+          "execution_fingerprint": "sha256:8d46a425f7cb67aedfaca80e5f59fb6f971f939819a69256593de9fd1711f6d0",
+          "materializable": true,
+          "partition": {
+            "key": "above",
+            "label": "U+1～99：現上限超過、操作拒否・元の数量を維持"
+          },
+          "representative": {
+            "type": "integer",
+            "value": 6
+          },
+          "set": {
+            "key": "mug",
+            "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99"
+          },
+          "target_content_fingerprint": "sha256:d3388b00f0c4a933fbcb2c31abef5d7c490174f4130825cb7bfad723b62899d4",
+          "target_key": "ep:mug:above",
+          "target_ref": "sha256:d6e246e53c51944c7364d27243dddf0045e9e4d409b5cd4ef68a986fd808f2e1",
+          "validity": "invalid"
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "execution": {
+            "partition": {
+              "key": "removed",
+              "label": "0：数量更新では削除"
+            },
+            "representative": {
+              "type": "integer",
+              "value": 0
+            },
+            "set": {
+              "key": "mug",
+              "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99"
+            }
+          },
+          "execution_fingerprint": "sha256:52a332392b869db01aa25c9e7fee892a80018eaef2c84c5c628bf9556ff6538d",
+          "materializable": true,
+          "partition": {
+            "key": "removed",
+            "label": "0：数量更新では削除"
+          },
+          "representative": {
+            "type": "integer",
+            "value": 0
+          },
+          "set": {
+            "key": "mug",
+            "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99"
+          },
+          "target_content_fingerprint": "sha256:3f3439e7490a697a303a9dea0d6c4b1d666d89188259772e1dc344229ad32cac",
+          "target_key": "ep:mug:removed",
+          "target_ref": "sha256:34caf08471b05cdf7c2f137d67584906c46caba9363e042079003de03ddabb79",
+          "validity": "valid"
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "execution": {
+            "partition": {
+              "key": "within",
+              "label": "1～U：当該上限内"
+            },
+            "representative": {
+              "type": "integer",
+              "value": 1
+            },
+            "set": {
+              "key": "mug",
+              "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99"
+            }
+          },
+          "execution_fingerprint": "sha256:5281e7baeebd52b3171455f0eba3cd6cef24acdb6370a273a94e88bbd8b835b6",
+          "materializable": true,
+          "partition": {
+            "key": "within",
+            "label": "1～U：当該上限内"
+          },
+          "representative": {
+            "type": "integer",
+            "value": 1
+          },
+          "set": {
+            "key": "mug",
+            "label": "セラミックマグ（購入上限が支配）：同一SKU明細合計の設計対象0～99"
+          },
+          "target_content_fingerprint": "sha256:ff77d714595723e4322ea9f251fe32fb4a31edb381b273fd47de26e4bfd12b85",
+          "target_key": "ep:mug:within",
+          "target_ref": "sha256:e26f0ed250b78167986bf5137731b5c7c1c67bd71682ca4cf55f1c1f0a550981",
+          "validity": "valid"
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "execution": {
+            "partition": {
+              "key": "above",
+              "label": "U+1～99：現上限超過、操作拒否・元の数量を維持"
+            },
+            "representative": {
+              "type": "integer",
+              "value": 4
+            },
+            "set": {
+              "key": "shirt-m",
+              "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99"
+            }
+          },
+          "execution_fingerprint": "sha256:c27eaf66a02a8f58c92222c61b9848d99c0cba0fac8ef4d0b85c5524dd841199",
+          "materializable": true,
+          "partition": {
+            "key": "above",
+            "label": "U+1～99：現上限超過、操作拒否・元の数量を維持"
+          },
+          "representative": {
+            "type": "integer",
+            "value": 4
+          },
+          "set": {
+            "key": "shirt-m",
+            "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99"
+          },
+          "target_content_fingerprint": "sha256:9ecffba322883e5fb484d565f4fd10970bc63ca822bc8be97ffa7815565188b3",
+          "target_key": "ep:shirt-m:above",
+          "target_ref": "sha256:91dde5bb0e416f34ec53c4ec97b6bc1111a7e8e381af71cc901cd4e580becaa7",
+          "validity": "invalid"
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "execution": {
+            "partition": {
+              "key": "removed",
+              "label": "0：数量更新では削除"
+            },
+            "representative": {
+              "type": "integer",
+              "value": 0
+            },
+            "set": {
+              "key": "shirt-m",
+              "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99"
+            }
+          },
+          "execution_fingerprint": "sha256:710014d83cd84d8096efa3761a43a5499a18a1362729eddc4449c43b7bc9f834",
+          "materializable": true,
+          "partition": {
+            "key": "removed",
+            "label": "0：数量更新では削除"
+          },
+          "representative": {
+            "type": "integer",
+            "value": 0
+          },
+          "set": {
+            "key": "shirt-m",
+            "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99"
+          },
+          "target_content_fingerprint": "sha256:a3432aec49ac0014253e20d6c5a7e6260ce4c14db3a364de729aa13006352d9b",
+          "target_key": "ep:shirt-m:removed",
+          "target_ref": "sha256:90541f7a0a946fd46c6fd98e85aeba5b59ffa9871a427013f65b0f80ad2bd9ad",
+          "validity": "valid"
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "execution": {
+            "partition": {
+              "key": "within",
+              "label": "1～U：当該上限内"
+            },
+            "representative": {
+              "type": "integer",
+              "value": 1
+            },
+            "set": {
+              "key": "shirt-m",
+              "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99"
+            }
+          },
+          "execution_fingerprint": "sha256:ccc679044719076d5c7275c7e8e0cfd023b9932f284a5483e5dfdba992770811",
+          "materializable": true,
+          "partition": {
+            "key": "within",
+            "label": "1～U：当該上限内"
+          },
+          "representative": {
+            "type": "integer",
+            "value": 1
+          },
+          "set": {
+            "key": "shirt-m",
+            "label": "ベーシックTシャツM（在庫上限が支配）：同一SKU明細合計の設計対象0～99"
+          },
+          "target_content_fingerprint": "sha256:a6b0482e9e589cad9a3c493b9dae6e06bae9096867aa2e3b9dcfd9e03fae8399",
+          "target_key": "ep:shirt-m:within",
+          "target_ref": "sha256:b9ce04c865b6743815653d799d2fba9286efa4e4cfa316deb31dc7c23522fa4c",
+          "validity": "valid"
+        }
+      ]
+    },
+    {
+      "slug": "bva",
+      "input": {
+        "metadata": {
+          "envelope_version": "1",
+          "skill": "test-condition-design",
+          "runtime_contract_version": "runtime-v2",
+          "generator_contract_version": "bva-v1",
+          "runtime_unit_key": "model:bva-001",
+          "model_key": "bva-001",
+          "model_type": "bva",
+          "technique_slug": "bva",
+          "selection_source": "condition_design",
+          "selection_key": null,
+          "scope_key": null,
+          "input_mode": "direct",
+          "upstream_entities": [],
+          "upstream_runtime_units": [],
+          "static_data_versions": {},
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "reference_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/src/seeds/default-dataset.ts#L90-L101",
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/src/seeds/default-dataset.ts#L310-L330",
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/src/seeds/default-dataset.ts#L138-L150"
+          ]
+        },
+        "input": {
+          "boundaries": [
+            {
+              "boundary_key": "mug",
+              "label": "セラミックマグ（購入上限が支配）",
+              "side": "upper",
+              "threshold": {
+                "type": "integer",
+                "value": 5
+              },
+              "inclusive": true,
+              "step": {
+                "unit": "integer",
+                "amount": 1
+              },
+              "mode": "3-value",
+              "coverage_selection_reason": "購入上限・在庫上限それぞれで上限の直前・一致・直後を観測する",
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ]
+            },
+            {
+              "boundary_key": "shirt-m",
+              "label": "ベーシックTシャツM（在庫上限が支配）",
+              "side": "upper",
+              "threshold": {
+                "type": "integer",
+                "value": 3
+              },
+              "inclusive": true,
+              "step": {
+                "unit": "integer",
+                "amount": 1
+              },
+              "mode": "3-value",
+              "coverage_selection_reason": "購入上限・在庫上限それぞれで上限の直前・一致・直後を観測する",
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256_out": "f083bc7cfae3d6b7b58a077b7b6a42cbebfac985fd207e01358f6329772273c3",
+      "coverage_summary": {
+        "complete": true,
+        "covered": 6,
+        "criterion": "boundary-values",
+        "required": 6
+      },
+      "native_targets": [
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "boundary_key": "mug",
+          "boundary_label": "セラミックマグ（購入上限が支配）",
+          "execution": {
+            "boundary": {
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ],
+              "boundary_key": "mug",
+              "inclusive": true,
+              "label": "セラミックマグ（購入上限が支配）",
+              "side": "upper",
+              "step": {
+                "amount": 1,
+                "unit": "integer"
+              },
+              "threshold": {
+                "type": "integer",
+                "value": 5
+              }
+            },
+            "position": "ABOVE",
+            "value": {
+              "type": "integer",
+              "value": 6
+            }
+          },
+          "execution_fingerprint": "sha256:f567a813752579b8f9cf5f758e64b7ab3e96c25ee62cdf25c186361d7a1d103d",
+          "materializable": true,
+          "position": "ABOVE",
+          "target_content_fingerprint": "sha256:d05f6cd8024e54b9cd5184dd58a7e1cf476f46ee2c058bf7ff3ec6adc612a71c",
+          "target_key": "bva:mug:ABOVE",
+          "target_ref": "sha256:5d7ac81f3b97e1a6096fd55b054ad8204e6c5b10700e865866465ec4c134ed11",
+          "value": {
+            "type": "integer",
+            "value": 6
+          }
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "boundary_key": "mug",
+          "boundary_label": "セラミックマグ（購入上限が支配）",
+          "execution": {
+            "boundary": {
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ],
+              "boundary_key": "mug",
+              "inclusive": true,
+              "label": "セラミックマグ（購入上限が支配）",
+              "side": "upper",
+              "step": {
+                "amount": 1,
+                "unit": "integer"
+              },
+              "threshold": {
+                "type": "integer",
+                "value": 5
+              }
+            },
+            "position": "AT",
+            "value": {
+              "type": "integer",
+              "value": 5
+            }
+          },
+          "execution_fingerprint": "sha256:4f2f5e0aa67527f8ad399c2837b0abbe42a8f4efeae9b1ea6122e1059127377a",
+          "materializable": true,
+          "position": "AT",
+          "target_content_fingerprint": "sha256:62f4db1d5fc6d72da0a06dd861e3dc713050b77c23e885ed2d13e3c4deb5b5c6",
+          "target_key": "bva:mug:AT",
+          "target_ref": "sha256:1500c63fab0ce8582b49909e5955fd37f7130ad9be14c28939fd6b9e75db580f",
+          "value": {
+            "type": "integer",
+            "value": 5
+          }
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "boundary_key": "mug",
+          "boundary_label": "セラミックマグ（購入上限が支配）",
+          "execution": {
+            "boundary": {
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ],
+              "boundary_key": "mug",
+              "inclusive": true,
+              "label": "セラミックマグ（購入上限が支配）",
+              "side": "upper",
+              "step": {
+                "amount": 1,
+                "unit": "integer"
+              },
+              "threshold": {
+                "type": "integer",
+                "value": 5
+              }
+            },
+            "position": "BELOW",
+            "value": {
+              "type": "integer",
+              "value": 4
+            }
+          },
+          "execution_fingerprint": "sha256:5de4493f6fcc7bac42af900b34f2bc6f8a08da024524c436995d95252ac4a455",
+          "materializable": true,
+          "position": "BELOW",
+          "target_content_fingerprint": "sha256:55c2ac72d27110025cf1c0e1940bb6f220faae732300bf49a6cdd467cc98fae3",
+          "target_key": "bva:mug:BELOW",
+          "target_ref": "sha256:a1fb62f5f77a478ddc635fb2a2742f92c499ac3242b92cec6a095092a4a6db92",
+          "value": {
+            "type": "integer",
+            "value": 4
+          }
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "boundary_key": "shirt-m",
+          "boundary_label": "ベーシックTシャツM（在庫上限が支配）",
+          "execution": {
+            "boundary": {
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ],
+              "boundary_key": "shirt-m",
+              "inclusive": true,
+              "label": "ベーシックTシャツM（在庫上限が支配）",
+              "side": "upper",
+              "step": {
+                "amount": 1,
+                "unit": "integer"
+              },
+              "threshold": {
+                "type": "integer",
+                "value": 3
+              }
+            },
+            "position": "ABOVE",
+            "value": {
+              "type": "integer",
+              "value": 4
+            }
+          },
+          "execution_fingerprint": "sha256:03fe6bec2c17b2cdd33aead97f9e691edfea2c92b1b27ae7aedd39057a3dfc05",
+          "materializable": true,
+          "position": "ABOVE",
+          "target_content_fingerprint": "sha256:fecc21584e5fc9ba539de5c9d243f996f84c61b0dfea4e93ef8809ab02842433",
+          "target_key": "bva:shirt-m:ABOVE",
+          "target_ref": "sha256:4a0cd6f2880aab71cff062fe9b12029f213f58014f102c1a46a8022cfba63f07",
+          "value": {
+            "type": "integer",
+            "value": 4
+          }
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "boundary_key": "shirt-m",
+          "boundary_label": "ベーシックTシャツM（在庫上限が支配）",
+          "execution": {
+            "boundary": {
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ],
+              "boundary_key": "shirt-m",
+              "inclusive": true,
+              "label": "ベーシックTシャツM（在庫上限が支配）",
+              "side": "upper",
+              "step": {
+                "amount": 1,
+                "unit": "integer"
+              },
+              "threshold": {
+                "type": "integer",
+                "value": 3
+              }
+            },
+            "position": "AT",
+            "value": {
+              "type": "integer",
+              "value": 3
+            }
+          },
+          "execution_fingerprint": "sha256:dc7eab89a2b0aebc40b44dd8e7a10a83eaa88a1512d3aa485b2839d9c28c18db",
+          "materializable": true,
+          "position": "AT",
+          "target_content_fingerprint": "sha256:5e261c07abfb92befca8f3ab49f0f618da00221966a60ba80fcc971229a6c96a",
+          "target_key": "bva:shirt-m:AT",
+          "target_ref": "sha256:02a39809e7c6d90d4938e6c96b3a1ed35eac73a2816ee6871f854d70def20b3a",
+          "value": {
+            "type": "integer",
+            "value": 3
+          }
+        },
+        {
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+          ],
+          "boundary_key": "shirt-m",
+          "boundary_label": "ベーシックTシャツM（在庫上限が支配）",
+          "execution": {
+            "boundary": {
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/cart.md#L60-L74"
+              ],
+              "boundary_key": "shirt-m",
+              "inclusive": true,
+              "label": "ベーシックTシャツM（在庫上限が支配）",
+              "side": "upper",
+              "step": {
+                "amount": 1,
+                "unit": "integer"
+              },
+              "threshold": {
+                "type": "integer",
+                "value": 3
+              }
+            },
+            "position": "BELOW",
+            "value": {
+              "type": "integer",
+              "value": 2
+            }
+          },
+          "execution_fingerprint": "sha256:0a04e36f7eaa2cfb8581fc4eeeb54452c3c1830daff99c3f8ca2cb9f3d02aded",
+          "materializable": true,
+          "position": "BELOW",
+          "target_content_fingerprint": "sha256:3f9194be8fcda9dfd86a419a34f6b423679218deedef00c10d3d33ed9e8b5734",
+          "target_key": "bva:shirt-m:BELOW",
+          "target_ref": "sha256:83cdef4663f5e98c7d9e003a6312bdf0c6c86d189a3f28a80aa824575106248a",
+          "value": {
+            "type": "integer",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "slug": "decision",
+      "input": {
+        "metadata": {
+          "envelope_version": "1",
+          "skill": "test-condition-design",
+          "runtime_contract_version": "runtime-v2",
+          "generator_contract_version": "decision-table-v1",
+          "runtime_unit_key": "model:decision-001",
+          "model_key": "decision-001",
+          "model_type": "decision",
+          "technique_slug": "decision",
+          "selection_source": "condition_design",
+          "selection_key": null,
+          "scope_key": null,
+          "input_mode": "direct",
+          "upstream_entities": [],
+          "upstream_runtime_units": [],
+          "static_data_versions": {},
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+          ],
+          "reference_refs": []
+        },
+        "input": {
+          "conditions": [
+            {
+              "condition_key": "version_current",
+              "label": "カートバージョン一致",
+              "values": [
+                {
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "type": "boolean",
+                  "value": true
+                }
+              ],
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            },
+            {
+              "condition_key": "price_current",
+              "label": "価格一致",
+              "values": [
+                {
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "type": "boolean",
+                  "value": true
+                }
+              ],
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "action_key": "does_not_block_for_staleness",
+              "label": "他の開始条件を満たす場合に限り古さによる阻止なし",
+              "values": [
+                {
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "type": "boolean",
+                  "value": true
+                }
+              ],
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            },
+            {
+              "action_key": "return_for_reconfirmation",
+              "label": "必要なステップまたはカートへ戻る",
+              "values": [
+                {
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "type": "boolean",
+                  "value": true
+                }
+              ],
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            },
+            {
+              "action_key": "block_order_and_payment_for_staleness",
+              "label": "古さを理由に注文・決済を作成しない",
+              "values": [
+                {
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "type": "boolean",
+                  "value": true
+                }
+              ],
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            }
+          ],
+          "known_rules": [
+            {
+              "rule_key": "R-v0-p0",
+              "when": {
+                "version_current": {
+                  "type": "boolean",
+                  "value": false
+                },
+                "price_current": {
+                  "type": "boolean",
+                  "value": false
+                }
+              },
+              "then": {
+                "does_not_block_for_staleness": {
+                  "type": "boolean",
+                  "value": false
+                },
+                "return_for_reconfirmation": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "block_order_and_payment_for_staleness": {
+                  "type": "boolean",
+                  "value": true
+                }
+              },
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            },
+            {
+              "rule_key": "R-v0-p1",
+              "when": {
+                "version_current": {
+                  "type": "boolean",
+                  "value": false
+                },
+                "price_current": {
+                  "type": "boolean",
+                  "value": true
+                }
+              },
+              "then": {
+                "does_not_block_for_staleness": {
+                  "type": "boolean",
+                  "value": false
+                },
+                "return_for_reconfirmation": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "block_order_and_payment_for_staleness": {
+                  "type": "boolean",
+                  "value": true
+                }
+              },
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            },
+            {
+              "rule_key": "R-v1-p0",
+              "when": {
+                "version_current": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "price_current": {
+                  "type": "boolean",
+                  "value": false
+                }
+              },
+              "then": {
+                "does_not_block_for_staleness": {
+                  "type": "boolean",
+                  "value": false
+                },
+                "return_for_reconfirmation": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "block_order_and_payment_for_staleness": {
+                  "type": "boolean",
+                  "value": true
+                }
+              },
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            },
+            {
+              "rule_key": "R-v1-p1",
+              "when": {
+                "version_current": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "price_current": {
+                  "type": "boolean",
+                  "value": true
+                }
+              },
+              "then": {
+                "does_not_block_for_staleness": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "return_for_reconfirmation": {
+                  "type": "boolean",
+                  "value": false
+                },
+                "block_order_and_payment_for_staleness": {
+                  "type": "boolean",
+                  "value": false
+                }
+              },
+              "authority_refs": [
+                "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+              ]
+            }
+          ],
+          "constraints": [],
+          "accepted_merges": []
+        }
+      },
+      "sha256_out": "f229b5f38c1a90c1f5abbf756d376b883e79659a871aa4211b729a7d0056850a",
+      "coverage_summary": {
+        "complete": true,
+        "covered": 4,
+        "criterion": "decision-rules",
+        "required": 4
+      },
+      "native_targets": [
+        {
+          "action_vector": {
+            "block_order_and_payment_for_staleness": {
+              "type": "boolean",
+              "value": true
+            },
+            "does_not_block_for_staleness": {
+              "type": "boolean",
+              "value": false
+            },
+            "return_for_reconfirmation": {
+              "type": "boolean",
+              "value": true
+            }
+          },
+          "assignment": {
+            "price_current": {
+              "type": "boolean",
+              "value": true
+            },
+            "version_current": {
+              "type": "boolean",
+              "value": false
+            }
+          },
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+          ],
+          "execution": {
+            "action_vector": {
+              "block_order_and_payment_for_staleness": {
+                "type": "boolean",
+                "value": true
+              },
+              "does_not_block_for_staleness": {
+                "type": "boolean",
+                "value": false
+              },
+              "return_for_reconfirmation": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "assignment": {
+              "price_current": {
+                "type": "boolean",
+                "value": true
+              },
+              "version_current": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            "authority_refs": [
+              "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+            ],
+            "rule_key": "R-v0-p1"
+          },
+          "execution_fingerprint": "sha256:b154484f041a29847406e46b64bd5de30692fb6d5b60a4d176eb1cd1fa9e98b6",
+          "materializable": true,
+          "rule_key": "R-v0-p1",
+          "target_content_fingerprint": "sha256:9bb74dbdcdd0a55feabf77ba6e6e237b4a53b8a22385df54ce3714cc9a0234ba",
+          "target_key": "dt:h0e35dd4ae4a03153f623fbcc4a4b432efa73478aae6bb7191f6c06e6d37b8913",
+          "target_ref": "sha256:252e02d58afb89f1a45412fca1eb35e7a0460f4fb93230006357d9ef064f58dd"
+        },
+        {
+          "action_vector": {
+            "block_order_and_payment_for_staleness": {
+              "type": "boolean",
+              "value": true
+            },
+            "does_not_block_for_staleness": {
+              "type": "boolean",
+              "value": false
+            },
+            "return_for_reconfirmation": {
+              "type": "boolean",
+              "value": true
+            }
+          },
+          "assignment": {
+            "price_current": {
+              "type": "boolean",
+              "value": false
+            },
+            "version_current": {
+              "type": "boolean",
+              "value": true
+            }
+          },
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+          ],
+          "execution": {
+            "action_vector": {
+              "block_order_and_payment_for_staleness": {
+                "type": "boolean",
+                "value": true
+              },
+              "does_not_block_for_staleness": {
+                "type": "boolean",
+                "value": false
+              },
+              "return_for_reconfirmation": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "assignment": {
+              "price_current": {
+                "type": "boolean",
+                "value": false
+              },
+              "version_current": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "authority_refs": [
+              "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+            ],
+            "rule_key": "R-v1-p0"
+          },
+          "execution_fingerprint": "sha256:a359f8963cefc94c65a690698960aafe5155583251d5aca82619db4acea5f1be",
+          "materializable": true,
+          "rule_key": "R-v1-p0",
+          "target_content_fingerprint": "sha256:5380ba5ef454d7823b9ba41f455882f609b7215b53b3fa60a4ffb771b2954f84",
+          "target_key": "dt:h2867c1f166b9864c9f723ea6230a0202fcd11da8e9092898a9d61295e7bd37ce",
+          "target_ref": "sha256:cf194dfab234718c6ccd1f86fe6d116b4d8943a0fcef3a151e7057134d40396b"
+        },
+        {
+          "action_vector": {
+            "block_order_and_payment_for_staleness": {
+              "type": "boolean",
+              "value": false
+            },
+            "does_not_block_for_staleness": {
+              "type": "boolean",
+              "value": true
+            },
+            "return_for_reconfirmation": {
+              "type": "boolean",
+              "value": false
+            }
+          },
+          "assignment": {
+            "price_current": {
+              "type": "boolean",
+              "value": true
+            },
+            "version_current": {
+              "type": "boolean",
+              "value": true
+            }
+          },
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+          ],
+          "execution": {
+            "action_vector": {
+              "block_order_and_payment_for_staleness": {
+                "type": "boolean",
+                "value": false
+              },
+              "does_not_block_for_staleness": {
+                "type": "boolean",
+                "value": true
+              },
+              "return_for_reconfirmation": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            "assignment": {
+              "price_current": {
+                "type": "boolean",
+                "value": true
+              },
+              "version_current": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "authority_refs": [
+              "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+            ],
+            "rule_key": "R-v1-p1"
+          },
+          "execution_fingerprint": "sha256:a79915011572229eeb97a8430989b52c8cf8c1081e3ae339eceecce5bc069c62",
+          "materializable": true,
+          "rule_key": "R-v1-p1",
+          "target_content_fingerprint": "sha256:2a84f89bb15f802a00500a7e7b9b8b04eaeb472d3e1630778b3d3f322baa7147",
+          "target_key": "dt:h46ef4450b90f08f961a2d12da2dabc41e8107a092716676d224efe952f6aff8a",
+          "target_ref": "sha256:887888785bcbe5a1ba26d1aed403e9a6b392e8a20c5a1b8029d038ce952d0489"
+        },
+        {
+          "action_vector": {
+            "block_order_and_payment_for_staleness": {
+              "type": "boolean",
+              "value": true
+            },
+            "does_not_block_for_staleness": {
+              "type": "boolean",
+              "value": false
+            },
+            "return_for_reconfirmation": {
+              "type": "boolean",
+              "value": true
+            }
+          },
+          "assignment": {
+            "price_current": {
+              "type": "boolean",
+              "value": false
+            },
+            "version_current": {
+              "type": "boolean",
+              "value": false
+            }
+          },
+          "authority_refs": [
+            "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+          ],
+          "execution": {
+            "action_vector": {
+              "block_order_and_payment_for_staleness": {
+                "type": "boolean",
+                "value": true
+              },
+              "does_not_block_for_staleness": {
+                "type": "boolean",
+                "value": false
+              },
+              "return_for_reconfirmation": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "assignment": {
+              "price_current": {
+                "type": "boolean",
+                "value": false
+              },
+              "version_current": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            "authority_refs": [
+              "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/6950499244121acdcf8e7df1ad8d86145b1cc9cd/docs/spec/features/checkout-and-payment.md#L231-L248"
+            ],
+            "rule_key": "R-v0-p0"
+          },
+          "execution_fingerprint": "sha256:4391a5842cfcd6d8a50f738df3ea791cf7665a9a447b1ae449b3a268942eacca",
+          "materializable": true,
+          "rule_key": "R-v0-p0",
+          "target_content_fingerprint": "sha256:1c727554aac12be3131facb443e61243bef59321f0ba79fd1348c3098ea5cbfd",
+          "target_key": "dt:h77ca30d05d1b1a7b85abf3474c4086bf1c16ae737f4dd8bbc63d70836a527407",
+          "target_ref": "sha256:70c364678611ea61589de6e73ecd058e7e478f27ddb76e2522b338f74c355eed"
+        }
+      ]
+    }
+  ],
+  "case_design": {
+    "source": "case_structure.py native payload projected to TC rows; rows are planned design evidence, not execution results",
+    "rows": [
+      {
+        "ci_refs": [
+          "TCN-002-CI01"
+        ],
+        "draft_key": "tcn-002-ci01",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "超過操作を拒否し、既存の数量5を保持する。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUを合計5にしてから商品ページで1つ追加しようとし、カートに戻る。"
+          }
+        ],
+        "tc_id": "TC-001",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: セラミックマグ（購入上限が支配）、上限: 5、目標: 6"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "セラミックマグ（購入上限が支配）　同一SKU合計の目標数量6",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI02"
+        ],
+        "draft_key": "tcn-002-ci02",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "追加を受理して同じSKU明細の数量が5になる。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUをカートに追加して合計を5にし、カート画面で明細数量を読む。"
+          }
+        ],
+        "tc_id": "TC-002",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: セラミックマグ（購入上限が支配）、上限: 5、目標: 5"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "セラミックマグ（購入上限が支配）　同一SKU合計の目標数量5",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI03"
+        ],
+        "draft_key": "tcn-002-ci03",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "追加を受理して同じSKU明細の数量が4になる。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUをカートに追加して合計を4にし、カート画面で明細数量を読む。"
+          }
+        ],
+        "tc_id": "TC-003",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: セラミックマグ（購入上限が支配）、上限: 5、目標: 4"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "セラミックマグ（購入上限が支配）　同一SKU合計の目標数量4",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI04"
+        ],
+        "draft_key": "tcn-002-ci04",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "超過操作を拒否し、既存の数量3を保持する。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUを合計3にしてから商品ページで1つ追加しようとし、カートに戻る。"
+          }
+        ],
+        "tc_id": "TC-004",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: ベーシックTシャツM（在庫上限が支配）、上限: 3、目標: 4"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "ベーシックTシャツM（在庫上限が支配）　同一SKU合計の目標数量4",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI05"
+        ],
+        "draft_key": "tcn-002-ci05",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "追加を受理して同じSKU明細の数量が3になる。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUをカートに追加して合計を3にし、カート画面で明細数量を読む。"
+          }
+        ],
+        "tc_id": "TC-005",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: ベーシックTシャツM（在庫上限が支配）、上限: 3、目標: 3"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "ベーシックTシャツM（在庫上限が支配）　同一SKU合計の目標数量3",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI06"
+        ],
+        "draft_key": "tcn-002-ci06",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "追加を受理して同じSKU明細の数量が2になる。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUをカートに追加して合計を2にし、カート画面で明細数量を読む。"
+          }
+        ],
+        "tc_id": "TC-006",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: ベーシックTシャツM（在庫上限が支配）、上限: 3、目標: 2"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "ベーシックTシャツM（在庫上限が支配）　同一SKU合計の目標数量2",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI07"
+        ],
+        "draft_key": "tcn-002-ci07",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "超過操作を拒否し、既存の数量5を保持する。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUを合計5にしてから商品ページで1つ追加しようとし、カートに戻る。"
+          }
+        ],
+        "tc_id": "TC-007",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: セラミックマグ（購入上限が支配）、上限: 5、目標: 6"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "セラミックマグ（購入上限が支配）　同一SKU合計の目標数量6",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI08"
+        ],
+        "draft_key": "tcn-002-ci08",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "当該SKUを削除し、唯一の明細であればカートを空にする。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUを1つ入れてから数量0の更新を行う。UIにない場合は別レイヤーで検証する。"
+          }
+        ],
+        "tc_id": "TC-008",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: セラミックマグ（購入上限が支配）、上限: 5、目標: 0"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "セラミックマグ（購入上限が支配）　同一SKU合計の目標数量0",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI09"
+        ],
+        "draft_key": "tcn-002-ci09",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "追加を受理して同じSKU明細の数量が1になる。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUをカートに追加して合計を1にし、カート画面で明細数量を読む。"
+          }
+        ],
+        "tc_id": "TC-009",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: セラミックマグ（購入上限が支配）、上限: 5、目標: 1"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "セラミックマグ（購入上限が支配）　同一SKU合計の目標数量1",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI10"
+        ],
+        "draft_key": "tcn-002-ci10",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "超過操作を拒否し、既存の数量3を保持する。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUを合計3にしてから商品ページで1つ追加しようとし、カートに戻る。"
+          }
+        ],
+        "tc_id": "TC-010",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: ベーシックTシャツM（在庫上限が支配）、上限: 3、目標: 4"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "ベーシックTシャツM（在庫上限が支配）　同一SKU合計の目標数量4",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI11"
+        ],
+        "draft_key": "tcn-002-ci11",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "当該SKUを削除し、唯一の明細であればカートを空にする。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUを1つ入れてから数量0の更新を行う。UIにない場合は別レイヤーで検証する。"
+          }
+        ],
+        "tc_id": "TC-011",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: ベーシックTシャツM（在庫上限が支配）、上限: 3、目標: 0"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "ベーシックTシャツM（在庫上限が支配）　同一SKU合計の目標数量0",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-002-CI12"
+        ],
+        "draft_key": "tcn-002-ci12",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/cart.md"
+            ],
+            "number": 1,
+            "text": "追加を受理して同じSKU明細の数量が1になる。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "既定合成データのゲスト用カートを新規作成。対象SKUを選択。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "対象SKUをカートに追加して合計を1にし、カート画面で明細数量を読む。"
+          }
+        ],
+        "tc_id": "TC-012",
+        "tcn_refs": [
+          "TCN-002"
+        ],
+        "test_data": [
+          "対象SKU: ベーシックTシャツM（在庫上限が支配）、上限: 3、目標: 1"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "ベーシックTシャツM（在庫上限が支配）　同一SKU合計の目標数量1",
+        "tr_refs": [
+          "TR-002"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-004-CI01"
+        ],
+        "draft_key": "tcn-004-ci01",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/checkout-and-payment.md"
+            ],
+            "number": 1,
+            "text": "カートの再確認を案内し、古い確認内容では注文・決済を開始しない。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "一般会員の合成Checkoutを用意し、配送先とモック決済入力を済ませる。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "該当の合成状態で確認画面を開き、確定処理の可否と案内を観測する。"
+          }
+        ],
+        "tc_id": "TC-013",
+        "tcn_refs": [
+          "TCN-004"
+        ],
+        "test_data": [
+          "カート版一致=False、価格一致=True。分岐単独の合成fixtureがなければ未実行。"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "確認画面のカート版一致=False、価格一致=True",
+        "tr_refs": [
+          "TR-004"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-004-CI02"
+        ],
+        "draft_key": "tcn-004-ci02",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/checkout-and-payment.md"
+            ],
+            "number": 1,
+            "text": "カートの再確認を案内し、古い確認内容では注文・決済を開始しない。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "一般会員の合成Checkoutを用意し、配送先とモック決済入力を済ませる。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "該当の合成状態で確認画面を開き、確定処理の可否と案内を観測する。"
+          }
+        ],
+        "tc_id": "TC-014",
+        "tcn_refs": [
+          "TCN-004"
+        ],
+        "test_data": [
+          "カート版一致=True、価格一致=False。分岐単独の合成fixtureがなければ未実行。"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "確認画面のカート版一致=True、価格一致=False",
+        "tr_refs": [
+          "TR-004"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-004-CI03"
+        ],
+        "draft_key": "tcn-004-ci03",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/checkout-and-payment.md"
+            ],
+            "number": 1,
+            "text": "期限や在庫など他条件を満たす限り、古さを理由に確定を拒否しない。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "一般会員の合成Checkoutを用意し、配送先とモック決済入力を済ませる。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "該当の合成状態で確認画面を開き、確定処理の可否と案内を観測する。"
+          }
+        ],
+        "tc_id": "TC-015",
+        "tcn_refs": [
+          "TCN-004"
+        ],
+        "test_data": [
+          "カート版一致=True、価格一致=True。分岐単独の合成fixtureがなければ未実行。"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "確認画面のカート版一致=True、価格一致=True",
+        "tr_refs": [
+          "TR-004"
+        ]
+      },
+      {
+        "ci_refs": [
+          "TCN-004-CI04"
+        ],
+        "draft_key": "tcn-004-ci04",
+        "environment_requirement_refs": [],
+        "expected_results": [
+          {
+            "authority_refs": [
+              "docs/spec/features/checkout-and-payment.md"
+            ],
+            "number": 1,
+            "text": "カートの再確認を案内し、古い確認内容では注文・決済を開始しない。"
+          }
+        ],
+        "identity_action": "new",
+        "postconditions_or_cleanup": [
+          "隔離したテストセッションを閉じる。"
+        ],
+        "preconditions": [
+          "一般会員の合成Checkoutを用意し、配送先とモック決済入力を済ませる。"
+        ],
+        "priority": "高",
+        "priority_override_reason": null,
+        "reuse_id": null,
+        "steps": [
+          {
+            "number": 1,
+            "text": "該当の合成状態で確認画面を開き、確定処理の可否と案内を観測する。"
+          }
+        ],
+        "tc_id": "TC-016",
+        "tcn_refs": [
+          "TCN-004"
+        ],
+        "test_data": [
+          "カート版一致=False、価格一致=False。分岐単独の合成fixtureがなければ未実行。"
+        ],
+        "test_data_requirement_refs": [],
+        "title_or_purpose": "確認画面のカート版一致=False、価格一致=False",
+        "tr_refs": [
+          "TR-004"
+        ]
+      }
+    ]
+  }
+}

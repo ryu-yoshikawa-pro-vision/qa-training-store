@@ -1,0 +1,400 @@
+{
+  "input": {
+    "plan": {
+      "plan_ref": "purchase-qa-selected-plan",
+      "plan_revision": "sha256:3e987ca91d19a6fd7076066e91fd6a4a6cd31bf44f93372762221a8746ef5723",
+      "approval_state": "draft",
+      "scope_ref": "scenario-shop-purchase-qa",
+      "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+      "environment_ref": "local",
+      "period": {
+        "from": "2026-12-18T00:28:37Z",
+        "to": "2026-12-18T00:30:58Z"
+      },
+      "planned_sources": [
+        {
+          "source_id": "browser",
+          "owner_skill": "e2e-test-execution",
+          "kind": "e2e",
+          "unit": "resolved_primary_testcase",
+          "expected_refs": [
+            "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-08 quantity at U-1, U and U+1",
+            "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-09 quantity at U-1, U and U+1",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+            "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込"
+          ],
+          "no_target_confirmed": false,
+          "environment_ref": "local-automation-chromium"
+        },
+        {
+          "source_id": "integration",
+          "owner_skill": "testware-execution",
+          "kind": "component",
+          "unit": "test",
+          "expected_refs": [
+            "tests/integration/cart-use-cases.test.ts::cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > rejects stock or purchase-limit overflow without changing versions",
+            "tests/integration/cart-use-cases.test.ts::cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+            "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt"
+          ],
+          "no_target_confirmed": false,
+          "environment_ref": "local-vitest-integration"
+        }
+      ],
+      "exit_criteria": [
+        {
+          "criterion_id": "browser-executed",
+          "metric": "executed_rate",
+          "operator": "==",
+          "threshold": 1,
+          "source_ids": [
+            "browser"
+          ]
+        },
+        {
+          "criterion_id": "integration-executed",
+          "metric": "executed_rate",
+          "operator": "==",
+          "threshold": 1,
+          "source_ids": [
+            "integration"
+          ]
+        }
+      ]
+    },
+    "retrievals": [
+      {
+        "source_id": "browser",
+        "status": "complete",
+        "pagination_complete": true,
+        "permission_ok": true,
+        "source_revision": "sha256:eaa0fa33a690a8bf7bf4bd788ea84af3fe3ca5df31c045bf0d403786fe9233e9",
+        "retrieved_at": "2026-12-18T00:30:58Z",
+        "records": [
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-08 quantity at U-1, U and U+1",
+            "unit_ref": "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-08 quantity at U-1, U and U+1",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-09 quantity at U-1, U and U+1",
+            "unit_ref": "project:chromium::.artifacts/full-qa/purchase-bva.spec.ts::PUR-TC-09 quantity at U-1, U and U+1",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 01 Guestの商品検索・Filter・商品詳細・Cart追加",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 02 Guest Cartの数量変更・削除・上限拒否",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 03 LoginとGuest Cart統合結果",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 04 customerのCheckout・TEST-SUCCESS購入",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 05 明確なPayment失敗・Order詳細から再試行",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 06 価格・在庫・Rank変更でCheckout再確認",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          },
+          {
+            "result_ref": "resolved_primary_testcase:project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+            "unit_ref": "project:chromium::e2e/web/phase1-required.spec.ts::Phase 1 required E2E > 07 Order一覧・詳細・処理中Route再読込",
+            "unit": "resolved_primary_testcase",
+            "state": "PASS",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-automation-chromium",
+            "executed_at": "2026-12-18T00:30:34Z",
+            "result_finalized": true,
+            "cleanup_status": "成功"
+          }
+        ]
+      },
+      {
+        "source_id": "integration",
+        "status": "partial",
+        "pagination_complete": true,
+        "permission_ok": true,
+        "source_revision": "sha256:3b2d1f55f4958061542dd0e918b3f67a3a4628f03ff4dccda6e9619b87107dd9",
+        "retrieved_at": "2026-12-18T00:30:58Z",
+        "records": [
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > touches the parent exactly once per add and delegates quantity zero to remove",
+            "unit": "test",
+            "state": "判定不能",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T00:30:58Z",
+            "result_finalized": false,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > rejects stock or purchase-limit overflow without changing versions",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > rejects stock or purchase-limit overflow without changing versions",
+            "unit": "test",
+            "state": "判定不能",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T00:30:58Z",
+            "result_finalized": false,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/cart-use-cases.test.ts::cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+            "unit_ref": "tests/integration/cart-use-cases.test.ts::cart application integration > returns the four invalid-line recovery reasons entirely in Cart DTO",
+            "unit": "test",
+            "state": "判定不能",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T00:30:58Z",
+            "result_finalized": false,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > creates consistent snapshots and decrements stock exactly once after success",
+            "unit": "test",
+            "state": "判定不能",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T00:30:58Z",
+            "result_finalized": false,
+            "cleanup_status": "対象なし"
+          },
+          {
+            "result_ref": "test:tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt",
+            "unit_ref": "tests/integration/checkout-order-use-cases.test.ts::checkout and customer order application integration > prevents duplicate submit and resumes the same processing attempt",
+            "unit": "test",
+            "state": "判定不能",
+            "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+            "environment_ref": "local-vitest-integration",
+            "executed_at": "2026-12-18T00:30:58Z",
+            "result_finalized": false,
+            "cleanup_status": "対象なし"
+          }
+        ]
+      }
+    ],
+    "current_source_revisions": {
+      "browser": "sha256:eaa0fa33a690a8bf7bf4bd788ea84af3fe3ca5df31c045bf0d403786fe9233e9",
+      "integration": "sha256:3b2d1f55f4958061542dd0e918b3f67a3a4628f03ff4dccda6e9619b87107dd9"
+    },
+    "current_plan_revision": "sha256:3e987ca91d19a6fd7076066e91fd6a4a6cd31bf44f93372762221a8746ef5723",
+    "defects": []
+  },
+  "snapshot": {
+    "snapshot_ref": "RPT-673f965797c1f104f87852dd35bacb8478a48a1c",
+    "artifact_type": "report_snapshot",
+    "schema_version": "1",
+    "population_basis": "planned",
+    "plan_currentness": "current",
+    "period": {
+      "from": "2026-12-18T00:28:37Z",
+      "to": "2026-12-18T00:30:58Z"
+    },
+    "plan_ref": "purchase-qa-selected-plan",
+    "plan_revision": "sha256:3e987ca91d19a6fd7076066e91fd6a4a6cd31bf44f93372762221a8746ef5723",
+    "plan_approval_state": "draft",
+    "scope_ref": "scenario-shop-purchase-qa",
+    "build_ref": "6950499244121acdcf8e7df1ad8d86145b1cc9cd",
+    "sources": [
+      {
+        "source_id": "browser",
+        "owner_skill": "e2e-test-execution",
+        "kind": "e2e",
+        "unit": "resolved_primary_testcase",
+        "planned_total": 9,
+        "retrieved_total": 9,
+        "unretrieved": 0,
+        "missing_unit_refs": [],
+        "unplanned_unit_refs": [],
+        "conflicting_unit_refs": [],
+        "records_digest": "7a3e6968b12d15b01e6f374809a5255cc42cb7cb5a80e1e517decf07fdc4a79a",
+        "excluded": [],
+        "counts": {
+          "PASS": 9
+        },
+        "source_revision": "sha256:eaa0fa33a690a8bf7bf4bd788ea84af3fe3ca5df31c045bf0d403786fe9233e9",
+        "retrieved_at": "2026-12-18T00:30:58Z",
+        "empty_set": "not_empty",
+        "closure": {
+          "population_complete": true,
+          "source_current": true,
+          "results_observable": true,
+          "cleanup_closed": true
+        },
+        "complete": true,
+        "issues": [],
+        "pass_rate": 1.0,
+        "executed_rate": 1.0,
+        "unexecuted": 0,
+        "pass_rate_basis": "planned_population",
+        "retrieved_only_pass_rate": 1.0
+      },
+      {
+        "source_id": "integration",
+        "owner_skill": "testware-execution",
+        "kind": "component",
+        "unit": "test",
+        "planned_total": 5,
+        "retrieved_total": 5,
+        "unretrieved": 0,
+        "missing_unit_refs": [],
+        "unplanned_unit_refs": [],
+        "conflicting_unit_refs": [],
+        "records_digest": "aa396f42c240ff222f3fe35a8dda629eddb6309063501e120b073ad2f9d9a98d",
+        "excluded": [],
+        "counts": {
+          "判定不能": 5
+        },
+        "source_revision": "sha256:3b2d1f55f4958061542dd0e918b3f67a3a4628f03ff4dccda6e9619b87107dd9",
+        "retrieved_at": "2026-12-18T00:30:58Z",
+        "empty_set": "not_empty",
+        "closure": {
+          "population_complete": false,
+          "source_current": true,
+          "results_observable": false,
+          "cleanup_closed": false
+        },
+        "complete": false,
+        "issues": [
+          "results_not_finalized",
+          "retrieval_partial_failed_or_unauthorized"
+        ],
+        "pass_rate": null,
+        "executed_rate": null,
+        "unexecuted": null,
+        "pass_rate_basis": "undetermined_incomplete_or_empty",
+        "retrieved_only_pass_rate": 0.0
+      }
+    ],
+    "unplanned_retrieved_sources": [],
+    "by_unit": {
+      "resolved_primary_testcase": {
+        "planned": 9,
+        "PASS": 9,
+        "FAIL": 0,
+        "complete": true,
+        "source_ids": [
+          "browser"
+        ],
+        "pass_rate": 1.0
+      },
+      "test": {
+        "planned": 5,
+        "PASS": 0,
+        "FAIL": 0,
+        "complete": false,
+        "source_ids": [
+          "integration"
+        ],
+        "pass_rate": null
+      }
+    },
+    "overall": {
+      "complete": false,
+      "population_known": true,
+      "pass_rate": null,
+      "pass_rate_note": "units_are_never_summed_see_by_unit"
+    },
+    "exit_criteria": [
+      {
+        "criterion_id": "browser-executed",
+        "status": "satisfied",
+        "value": 1.0,
+        "metric": "executed_rate",
+        "source_ids": [
+          "browser"
+        ]
+      },
+      {
+        "criterion_id": "integration-executed",
+        "status": "unknown",
+        "reason": "population_incomplete",
+        "metric": "executed_rate",
+        "source_ids": [
+          "integration"
+        ]
+      }
+    ],
+    "exit_judgement": "undetermined",
+    "defect_projection": {
+      "count": 0,
+      "issue_refs": [],
+      "read_only": true
+    },
+    "release_decision": "not_determined_by_this_skill",
+    "issues": [
+      "plan_not_approved"
+    ]
+  }
+}

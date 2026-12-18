@@ -1,0 +1,189 @@
+{
+  "metrics": [
+    {
+      "metric_id": "selected-e2e-case-trace",
+      "axis": "traceability",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1,
+      "direction": "higher_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": null
+    },
+    {
+      "metric_id": "browser-selected-pass",
+      "axis": "quality",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1,
+      "direction": "higher_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": null
+    },
+    {
+      "metric_id": "vitest-selected-pass",
+      "axis": "quality",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": 33,
+      "denominator": 33,
+      "value": 1,
+      "direction": "higher_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "all 33 tests from two planned local integration files"
+      },
+      "previous": null,
+      "unmeasured_reason": null
+    },
+    {
+      "metric_id": "browser-run-elapsed",
+      "axis": "efficiency",
+      "definition_version": "1",
+      "unit": "s",
+      "numerator": null,
+      "denominator": null,
+      "value": 29.0,
+      "direction": "lower_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": null
+    },
+    {
+      "metric_id": "cleanup-owned-server",
+      "axis": "process",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1,
+      "direction": "higher_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": null
+    },
+    {
+      "metric_id": "reuse-existing-browser-spec",
+      "axis": "reusability",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": 7,
+      "denominator": 9,
+      "value": 0.7777777777777778,
+      "direction": "higher_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": null
+    },
+    {
+      "metric_id": "other-project-reuse",
+      "axis": "reusability",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "direction": "higher_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": "他案件では実行していない"
+    },
+    {
+      "metric_id": "human-time-saved",
+      "axis": "efficiency",
+      "definition_version": "1",
+      "unit": "ratio",
+      "numerator": null,
+      "denominator": null,
+      "value": null,
+      "direction": "lower_is_better",
+      "source_refs": [
+        {
+          "ref": "execution.json",
+          "revision": "6950499244121acdcf8e7df1ad8d86145b1cc9cd"
+        }
+      ],
+      "conditions": {
+        "scope_ref": "Scenario Shop purchase workflow",
+        "environment_ref": "localhost Chromium and Vitest integration",
+        "population_ref": "planned browser 9; integration 5"
+      },
+      "previous": null,
+      "unmeasured_reason": "同じ条件での工数比較がない"
+    }
+  ],
+  "claims": []
+}
