@@ -1,0 +1,85 @@
+{
+  "all_feature_pass_rate": null,
+  "defect": {
+    "android_runtime_verified": false,
+    "external_issue_created": false,
+    "input_sha256": "fa96cfaf1ab7b7af42deac2afc0f4500f8fb4147c182b58aa2c1d08df79ad2aa",
+    "known_id": "CUST-FIND-002",
+    "owner_disposition": "ready_for_external_handoff",
+    "prior_unadjudicated_attempt_counted": false,
+    "product_fix_verified": false,
+    "ref": "DEFC-2bf4d910e84424ebb7db5d95e37b0fdec4d1abd6",
+    "result_sha256": "81253e36449d930de67e12d7636d942b22d6155a5df46f582b0aa2aa24fecda4"
+  },
+  "exact_retest_assertion_line": 134,
+  "exact_retest_case_id": "a47e7b5d353475863a75-34053916678fde7212ed",
+  "execution_waves": {
+    "wave3": {
+      "browser_proof_sha256": "aac45422a62d74fb9072b1d9c6a28248d63779cc70410e6cf4d8b33660e32cc9",
+      "cleanup_sha256": "b41943558173f95b5ea85dc8ea7cee456484297e8f50c3ed3128fad17d3ddc93",
+      "closed": "2026-12-18T07:52:36.765020+00:00",
+      "raw_counts": {
+        "FAIL": 2,
+        "PASS": 11
+      },
+      "raw_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+      "selected": 13,
+      "selection_sha256": "27d0472145b1440132915b8291d784a82e60ab730591c8405863bb5796cb21a4"
+    },
+    "wave3-retest": {
+      "browser_proof_sha256": "aac45422a62d74fb9072b1d9c6a28248d63779cc70410e6cf4d8b33660e32cc9",
+      "cleanup_sha256": "b41943558173f95b5ea85dc8ea7cee456484297e8f50c3ed3128fad17d3ddc93",
+      "closed": "2026-12-18T07:53:14.195936+00:00",
+      "raw_counts": {
+        "FAIL": 1,
+        "PASS": 1
+      },
+      "raw_sha256": "e1d52226ac92514a7f7cea8e398003b05c4c1bcdbf8be5bb600d6111a6257881",
+      "selected": 2,
+      "selection_sha256": "af0989e59ae349deb0b9639c24288145c090a5e8a8e3780de4cc16468b4cf10d"
+    }
+  },
+  "independent_review": {
+    "authoritative_scope_note": "orders.md:27 list and orders.md:61 detail are independently specified by second reviewer",
+    "detail_source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L59-L62",
+    "list_source": "https://github.com/ryu-yoshikawa-pro-vision/qa-training-store/blob/8791a11fcfe3618fe6984ae3a775453fdf76fa74/docs/spec/features/orders.md#L25-L28",
+    "reviewed_crosswalk_sha256": "cccc89427a448eec1ea6604058ac705ef42a91cdea2c75be00c5833acd14f243"
+  },
+  "prior_timeline_case_excluded": {
+    "assertion_line": 124,
+    "raw_sha256": "ae5c10a2d7ea8e07144e008b748c2354d33d7ebd01fdaa17fc7d1f9525da2a25",
+    "result": "fixture at detail checkpoint; did not test list"
+  },
+  "product_revision": "8791a11fcfe3618fe6984ae3a775453fdf76fa74",
+  "readback_checkout_protected": true,
+  "remaining_independent_product_states": {
+    "LOWER_LAYER_ONLY": 11,
+    "NOT_RUN": 4,
+    "OBSERVED_WEB_FAIL": 2,
+    "OBSERVED_WEB_REPRESENTATIVE": 69,
+    "WEB_PARTIAL_REMAINDER_OPEN": 24
+  },
+  "reporter_type": "Playwright JSON 1.62.0",
+  "scoped_report": {
+    "approval": "draft",
+    "input_sha256": "43263175af7a78a65d5f5dd1eedb641b953a1c78010139df8271457597acd92b",
+    "owner": "verified",
+    "quality_exit": "undetermined",
+    "release_decision": "not_determined_by_this_skill",
+    "snapshot_ref": "RPT-9b9f8be31e15100b1d507ec05b0df998e2b75453",
+    "snapshot_sha256": "e7e231465a03513aab342be41bc784147f656b0ad7fa1c4af0d8b668eef8ebca"
+  },
+  "selected_case_counts": {
+    "FAIL": 1,
+    "PASS": 12
+  },
+  "skills_revision": "ede61ead6c46850eda46f4f31059d207d6b3fa54",
+  "trace_results": {
+    "customer_detail_paid_history": "PASS",
+    "customer_detail_preparing_history": "PASS",
+    "normal_management_preparing_current": "PASS",
+    "same_customer_card_preparing_now": "PASS",
+    "same_customer_card_prior_state": "FAIL"
+  },
+  "whole_feature_closure": false
+}
